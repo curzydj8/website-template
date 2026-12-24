@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+data/
+dist/
+releases/
+build/
+backups/
+uploads/*
+!uploads/.gitkeep
+.dist.tmp/
