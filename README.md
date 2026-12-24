@@ -33,13 +33,21 @@ python3 server.py        # http://127.0.0.1:8899
 
 ## 在 GitHub 上测试
 
-- 自动测试：每次 push 到 `main` 或提交 Pull Request，GitHub Actions 会运行
-  `python3 -m unittest discover -s tests -v`。在仓库的 **Actions** 页查看结果，
-  绿色对勾表示 13 项测试通过；也可以在 Actions 页手动点 **Run workflow**。
-- 在线预览：Actions 测试通过后会把静态导出发布到 GitHub Pages：
-  https://curzydj8.github.io/website-template/
-  这是前台静态预览（首页/列表/详情）。GitHub Pages 不能运行 Python 后端，
-  所以后台 `/admin`、编辑器 `/editor`、SQLite 和 REST API 不在 Pages 上运行。
+- 在线预览（已发布）：https://curzydj8.github.io/website-template/
+  这是静态导出前台（首页/列表/详情），由 `gh-pages` 分支经 GitHub Pages 发布。
+  GitHub Pages 不能运行 Python 后端，所以后台 `/admin`、编辑器 `/editor`、
+  SQLite 和 REST API 不在 Pages 上运行。
+- 自动测试（需启用一次）：仓库里备好了工作流模板
+  `docs/github-actions-test-and-pages.yml`。在 GitHub 网页打开仓库，
+  Add file -> Create new file，文件名填 `.github/workflows/test-and-pages.yml`，
+  把模板内容粘贴提交。之后每次 push 到 `main` 或提交 Pull Request，
+  Actions 会运行 `python3 -m unittest discover -s tests -v` 并重新发布 Pages 预览；
+  在仓库 **Actions** 页看结果，绿色对勾表示 13 项测试通过，也可手动 Run workflow。
+  （当前 API 凭证只有 repo 权限、没有 workflow 权限，所以这一步需在网页手动完成，
+  或给凭证加 workflow 权限后由脚本推送。）
+- 更新静态预览（未启用 Actions 时）：本地运行
+  `BASE_URL=https://curzydj8.github.io/website-template python3 scripts/export_static.py`，
+  把生成的 `dist/` 内容推到 `gh-pages` 分支根目录，Pages 会自动重新发布。
 - 本地完整测试（后台/编辑器/API）：克隆仓库后运行 `python3 server.py`，
   打开 http://127.0.0.1:8899 ，后台 http://127.0.0.1:8899/admin ，
   编辑器 http://127.0.0.1:8899/editor 。默认账号 admin / admin123，上线前务必改密。
