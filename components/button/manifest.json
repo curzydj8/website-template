@@ -1,0 +1,1 @@
+{"name":"button","version":"1.0.0","kind":"component","props":{"text":{"type":"string","default":"按钮"},"href":{"type":"string","default":"#"},"color":{"type":"color","default":"token:button.bg"}},"slots":[]}
