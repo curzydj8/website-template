@@ -1,0 +1,38 @@
+{
+  "release": "20261224162110",
+  "created": "2026-12-24 16:21:10",
+  "inputs": {
+    "siteVersion": 1,
+    "pages": [
+      {
+        "slug": "home",
+        "schema_version": 1,
+        "document_version": 1
+      }
+    ],
+    "posts": [
+      {
+        "id": 3,
+        "version": 1
+      },
+      {
+        "id": 2,
+        "version": 1
+      },
+      {
+        "id": 1,
+        "version": 1
+      }
+    ]
+  },
+  "files": {
+    "index.html": "5c03a3b228dc6aa2",
+    "list.html": "9fe924009b7eb791",
+    "post-3.html": "95b6a23a6500b4bd",
+    "post-2.html": "c167bbf4f21818a9",
+    "post-1.html": "10c6545fab743cef",
+    "404.html": "08d7d54375f210c4",
+    "sitemap.xml": "ebad2870c48c8ad6",
+    "robots.txt": "9effec75f8363946"
+  }
+}
