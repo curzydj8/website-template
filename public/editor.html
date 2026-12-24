@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>拖拽页面编辑器</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><header><div class="logo">拖拽编辑器</div><nav><a href="/">前台</a><a href="/admin">后台</a></nav></header><main>
+<p>拖动区块排序；区块内组件（按钮/文本/图片）也可拖拽排序、增删。点选区块或组件在右侧改属性（文字/颜色/字号/间距/图片尺寸），保存后前台即时生效。</p>
+<div><button class="btn" onclick="undo()">撤销</button> <button class="btn" onclick="redo()">重做</button>
+<button class="btn" onclick="preview(1280)">桌面预览</button> <button class="btn" onclick="preview(768)">平板</button> <button class="btn" onclick="preview(375)">手机</button>
+<span id="draftState"></span></div><div class="grid"><div><h3>图层树</h3><pre id="tree"></pre></div>
+<div><h3>预览</h3><iframe id="pv" src="/" style="width:100%;height:420px;border:1px solid #ddd"></iframe></div></div><div class="grid"><div id="list"></div><div><h3>属性面板</h3><div id="props">点选左侧区块或组件</div>
+<button class="btn" onclick="addBlock()">新增文本区块</button> <button class="btn" onclick="save()">保存页面</button><pre id="out"></pre></div></div>
+</main><footer></footer><script src="/static/csrf.js"></script><script>
+let pg,sel=null,drag=null;const $=id=>document.getElementById(id);
+async function load(){pg=await(await fetch('/api/pages/home')).json();draw()}
+function compHtml(b){return (b.children||[]).map(c=>`<div class="block drag comp" draggable="true" data-block="${b.id}" data-id="${c.id}" onclick="event.stopPropagation();selectComp('${b.id}','${c.id}')">
+<b>${c.type}</b> ${c.props.text||c.props.alt||''} <button onclick="event.stopPropagation();delComp('${b.id}','${c.id}')">删除组件</button></div>`).join('')}
+function draw(){list.innerHTML=pg.blocks.map(b=>`<div class="block drag" draggable="true" data-id="${b.id}" onclick="select('${b.id}')">
+<b>${b.type}</b> ${b.props.title||''} <button onclick="event.stopPropagation();del('${b.id}')">删除区块</button>
+<div>${compHtml(b)}</div>
+<button onclick="event.stopPropagation();addComp('${b.id}','text')">+文本</button>
+<button onclick="event.stopPropagation();addComp('${b.id}','button')">+按钮</button>
+<button onclick="event.stopPropagation();addComp('${b.id}','image')">+图片</button></div>`).join('');
+document.querySelectorAll('.drag').forEach(el=>{
+ el.ondragstart=e=>{e.stopPropagation();drag={id:el.dataset.id,block:el.dataset.block||null}};
+ el.ondragover=e=>{e.preventDefault();e.stopPropagation();el.classList.add('over')};
+ el.ondragleave=()=>el.classList.remove('over');
+ el.ondrop=e=>{e.preventDefault();e.stopPropagation();el.classList.remove('over');
+  if(drag.block){
+   const src=pg.blocks.find(b=>b.id==drag.block),dst=pg.blocks.find(b=>b.id==(el.dataset.block||el.dataset.id));
+   const from=src.children.findIndex(c=>c.id==drag.id);const[m]=src.children.splice(from,1);
+   let to=dst.children.findIndex(c=>c.id==el.dataset.id);if(to<0)to=dst.children.length;dst.children.splice(to,0,m);
+  }else{
+   const from=pg.blocks.findIndex(b=>b.id==drag.id),to=pg.blocks.findIndex(b=>b.id==(el.dataset.block||el.dataset.id));
+   const[m]=pg.blocks.splice(from,1);pg.blocks.splice(to,0,m);
+  }draw()}})}
+function propPanel(obj){sel=obj;props.innerHTML=Object.entries(obj.props).map(([k,v])=>{
+ const type=k.toLowerCase().includes('color')?'color':(typeof v=='number'?'number':'text');
+ return `<label>${k}</label><input type="${type}" value="${v}" oninput="sel.props['${k}']=this.type=='number'?+this.value:this.value;draw()">`}).join('')}
+function select(id){propPanel(pg.blocks.find(b=>b.id==id))}
+function selectComp(bid,cid){propPanel(pg.blocks.find(b=>b.id==bid).children.find(c=>c.id==cid))}
+function del(id){pg.blocks=pg.blocks.filter(b=>b.id!=id);draw()}
+function delComp(bid,cid){const b=pg.blocks.find(b=>b.id==bid);b.children=b.children.filter(c=>c.id!=cid);draw()}
+function addBlock(){pg.blocks.push({id:'b'+Date.now(),type:'text',props:{title:'新区块',body:'在属性面板修改',color:'#111827',fontSize:16,spacing:24},children:[]});draw()}
+function addComp(bid,type){const b=pg.blocks.find(b=>b.id==bid);b.children=b.children||[];
+ const base={text:{text:'新文本',color:'#111827',fontSize:16,spacing:8},button:{text:'新按钮',href:'#',color:'#2563eb',fontSize:16,spacing:10},image:{src:'',alt:'图片',width:640,spacing:12}};
+ b.children.push({id:'c'+Date.now(),type,props:base[type]});draw()}
+async function save(){out.textContent=JSON.stringify(await(await fetch('/api/pages/home',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(pg)})).json())}
+
+// --- Stage 4: Command undo/redo, layer tree, autosave draft, device preview ---
+let undoStack=[],redoStack=[];
+function snapshot(){undoStack.push(JSON.stringify(pg));if(undoStack.length>50)undoStack.shift();redoStack=[]}
+function undo(){if(!undoStack.length)return;redoStack.push(JSON.stringify(pg));pg=JSON.parse(undoStack.pop());draw()}
+function redo(){if(!redoStack.length)return;undoStack.push(JSON.stringify(pg));pg=JSON.parse(redoStack.pop());draw()}
+function preview(w){pv.style.width=w+'px';pv.style.maxWidth='100%'}
+function drawTree(){tree.textContent=pg.blocks.map(b=>'▸ '+b.type+' #'+b.id+'\n'+(b.children||[]).map(c=>'   └ '+c.type+' #'+c.id).join('\n')).join('\n')}
+const _draw=draw;draw=function(){_draw();drawTree();autosave()};
+let _at;function autosave(){clearTimeout(_at);_at=setTimeout(async()=>{
+ const r=await fetch('/api/pages/home/draft',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(pg)});
+ draftState.textContent=r.ok?'草稿已自动保存 '+new Date().toLocaleTimeString():'草稿保存失败'},800)}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='z'){e.preventDefault();undo()}
+ if((e.ctrlKey||e.metaKey)&&e.key=='y'){e.preventDefault();redo()}});
+['del','delComp','addBlock','addComp'].forEach(fn=>{const o=window[fn];window[fn]=(...a)=>{snapshot();o(...a)}});
+load();
+</script></body></html>
