@@ -1,0 +1,1 @@
+{"name":"hero","version":"1.0.0","kind":"block","props":{"title":{"type":"string"},"subtitle":{"type":"string"}},"slots":["children"]}
