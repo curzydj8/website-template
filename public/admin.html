@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>管理后台</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><header><div class="logo">管理后台</div><nav><a href="/">前台</a><a href="/editor">拖拽编辑器</a><a href="#" onclick="logout()">退出登录</a></nav></header><main>
+<h1>全站设置（保存即时生效）</h1><div class="grid"><div>
+<label>Logo 文字</label><input id="logoText"><label>Logo 图片 URL</label><input id="logoImage"><label>上传 Logo 图片</label><input type="file" id="logoFile" accept="image/*" onchange="upload(this,'logoImage')">
+<label>页脚</label><input id="footer"><label>导航 JSON [{label,href}]</label><textarea id="nav" rows="4"></textarea></div><div>
+<label>主题色</label><input type="color" id="primary"><label>背景色</label><input type="color" id="bg"><label>文字色</label><input type="color" id="text"><label>强调色</label><input type="color" id="accent">
+<label>字体</label><select id="font"><option>system-ui,sans-serif</option><option>serif</option><option>monospace</option></select>
+<label>字号 px</label><input type="number" id="fsize"><label>行高</label><input type="number" step="0.1" id="lh">
+<label>内容宽 px</label><input type="number" id="mw"><label>间距 px</label><input type="number" id="sp"><label>圆角 px</label><input type="number" id="radius">
+<label>图片宽 px</label><input type="number" id="iw"><label>图片圆角</label><input type="number" id="ir"></div></div>
+<button class="btn" onclick="save()">保存设置</button> <button class="btn" onclick="impact()">主题色影响分析</button> <button class="btn" onclick="publish()">发布版本快照</button> <button class="btn" onclick="exportStatic()">导出静态站 dist/</button> <button class="btn" onclick="loadVersions()">版本历史</button><div id="versions"></div><pre id="out"></pre>
+<h2>文章管理</h2><input id="pt" placeholder="标题"><textarea id="pb" placeholder="正文"></textarea><label>封面图 URL</label><input id="pc"><label>上传封面</label><input type="file" accept="image/*" onchange="upload(this,'pc')"><button class="btn" onclick="addPost()">新增文章</button><div id="posts"></div>
+<h2>设计令牌 / 用户 / 审计 / 备份</h2>
+<button class="btn" onclick="loadTokens()">令牌列表</button>
+<button class="btn" onclick="loadAudit()">审计日志</button>
+<button class="btn" onclick="loadChanges()">变更记录(四类)</button>
+<button class="btn" onclick="backup()">备份下载包</button>
+<button class="btn" onclick="buildComp('button')">构建 button 组件</button>
+<button class="btn" onclick="selfcheck()">系统自检</button>
+<div><input id="uname" placeholder="新用户名"><input id="upw" type="password" placeholder="密码">
+<select id="urole"><option>editor</option><option>viewer</option><option>admin</option></select>
+<button class="btn" onclick="addUser()">创建/更新用户(RBAC)</button></div>
+<script>
+async function loadTokens(){out.textContent=JSON.stringify(await(await fetch('/api/tokens')).json(),null,2)}
+async function loadAudit(){out.textContent=JSON.stringify(await(await fetch('/api/audit')).json(),null,2)}
+async function loadChanges(){out.textContent=JSON.stringify(await(await fetch('/api/changes')).json(),null,2)}
+async function backup(){out.textContent=JSON.stringify(await(await fetch('/api/backup',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).json())}
+async function buildComp(n){out.textContent=JSON.stringify(await(await fetch('/api/components/'+n+'/build',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).json())}
+async function selfcheck(){out.textContent=JSON.stringify(await(await fetch('/api/selfcheck')).json(),null,2)}
+async function addUser(){out.textContent=JSON.stringify(await(await fetch('/api/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:uname.value,password:upw.value,role:urole.value})})).json())}
+</script></main><footer></footer><script src="/static/csrf.js"></script><script>
+let s;const $=id=>document.getElementById(id);
+async function load(){s=await(await fetch('/api/settings')).json();logoText.value=s.logoText;logoImage.value=s.logoImage;footer.value=s.footer;nav.value=JSON.stringify(s.nav);
+primary.value=s.theme.primary;bg.value=s.theme.bg;text.value=s.theme.text;accent.value=s.theme.accent;font.value=s.font.family;fsize.value=s.font.size;lh.value=s.font.lineHeight;
+mw.value=s.layout.maxWidth;sp.value=s.layout.spacing;radius.value=s.layout.radius;iw.value=s.layout.imageWidth;ir.value=s.layout.imageRadius;loadPosts()}
+async function loadPosts(){const ps=await(await fetch('/api/posts')).json();posts.innerHTML=ps.map(p=>`<div class="block">${p.title} <button onclick="del(${p.id})">删除</button></div>`).join('')}
+async function save(){s.logoText=logoText.value;s.logoImage=logoImage.value;s.footer=footer.value;s.nav=JSON.parse(nav.value);
+s.theme={primary:primary.value,bg:bg.value,text:text.value,accent:accent.value};s.font={family:font.value,size:+fsize.value,weight:400,lineHeight:+lh.value};
+s.layout={maxWidth:+mw.value,spacing:+sp.value,radius:+radius.value,imageWidth:+iw.value,imageRadius:+ir.value};
+out.textContent=JSON.stringify(await(await fetch('/api/settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(s)})).json())}
+async function impact(){out.textContent=JSON.stringify(await(await fetch('/api/impact?node=theme.primary')).json(),null,2)}
+async function publish(){out.textContent=JSON.stringify(await(await fetch('/api/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({note:'manual'})})).json())}
+async function addPost(){await fetch('/api/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:pt.value,body:pb.value,cover:pc.value})});loadPosts()}
+async function del(id){await fetch('/api/posts/'+id,{method:'DELETE'});loadPosts()}
+async function upload(inp,target){const fd=new FormData();fd.append('file',inp.files[0]);const r=await(await fetch('/api/upload',{method:'POST',body:fd})).json();out.textContent=JSON.stringify(r);if(r.url)document.getElementById(target).value=r.url}
+async function loadVersions(){const vs=await(await fetch('/api/versions')).json();versions.innerHTML=vs.map(v=>`<div class="block">#${v.id} ${v.note} ${v.created} <button onclick="rollback(${v.id})">回滚</button></div>`).join('')||'暂无版本'}
+async function rollback(id){out.textContent=JSON.stringify(await(await fetch('/api/versions/'+id+'/rollback',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).json());load()}
+async function exportStatic(){out.textContent=JSON.stringify(await(await fetch('/api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).json(),null,2)}
+async function logout(){await fetch('/api/logout',{method:'POST'});location='/login'}
+load();
+</script></body></html>
