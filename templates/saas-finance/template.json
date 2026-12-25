@@ -5,7 +5,7 @@
  "brand": "账清云",
  "tagline": "小微企业的账，一目了然",
  "description": "记账、开票与报表自动生成。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -243,7 +243,7 @@
   "radius": 14,
   "glyph": "账",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/saas-finance.zip",
  "thumbnail": "thumbs/saas-finance.svg",

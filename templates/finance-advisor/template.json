@@ -5,7 +5,7 @@
  "brand": "稳进财富",
  "tagline": "先保本，再增值",
  "description": "家庭资产配置与保险规划咨询。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -242,7 +242,7 @@
   "radius": 8,
   "glyph": "稳",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/finance-advisor.zip",
  "thumbnail": "thumbs/finance-advisor.svg",

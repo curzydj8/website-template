@@ -47,7 +47,18 @@ html.dark{--bg:#101318;--ink:#eef1f6;--ac2:#232a36}
 @media(max-width:1024px){.split{grid-template-columns:1fr}.bento{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.hero{padding:52px 0 42px}.side{grid-template-columns:190px 1fr}}
 @media(max-width:640px){.split,.side{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento div:first-child{grid-column:span 1}.grid{grid-template-columns:1fr}.hero{padding:40px 0 32px}nav{flex-direction:column;align-items:flex-start}.links{gap:12px}form{max-width:100%}.btn{display:block;text-align:center;margin:8px 0}.stats span{font-size:13px}section{padding:36px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media print{nav,footer,.filters,.cookie,.toolbtn{display:none!important}body{background:#fff;color:#000;font-size:12pt}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;counter-reset:step}
+.step{background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.25);border-radius:18px;padding:24px}
+.step b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ac);color:#fff;margin-bottom:12px}
+.quote{font-size:17px}.quote footer{border:0;padding:14px 0 0;opacity:.75}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;padding:48px 0 28px;border-top:1px solid rgba(127,127,127,.25);font-size:14px}
+.foot h3{font-size:15px;margin-bottom:12px}.foot a{display:block;padding:4px 0;opacity:.85}.foot p{opacity:.8;max-width:340px}
+.footbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:18px 0 36px;border-top:1px solid rgba(127,127,127,.2);font-size:13px;opacity:.75}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px}.consent input{width:auto;margin-top:5px}
+.formmsg{min-height:22px;font-size:14px}
+@media(max-width:1024px){.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.foot{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media print{nav,footer,.filters,.cookie,.toolbtn,.foot,.footbar{display:none!important}body{background:#fff;color:#000;font-size:12pt}}
 
 .swatch{height:10px;border-radius:99px;margin-bottom:16px}#q{max-width:420px;margin-bottom:16px}
 .lbl{font-weight:800;margin:14px 0 8px}#compare{position:sticky;bottom:0;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:14px;display:none;margin-top:20px}</style></head>

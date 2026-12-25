@@ -5,7 +5,7 @@
  "brand": "微光基金会",
  "tagline": "每一份善意，都有回音",
  "description": "助学与乡村图书项目，财务公开。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 16,
   "glyph": "微",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/nonprofit-charity.zip",
  "thumbnail": "thumbs/nonprofit-charity.svg",

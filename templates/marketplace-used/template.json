@@ -5,7 +5,7 @@
  "brand": "闲置集市",
  "tagline": "二手交易平台",
  "description": "同城闲置买卖，验货与担保交易。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -243,7 +243,7 @@
   "radius": 18,
   "glyph": "闲",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/marketplace-used.zip",
  "thumbnail": "thumbs/marketplace-used.svg",

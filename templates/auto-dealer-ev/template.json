@@ -5,7 +5,7 @@
  "brand": "星驰汽车",
  "tagline": "您的信赖之选",
  "description": "新能源车型体验中心，试驾、置换与充电服务一站式。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 18,
   "glyph": "星",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/auto-dealer-ev.zip",
  "thumbnail": "thumbs/auto-dealer-ev.svg",

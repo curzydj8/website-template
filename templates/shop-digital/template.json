@@ -5,7 +5,7 @@
  "brand": "极客数码",
  "tagline": "新品首发，现货直达",
  "description": "手机、电脑与智能硬件。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -243,7 +243,7 @@
   "radius": 14,
   "glyph": "极",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/shop-digital.zip",
  "thumbnail": "thumbs/shop-digital.svg",

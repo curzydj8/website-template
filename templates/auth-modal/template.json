@@ -5,7 +5,7 @@
  "brand": "浮层账户",
  "tagline": "一分钟完成注册",
  "description": "不离开当前页面，弹窗内完成登录注册。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -238,7 +238,7 @@
   "radius": 28,
   "glyph": "浮",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/auth-modal.zip",
  "thumbnail": "thumbs/auth-modal.svg",

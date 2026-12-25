@@ -5,7 +5,7 @@
  "brand": "夜航乐队",
  "tagline": "新专辑《夜航》已上线",
  "description": "巡演、周边与歌迷社区。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 18,
   "glyph": "夜",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/music-band.zip",
  "thumbnail": "thumbs/music-band.svg",

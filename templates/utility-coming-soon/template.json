@@ -5,7 +5,7 @@
  "brand": "星尘工坊",
  "tagline": "新产品，正在路上",
  "description": "留下邮箱，上线第一时间通知你。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -238,7 +238,7 @@
   "radius": 24,
   "glyph": "星",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/utility-coming-soon.zip",
  "thumbnail": "thumbs/utility-coming-soon.svg",

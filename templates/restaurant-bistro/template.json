@@ -5,7 +5,7 @@
  "brand": "江南小馆",
  "tagline": "家常味道，认真做菜",
  "description": "社区小馆，每日鲜市，当季菜单。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 28,
   "glyph": "江",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/restaurant-bistro.zip",
  "thumbnail": "thumbs/restaurant-bistro.svg",

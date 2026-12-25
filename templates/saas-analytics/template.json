@@ -5,7 +5,7 @@
  "brand": "洞察云",
  "tagline": "产品数据，实时洞察",
  "description": "事件分析、漏斗与留存报表。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -243,7 +243,7 @@
   "radius": 16,
   "glyph": "洞",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/saas-analytics.zip",
  "thumbnail": "thumbs/saas-analytics.svg",

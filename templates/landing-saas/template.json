@@ -5,7 +5,7 @@
  "brand": "云启 Cloudrise",
  "tagline": "团队协作，快人一步",
  "description": "任务、文档与会议纪要在一个工作台，免费开始。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -240,7 +240,7 @@
   "radius": 20,
   "glyph": "云",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/landing-saas.zip",
  "thumbnail": "thumbs/landing-saas.svg",

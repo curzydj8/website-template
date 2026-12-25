@@ -5,7 +5,7 @@
  "brand": "木白家居",
  "tagline": "把家，装成喜欢的样子",
  "description": "全屋定制与软装搭配服务。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 10,
   "glyph": "木",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/home-interior.zip",
  "thumbnail": "thumbs/home-interior.svg",

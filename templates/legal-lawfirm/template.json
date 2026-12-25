@@ -5,7 +5,7 @@
  "brand": "正衡律师事务所",
  "tagline": "专业的事，交给专业的人",
  "description": "公司、劳动与婚姻家事法律服务。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -242,7 +242,7 @@
   "radius": 2,
   "glyph": "正",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/legal-lawfirm.zip",
  "thumbnail": "thumbs/legal-lawfirm.svg",

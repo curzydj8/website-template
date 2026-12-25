@@ -5,7 +5,7 @@
  "brand": "翼通物流",
  "tagline": "全国零担整车货运专家",
  "description": "零担、整车与仓配一体化，运单全程可查。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -242,7 +242,7 @@
   "radius": 8,
   "glyph": "翼",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/logistics.zip",
  "thumbnail": "thumbs/logistics.svg",

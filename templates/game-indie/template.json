@@ -5,7 +5,7 @@
  "brand": "像素原野",
  "tagline": "种田、探险、交朋友",
  "description": "独立农场冒险游戏，抢先体验开放中。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 4,
   "glyph": "原",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/game-indie.zip",
  "thumbnail": "thumbs/game-indie.svg",

@@ -5,7 +5,7 @@
  "brand": "云启状态",
  "tagline": "服务运行状态，一目了然",
  "description": "实时可用率、故障公告与维护计划。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -238,7 +238,7 @@
   "radius": 12,
   "glyph": "●",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/saas-status.zip",
  "thumbnail": "thumbs/saas-status.svg",

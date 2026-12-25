@@ -5,7 +5,7 @@
  "brand": "星野营地",
  "tagline": "睡在星空下",
  "description": "拎包露营、篝火与观星。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 24,
   "glyph": "星",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/travel-camp.zip",
  "thumbnail": "thumbs/travel-camp.svg",

@@ -5,7 +5,7 @@
  "brand": "邻里帮",
  "tagline": "本地生活服务站",
  "description": "家政、维修、跑腿等社区服务预约。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -242,7 +242,7 @@
   "radius": 24,
   "glyph": "邻",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/local-life.zip",
  "thumbnail": "thumbs/local-life.svg",

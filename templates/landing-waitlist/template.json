@@ -5,7 +5,7 @@
  "brand": "回声 Echo",
  "tagline": "把会议，变成可搜索的记忆",
  "description": "加入等待名单，首批开放时优先邀请。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -240,7 +240,7 @@
   "radius": 26,
   "glyph": "回",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/landing-waitlist.zip",
  "thumbnail": "thumbs/landing-waitlist.svg",

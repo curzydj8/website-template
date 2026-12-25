@@ -5,7 +5,7 @@
  "brand": "云港联合办公",
  "tagline": "工位套餐，参观预约",
  "description": "灵活工位、独立办公室与会议室按需租用。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 16,
   "glyph": "港",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/coworking.zip",
  "thumbnail": "thumbs/coworking.svg",

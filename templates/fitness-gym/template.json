@@ -5,7 +5,7 @@
  "brand": "力场健身",
  "tagline": "练一次，算一次",
  "description": "月卡灵活，私教与团课齐全。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 4,
   "glyph": "力",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/fitness-gym.zip",
  "thumbnail": "thumbs/fitness-gym.svg",

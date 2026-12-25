@@ -465,7 +465,7 @@
    "brand": "衡策咨询",
    "tagline": "把复杂问题，拆成可执行的下一步",
    "description": "为成长型企业提供战略、运营与数字化咨询，陪跑到结果落地。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -701,7 +701,7 @@
     "radius": 4,
     "glyph": "衡",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/corp-consulting.zip",
    "thumbnail": "thumbs/corp-consulting.svg",
@@ -714,7 +714,7 @@
    "brand": "澄屿制造",
    "tagline": "精密制造，交付确定性",
    "description": "专注精密零部件与整机装配，服务新能源、医疗与工业自动化客户。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -950,7 +950,7 @@
     "radius": 2,
     "glyph": "澄",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/corp-manufacturing.zip",
    "thumbnail": "thumbs/corp-manufacturing.svg",
@@ -963,7 +963,7 @@
    "brand": "慢读手记",
    "tagline": "慢慢读，认真写",
    "description": "记录技术、阅读与日常观察的个人博客，每周更新两篇。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -1199,7 +1199,7 @@
     "radius": 14,
     "glyph": "慢",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/blog-personal.zip",
    "thumbnail": "thumbs/blog-personal.svg",
@@ -1212,7 +1212,7 @@
    "brand": "棱镜周刊",
    "tagline": "一周大事，一次看清",
    "description": "科技、商业与文化的深度报道与数据图解。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -1448,7 +1448,7 @@
     "radius": 0,
     "glyph": "棱",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/blog-magazine.zip",
    "thumbnail": "thumbs/blog-magazine.svg",
@@ -1461,7 +1461,7 @@
    "brand": "集盒选物",
    "tagline": "日常之物，认真挑选",
    "description": "小批量设计师服饰与生活用品，每周上新。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -1699,7 +1699,7 @@
     "radius": 0,
     "glyph": "集",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/shop-fashion.zip",
    "thumbnail": "thumbs/shop-fashion.svg",
@@ -1712,7 +1712,7 @@
    "brand": "青禾市集",
    "tagline": "今早摘的，今晚到家",
    "description": "同城生鲜直达，产地直采，坏果包赔。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -1950,7 +1950,7 @@
     "radius": 18,
     "glyph": "青",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/shop-grocery.zip",
    "thumbnail": "thumbs/shop-grocery.svg",
@@ -1963,7 +1963,7 @@
    "brand": "方圆工作室",
    "tagline": "品牌与界面，一次做对",
    "description": "独立设计工作室，专注品牌识别与数字产品界面。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -2198,7 +2198,7 @@
     "radius": 0,
     "glyph": "方",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/portfolio-designer.zip",
    "thumbnail": "thumbs/portfolio-designer.svg",
@@ -2211,7 +2211,7 @@
    "brand": "光影集",
    "tagline": "用光，留住瞬间",
    "description": "人像、婚礼与商业摄影，档期开放预约。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -2446,7 +2446,7 @@
     "radius": 2,
     "glyph": "光",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/portfolio-photographer.zip",
    "thumbnail": "thumbs/portfolio-photographer.svg",
@@ -2459,7 +2459,7 @@
    "brand": "云启 Cloudrise",
    "tagline": "团队协作，快人一步",
    "description": "任务、文档与会议纪要在一个工作台，免费开始。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -2694,7 +2694,7 @@
     "radius": 20,
     "glyph": "云",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/landing-saas.zip",
    "thumbnail": "thumbs/landing-saas.svg",
@@ -2707,7 +2707,7 @@
    "brand": "步履",
    "tagline": "每天走一万步，奖励自己",
    "description": "步数挑战与好友排行，把运动变成游戏。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -2942,7 +2942,7 @@
     "radius": 26,
     "glyph": "步",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/landing-app.zip",
    "thumbnail": "thumbs/landing-app.svg",
@@ -2955,7 +2955,7 @@
    "brand": "数衡控制台",
    "tagline": "业务数据，一屏看清",
    "description": "销售、用户与库存的实时指标与异常提醒。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -3194,7 +3194,7 @@
     "radius": 10,
     "glyph": "数",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/admin-analytics.zip",
    "thumbnail": "thumbs/admin-analytics.svg",
@@ -3207,7 +3207,7 @@
    "brand": "客达 CRM",
    "tagline": "客户跟进，不再漏单",
    "description": "线索、商机与回访提醒的一体化客户管理。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -3446,7 +3446,7 @@
     "radius": 12,
     "glyph": "客",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/admin-crm.zip",
    "thumbnail": "thumbs/admin-crm.svg",
@@ -3459,7 +3459,7 @@
    "brand": "DevDocs 示例",
    "tagline": "五分钟接入，稳定上线",
    "description": "API 参考、快速开始与最佳实践文档站。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -3694,7 +3694,7 @@
     "radius": 6,
     "glyph": "</>",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/docs-dev.zip",
    "thumbnail": "thumbs/docs-dev.svg",
@@ -3707,7 +3707,7 @@
    "brand": "帮助中心",
    "tagline": "问题答案，先搜这里",
    "description": "账户、订单与售后的自助服务中心。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -3942,7 +3942,7 @@
     "radius": 16,
     "glyph": "?",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/docs-help.zip",
    "thumbnail": "thumbs/docs-help.svg",
@@ -3955,7 +3955,7 @@
    "brand": "江南小馆",
    "tagline": "家常味道，认真做菜",
    "description": "社区小馆，每日鲜市，当季菜单。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -4191,7 +4191,7 @@
     "radius": 28,
     "glyph": "江",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/restaurant-bistro.zip",
    "thumbnail": "thumbs/restaurant-bistro.svg",
@@ -4204,7 +4204,7 @@
    "brand": "山外咖啡",
    "tagline": "一杯好咖啡，半日慢时光",
    "description": "自家烘焙豆，手冲与意式，宠物友好。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -4440,7 +4440,7 @@
     "radius": 6,
     "glyph": "山",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/restaurant-cafe.zip",
    "thumbnail": "thumbs/restaurant-cafe.svg",
@@ -4453,7 +4453,7 @@
    "brand": "青禾课堂",
    "tagline": "把难的，讲简单",
    "description": "编程、设计与职场技能的系统课程。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -4689,7 +4689,7 @@
     "radius": 22,
     "glyph": "青",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/edu-courses.zip",
    "thumbnail": "thumbs/edu-courses.svg",
@@ -4702,7 +4702,7 @@
    "brand": "明德学校",
    "tagline": "明德至善，知行合一",
    "description": "十二年一贯制学校，招生进行中。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -4938,7 +4938,7 @@
     "radius": 4,
     "glyph": "明",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/edu-school.zip",
    "thumbnail": "thumbs/edu-school.svg",
@@ -4951,7 +4951,7 @@
    "brand": "白塔诊所",
    "tagline": "小病不出社区",
    "description": "全科、儿科与慢病管理，预约就诊。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -5187,7 +5187,7 @@
     "radius": 18,
     "glyph": "白",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/medical-clinic.zip",
    "thumbnail": "thumbs/medical-clinic.svg",
@@ -5200,7 +5200,7 @@
    "brand": "皓齿口腔",
    "tagline": "让笑容更自信",
    "description": "种植、正畸与美学修复，数字化诊疗。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -5436,7 +5436,7 @@
     "radius": 24,
     "glyph": "皓",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/medical-dental.zip",
    "thumbnail": "thumbs/medical-dental.svg",
@@ -5449,7 +5449,7 @@
    "brand": "安屿地产",
    "tagline": "找房，先看清再决定",
    "description": "真房源、实拍图与成交价透明查询。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -5685,7 +5685,7 @@
     "radius": 2,
     "glyph": "安",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/estate-agency.zip",
    "thumbnail": "thumbs/estate-agency.svg",
@@ -5698,7 +5698,7 @@
    "brand": "栖迟公寓",
    "tagline": "拎包入住，长住优惠",
    "description": "青年长租公寓，月付押一，管家服务。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -5934,7 +5934,7 @@
     "radius": 26,
     "glyph": "栖",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/estate-rental.zip",
    "thumbnail": "thumbs/estate-rental.svg",
@@ -5947,7 +5947,7 @@
    "brand": "未来峰会 2027",
    "tagline": "与行业同行，面对面",
    "description": "两天议程、40 位讲者与展区交流。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -6183,7 +6183,7 @@
     "radius": 14,
     "glyph": "未",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/event-conference.zip",
    "thumbnail": "thumbs/event-conference.svg",
@@ -6196,7 +6196,7 @@
    "brand": "拾光婚礼",
    "tagline": "把日子，过成纪念",
    "description": "婚礼策划、摄影与场地一站式服务。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -6432,7 +6432,7 @@
     "radius": 30,
     "glyph": "拾",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/event-wedding.zip",
    "thumbnail": "thumbs/event-wedding.svg",
@@ -6445,7 +6445,7 @@
    "brand": "智答 AI",
    "tagline": "客服答得快，客户更满意",
    "description": "接入知识库的智能客服，准确率可查。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -6683,7 +6683,7 @@
     "radius": 22,
     "glyph": "智",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/saas-ai.zip",
    "thumbnail": "thumbs/saas-ai.svg",
@@ -6696,7 +6696,7 @@
    "brand": "账清云",
    "tagline": "小微企业的账，一目了然",
    "description": "记账、开票与报表自动生成。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -6934,7 +6934,7 @@
     "radius": 14,
     "glyph": "账",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/saas-finance.zip",
    "thumbnail": "thumbs/saas-finance.svg",
@@ -6947,7 +6947,7 @@
    "brand": "山外民宿",
    "tagline": "住进山里，睡个好觉",
    "description": "山间民宿，温泉、徒步与在地早餐。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -7183,7 +7183,7 @@
     "radius": 30,
     "glyph": "山",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/travel-hotel.zip",
    "thumbnail": "thumbs/travel-hotel.svg",
@@ -7196,7 +7196,7 @@
    "brand": "远行假期",
    "tagline": "路线有人替你踩过",
    "description": "小团定制与自由行打包服务。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -7432,7 +7432,7 @@
     "radius": 12,
     "glyph": "远",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/travel-agency.zip",
    "thumbnail": "thumbs/travel-agency.svg",
@@ -7445,7 +7445,7 @@
    "brand": "力场健身",
    "tagline": "练一次，算一次",
    "description": "月卡灵活，私教与团课齐全。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -7681,7 +7681,7 @@
     "radius": 4,
     "glyph": "力",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/fitness-gym.zip",
    "thumbnail": "thumbs/fitness-gym.svg",
@@ -7694,7 +7694,7 @@
    "brand": "花间集",
    "tagline": "把状态，养回来",
    "description": "皮肤管理、美甲与造型预约。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -7930,7 +7930,7 @@
     "radius": 34,
     "glyph": "花",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/beauty-salon.zip",
    "thumbnail": "thumbs/beauty-salon.svg",
@@ -7943,7 +7943,7 @@
    "brand": "毛球生活馆",
    "tagline": "毛孩子的第二个家",
    "description": "洗护、寄养与宠物用品一站式。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -8179,7 +8179,7 @@
     "radius": 28,
     "glyph": "毛",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/pet-service.zip",
    "thumbnail": "thumbs/pet-service.svg",
@@ -8192,7 +8192,7 @@
    "brand": "微光基金会",
    "tagline": "每一份善意，都有回音",
    "description": "助学与乡村图书项目，财务公开。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -8428,7 +8428,7 @@
     "radius": 16,
     "glyph": "微",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/nonprofit-charity.zip",
    "thumbnail": "thumbs/nonprofit-charity.svg",
@@ -8441,7 +8441,7 @@
    "brand": "安宠动物医院",
    "tagline": "毛孩子的健康管家",
    "description": "疫苗、绝育与内科诊疗，24 小时急诊。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -8677,7 +8677,7 @@
     "radius": 20,
     "glyph": "安",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/pet-clinic.zip",
    "thumbnail": "thumbs/pet-clinic.svg",
@@ -8690,7 +8690,7 @@
    "brand": "城市守护者",
    "tagline": "周末两小时，改变一点点",
    "description": "社区服务、环保行动与支教志愿者招募。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -8926,7 +8926,7 @@
     "radius": 10,
     "glyph": "城",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/nonprofit-volunteer.zip",
    "thumbnail": "thumbs/nonprofit-volunteer.svg",
@@ -8939,7 +8939,7 @@
    "brand": "正衡律师事务所",
    "tagline": "专业的事，交给专业的人",
    "description": "公司、劳动与婚姻家事法律服务。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -9176,7 +9176,7 @@
     "radius": 2,
     "glyph": "正",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/legal-lawfirm.zip",
    "thumbnail": "thumbs/legal-lawfirm.svg",
@@ -9189,7 +9189,7 @@
    "brand": "稳进财富",
    "tagline": "先保本，再增值",
    "description": "家庭资产配置与保险规划咨询。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -9426,7 +9426,7 @@
     "radius": 8,
     "glyph": "稳",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/finance-advisor.zip",
    "thumbnail": "thumbs/finance-advisor.svg",
@@ -9439,7 +9439,7 @@
    "brand": "星尘工坊",
    "tagline": "新产品，正在路上",
    "description": "留下邮箱，上线第一时间通知你。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -9672,7 +9672,7 @@
     "radius": 24,
     "glyph": "星",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/utility-coming-soon.zip",
    "thumbnail": "thumbs/utility-coming-soon.svg",
@@ -9685,7 +9685,7 @@
    "brand": "迷路站",
    "tagline": "这一页，走丢了",
    "description": "链接可能已失效，回到首页或搜索你想找的内容。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -9918,7 +9918,7 @@
     "radius": 20,
     "glyph": "404",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/utility-404.zip",
    "thumbnail": "thumbs/utility-404.svg",
@@ -9931,7 +9931,7 @@
    "brand": "云启账户",
    "tagline": "欢迎回来",
    "description": "登录后继续你的工作，支持邮箱与手机号。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -10164,7 +10164,7 @@
     "radius": 18,
     "glyph": "云",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/auth-login.zip",
    "thumbnail": "thumbs/auth-login.svg",
@@ -10177,7 +10177,7 @@
    "brand": "浮层账户",
    "tagline": "一分钟完成注册",
    "description": "不离开当前页面，弹窗内完成登录注册。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -10410,7 +10410,7 @@
     "radius": 28,
     "glyph": "浮",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/auth-modal.zip",
    "thumbnail": "thumbs/auth-modal.svg",
@@ -10423,7 +10423,7 @@
    "brand": "云启状态",
    "tagline": "服务运行状态，一目了然",
    "description": "实时可用率、故障公告与维护计划。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -10656,7 +10656,7 @@
     "radius": 12,
     "glyph": "●",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/saas-status.zip",
    "thumbnail": "thumbs/saas-status.svg",
@@ -10669,7 +10669,7 @@
    "brand": "回声 Echo",
    "tagline": "把会议，变成可搜索的记忆",
    "description": "加入等待名单，首批开放时优先邀请。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -10904,7 +10904,7 @@
     "radius": 26,
     "glyph": "回",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/landing-waitlist.zip",
    "thumbnail": "thumbs/landing-waitlist.svg",
@@ -10917,7 +10917,7 @@
    "brand": "独立周刊",
    "tagline": "每周一封，讲清一个问题",
    "description": "商业、技术与个人成长的独立写作。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -11153,7 +11153,7 @@
     "radius": 4,
     "glyph": "独",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/creator-newsletter.zip",
    "thumbnail": "thumbs/creator-newsletter.svg",
@@ -11166,7 +11166,7 @@
    "brand": "码农手记",
    "tagline": "代码之外，还有生活",
    "description": "工程实践、工具与开源项目记录。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -11402,7 +11402,7 @@
     "radius": 6,
     "glyph": "码",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/blog-tech.zip",
    "thumbnail": "thumbs/blog-tech.svg",
@@ -11415,7 +11415,7 @@
    "brand": "林澈 · 全栈开发",
    "tagline": "把想法，做成产品",
    "description": "全栈工程师，专注 Web 应用与自动化工具。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -11650,7 +11650,7 @@
     "radius": 16,
     "glyph": "林",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/portfolio-developer.zip",
    "thumbnail": "thumbs/portfolio-developer.svg",
@@ -11663,7 +11663,7 @@
    "brand": "链衡 Chain",
    "tagline": "资产上链，规则透明",
    "description": "数字资产托管与合规审计工具。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -11900,7 +11900,7 @@
     "radius": 14,
     "glyph": "链",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/crypto-web3.zip",
    "thumbnail": "thumbs/crypto-web3.svg",
@@ -11913,7 +11913,7 @@
    "brand": "增长工坊",
    "tagline": "让好产品，被更多人看见",
    "description": "品牌、内容与投放的一体化增长服务。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -12149,7 +12149,7 @@
     "radius": 6,
     "glyph": "增",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/marketing-agency.zip",
    "thumbnail": "thumbs/marketing-agency.svg",
@@ -12162,7 +12162,7 @@
    "brand": "临江市政务服务",
    "tagline": "办事，一次办好",
    "description": "政务公开、在线办事与便民服务入口。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -12398,7 +12398,7 @@
     "radius": 4,
     "glyph": "临",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/gov-portal.zip",
    "thumbnail": "thumbs/gov-portal.svg",
@@ -12411,7 +12411,7 @@
    "brand": "邻里圈",
    "tagline": "同城邻里，互帮互助",
    "description": "二手闲置、拼单团购与社区活动。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -12648,7 +12648,7 @@
     "radius": 14,
     "glyph": "邻",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/community-forum.zip",
    "thumbnail": "thumbs/community-forum.svg",
@@ -12661,7 +12661,7 @@
    "brand": "江城新闻",
    "tagline": "本地大事，第一时间",
    "description": "本地新闻、民生服务与专题报道。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -12897,7 +12897,7 @@
     "radius": 0,
     "glyph": "江",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/news-portal.zip",
    "thumbnail": "thumbs/news-portal.svg",
@@ -12910,7 +12910,7 @@
    "brand": "云启定价",
    "tagline": "按需付费，透明无坑",
    "description": "月付年付灵活切换，随时升降级。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -13148,7 +13148,7 @@
     "radius": 20,
     "glyph": "¥",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/saas-pricing.zip",
    "thumbnail": "thumbs/saas-pricing.svg",
@@ -13161,7 +13161,7 @@
    "brand": "像素原野",
    "tagline": "种田、探险、交朋友",
    "description": "独立农场冒险游戏，抢先体验开放中。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -13397,7 +13397,7 @@
     "radius": 4,
     "glyph": "原",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/game-indie.zip",
    "thumbnail": "thumbs/game-indie.svg",
@@ -13410,7 +13410,7 @@
    "brand": "夜航乐队",
    "tagline": "新专辑《夜航》已上线",
    "description": "巡演、周边与歌迷社区。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -13646,7 +13646,7 @@
     "radius": 18,
     "glyph": "夜",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/music-band.zip",
    "thumbnail": "thumbs/music-band.svg",
@@ -13659,7 +13659,7 @@
    "brand": "驰远汽车",
    "tagline": "试驾一次，再决定",
    "description": "新能源车型现车，置换补贴。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -13895,7 +13895,7 @@
     "radius": 6,
     "glyph": "驰",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/auto-dealer.zip",
    "thumbnail": "thumbs/auto-dealer.svg",
@@ -13908,7 +13908,7 @@
    "brand": "木白家居",
    "tagline": "把家，装成喜欢的样子",
    "description": "全屋定制与软装搭配服务。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -14144,7 +14144,7 @@
     "radius": 10,
     "glyph": "木",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/home-interior.zip",
    "thumbnail": "thumbs/home-interior.svg",
@@ -14157,7 +14157,7 @@
    "brand": "小芽成长",
    "tagline": "玩中学，学中乐",
    "description": "3-12 岁素质课程与托管。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -14393,7 +14393,7 @@
     "radius": 30,
     "glyph": "芽",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/kids-edu.zip",
    "thumbnail": "thumbs/kids-edu.svg",
@@ -14406,7 +14406,7 @@
    "brand": "极客数码",
    "tagline": "新品首发，现货直达",
    "description": "手机、电脑与智能硬件。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -14644,7 +14644,7 @@
     "radius": 14,
     "glyph": "极",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/shop-digital.zip",
    "thumbnail": "thumbs/shop-digital.svg",
@@ -14657,7 +14657,7 @@
    "brand": "快饭团",
    "tagline": "30 分钟，热饭到手",
    "description": "附近商家在线点餐配送。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -14893,7 +14893,7 @@
     "radius": 22,
     "glyph": "饭",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/food-delivery.zip",
    "thumbnail": "thumbs/food-delivery.svg",
@@ -14906,7 +14906,7 @@
    "brand": "星野营地",
    "tagline": "睡在星空下",
    "description": "拎包露营、篝火与观星。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -15142,7 +15142,7 @@
     "radius": 24,
     "glyph": "星",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/travel-camp.zip",
    "thumbnail": "thumbs/travel-camp.svg",
@@ -15155,7 +15155,7 @@
    "brand": "洞察云",
    "tagline": "产品数据，实时洞察",
    "description": "事件分析、漏斗与留存报表。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -15393,7 +15393,7 @@
     "radius": 16,
     "glyph": "洞",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/saas-analytics.zip",
    "thumbnail": "thumbs/saas-analytics.svg",
@@ -15406,7 +15406,7 @@
    "brand": "沃禾合作社",
    "tagline": "从田间到餐桌，全程透明",
    "description": "合作社直供粮油果蔬，种植过程与检测报告可查。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -15642,7 +15642,7 @@
     "radius": 16,
     "glyph": "沃",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/agriculture.zip",
    "thumbnail": "thumbs/agriculture.svg",
@@ -15655,7 +15655,7 @@
    "brand": "星驰汽车",
    "tagline": "您的信赖之选",
    "description": "新能源车型体验中心，试驾、置换与充电服务一站式。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -15891,7 +15891,7 @@
     "radius": 18,
     "glyph": "星",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/auto-dealer-ev.zip",
    "thumbnail": "thumbs/auto-dealer-ev.svg",
@@ -15904,7 +15904,7 @@
    "brand": "椒点山城",
    "tagline": "山城味道，热辣到家",
    "description": "川菜连锁品牌站，门店点餐与外卖配送。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -16140,7 +16140,7 @@
     "radius": 20,
     "glyph": "椒",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/catering-delivery.zip",
    "thumbnail": "thumbs/catering-delivery.svg",
@@ -16153,7 +16153,7 @@
    "brand": "小树苗托育",
    "tagline": "用爱陪伴每一步成长",
    "description": "0-6 岁托育与早教，家长可视化成长记录。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -16389,7 +16389,7 @@
     "radius": 32,
     "glyph": "苗",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/childcare.zip",
    "thumbnail": "thumbs/childcare.svg",
@@ -16402,7 +16402,7 @@
    "brand": "筑工装饰",
    "tagline": "专业建筑装修与施工服务",
    "description": "家装、工装与旧房改造，报价透明、工期可查。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -16638,7 +16638,7 @@
     "radius": 6,
     "glyph": "筑",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/construction.zip",
    "thumbnail": "thumbs/construction.svg",
@@ -16651,7 +16651,7 @@
    "brand": "云港联合办公",
    "tagline": "工位套餐，参观预约",
    "description": "灵活工位、独立办公室与会议室按需租用。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -16887,7 +16887,7 @@
     "radius": 16,
     "glyph": "港",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/coworking.zip",
    "thumbnail": "thumbs/coworking.svg",
@@ -16900,7 +16900,7 @@
    "brand": "松鹤康养中心",
    "tagline": "用心守护每一段晚年时光",
    "description": "医养结合养老社区，康复护理与文化活动。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -17136,7 +17136,7 @@
     "radius": 24,
     "glyph": "鹤",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/elder-care.zip",
    "thumbnail": "thumbs/elder-care.svg",
@@ -17149,7 +17149,7 @@
    "brand": "屿光博物馆",
    "tagline": "展览与门票预约",
    "description": "常设展、特展与研学活动在线预约。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -17385,7 +17385,7 @@
     "radius": 4,
     "glyph": "屿",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/exhibition.zip",
    "thumbnail": "thumbs/exhibition.svg",
@@ -17398,7 +17398,7 @@
    "brand": "MUZE 独立时尚志",
    "tagline": "独立视角，看时尚",
    "description": "时尚评论、人物专访与趋势观察。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -17634,7 +17634,7 @@
     "radius": 0,
     "glyph": "M",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/fashion-magazine.zip",
    "thumbnail": "thumbs/fashion-magazine.svg",
@@ -17647,7 +17647,7 @@
    "brand": "纸鸢工作室",
    "tagline": "独立游戏开发组",
    "description": "小团队做有温度的游戏，开发日志公开。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -17883,7 +17883,7 @@
     "radius": 10,
     "glyph": "鸢",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/game-studio.zip",
    "thumbnail": "thumbs/game-studio.svg",
@@ -17896,7 +17896,7 @@
    "brand": "栖木家居",
    "tagline": "自然主义软装生活品牌",
    "description": "软装搭配、家具单品与空间改造咨询。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -18132,7 +18132,7 @@
     "radius": 20,
     "glyph": "栖",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/home-soft.zip",
    "thumbnail": "thumbs/home-soft.svg",
@@ -18145,7 +18145,7 @@
    "brand": "职通车",
    "tagline": "招聘求职平台",
    "description": "职位发布、简历投递与面试安排一体化。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -18382,7 +18382,7 @@
     "radius": 14,
     "glyph": "职",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/jobs-board.zip",
    "thumbnail": "thumbs/jobs-board.svg",
@@ -18395,7 +18395,7 @@
    "brand": "知涯专栏",
    "tagline": "课程、试读与订阅",
    "description": "专栏订阅与系统课程，先试读再订阅。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -18631,7 +18631,7 @@
     "radius": 8,
     "glyph": "涯",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/knowledge-pay.zip",
    "thumbnail": "thumbs/knowledge-pay.svg",
@@ -18644,7 +18644,7 @@
    "brand": "邻里帮",
    "tagline": "本地生活服务站",
    "description": "家政、维修、跑腿等社区服务预约。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -18881,7 +18881,7 @@
     "radius": 24,
     "glyph": "邻",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/local-life.zip",
    "thumbnail": "thumbs/local-life.svg",
@@ -18894,7 +18894,7 @@
    "brand": "翼通物流",
    "tagline": "全国零担整车货运专家",
    "description": "零担、整车与仓配一体化，运单全程可查。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -19131,7 +19131,7 @@
     "radius": 8,
     "glyph": "翼",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/logistics.zip",
    "thumbnail": "thumbs/logistics.svg",
@@ -19144,7 +19144,7 @@
    "brand": "闲置集市",
    "tagline": "二手交易平台",
    "description": "同城闲置买卖，验货与担保交易。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -19382,7 +19382,7 @@
     "radius": 18,
     "glyph": "闲",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/marketplace-used.zip",
    "thumbnail": "thumbs/marketplace-used.svg",
@@ -19395,7 +19395,7 @@
    "brand": "苏晚晴",
    "tagline": "独立音乐人",
    "description": "新歌、演出与歌迷信件。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -19631,7 +19631,7 @@
     "radius": 26,
     "glyph": "晴",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/music-artist.zip",
    "thumbnail": "thumbs/music-artist.svg",
@@ -19644,7 +19644,7 @@
    "brand": "拾光集",
    "tagline": "独立摄影图库",
    "description": "风光与人文摄影作品，可授权使用。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -19879,7 +19879,7 @@
     "radius": 2,
     "glyph": "拾",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/photo-gallery.zip",
    "thumbnail": "thumbs/photo-gallery.svg",
@@ -19892,7 +19892,7 @@
    "brand": "声浪电台",
    "tagline": "用声音陪伴每一天",
    "description": "访谈、故事与知识类播客，每周更新。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -20128,7 +20128,7 @@
     "radius": 22,
     "glyph": "声",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/podcast.zip",
    "thumbnail": "thumbs/podcast.svg",
@@ -20141,7 +20141,7 @@
    "brand": "锐驰体育俱乐部",
    "tagline": "赛事、会员与报名",
    "description": "青少年培训、成人联赛与场馆预订。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -20377,7 +20377,7 @@
     "radius": 12,
     "glyph": "锐",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/sports-club.zip",
    "thumbnail": "thumbs/sports-club.svg",
@@ -20390,7 +20390,7 @@
    "brand": "幕间视频",
    "tagline": "发现好视频",
    "description": "短视频与纪录片频道，创作者入驻。",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -20626,12 +20626,12 @@
     "radius": 16,
     "glyph": "幕",
     "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-    "version": "2.0.0"
+    "version": "2.1.0"
    },
    "download": "downloads/video-channel.zip",
    "thumbnail": "thumbs/video-channel.svg",
    "screenshot": "thumbs/video-channel.png"
   }
  ],
- "designVersion": "2.0.0"
+ "designVersion": "2.1.0"
 }

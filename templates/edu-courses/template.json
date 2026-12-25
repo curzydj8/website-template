@@ -5,7 +5,7 @@
  "brand": "青禾课堂",
  "tagline": "把难的，讲简单",
  "description": "编程、设计与职场技能的系统课程。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 22,
   "glyph": "青",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/edu-courses.zip",
  "thumbnail": "thumbs/edu-courses.svg",

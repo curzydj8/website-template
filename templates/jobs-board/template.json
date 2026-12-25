@@ -5,7 +5,7 @@
  "brand": "职通车",
  "tagline": "招聘求职平台",
  "description": "职位发布、简历投递与面试安排一体化。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -242,7 +242,7 @@
   "radius": 14,
   "glyph": "职",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/jobs-board.zip",
  "thumbnail": "thumbs/jobs-board.svg",

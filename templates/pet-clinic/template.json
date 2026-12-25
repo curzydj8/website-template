@@ -5,7 +5,7 @@
  "brand": "安宠动物医院",
  "tagline": "毛孩子的健康管家",
  "description": "疫苗、绝育与内科诊疗，24 小时急诊。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 20,
   "glyph": "安",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/pet-clinic.zip",
  "thumbnail": "thumbs/pet-clinic.svg",

@@ -5,7 +5,7 @@
  "brand": "拾光婚礼",
  "tagline": "把日子，过成纪念",
  "description": "婚礼策划、摄影与场地一站式服务。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 30,
   "glyph": "拾",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/event-wedding.zip",
  "thumbnail": "thumbs/event-wedding.svg",
