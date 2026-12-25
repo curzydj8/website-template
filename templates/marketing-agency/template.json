@@ -5,7 +5,7 @@
  "brand": "增长工坊",
  "tagline": "让好产品，被更多人看见",
  "description": "品牌、内容与投放的一体化增长服务。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "brutal-warm",
+  "styleName": "增长机构·橙色野兽派",
+  "palette": {
+   "bg": "#fdf3e7",
+   "ink": "#2b1a08",
+   "accent": "#c2410c",
+   "accent2": "#ffd9a8"
+  },
+  "font": "hei",
+  "radius": 6,
+  "glyph": "增",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/marketing-agency.zip",
+ "thumbnail": "thumbs/marketing-agency.svg",
+ "screenshot": "thumbs/marketing-agency.png"
 }
