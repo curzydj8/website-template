@@ -1,0 +1,54 @@
+{
+ "id": "tpl-estate-rental",
+ "slug": "estate-rental",
+ "name": "长租公寓",
+ "brand": "栖迟公寓",
+ "tagline": "拎包入住，长住优惠",
+ "description": "青年长租公寓，月付押一，管家服务。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "房产",
+  "tertiary": "长租公寓"
+ },
+ "style": "分栏 Split",
+ "layout": 0,
+ "accent": "#6d28d9",
+ "tags": [
+  "房产",
+  "长租公寓",
+  "行业服务站",
+  "月付押一",
+  "管家服务",
+  "公共空间"
+ ],
+ "features": [
+  "月付押一",
+  "管家服务",
+  "公共空间",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 92,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "estate-rental/index.html",
+ "metaFile": "estate-rental/template.json",
+ "updatedAt": "2026-12-25"
+}
