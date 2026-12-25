@@ -5,7 +5,7 @@
  "brand": "衡策咨询",
  "tagline": "把复杂问题，拆成可执行的下一步",
  "description": "为成长型企业提供战略、运营与数字化咨询，陪跑到结果落地。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "分栏 Split",
  "layout": 0,
- "accent": "#b3541e",
+ "accent": "#9a3412",
  "tags": [
   "企业站",
   "咨询企业",
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "editorial",
+  "styleName": "编辑部衬线·咨询报告",
+  "palette": {
+   "bg": "#f6f1e7",
+   "ink": "#20242b",
+   "accent": "#9a3412",
+   "accent2": "#e7dcc4"
+  },
+  "font": "serif",
+  "radius": 4,
+  "glyph": "衡",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/corp-consulting.zip",
+ "thumbnail": "thumbs/corp-consulting.svg",
+ "screenshot": "thumbs/corp-consulting.png"
 }
