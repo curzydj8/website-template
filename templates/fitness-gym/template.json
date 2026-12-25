@@ -5,7 +5,7 @@
  "brand": "力场健身",
  "tagline": "练一次，算一次",
  "description": "月卡灵活，私教与团课齐全。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "深色 Dark",
  "layout": 2,
- "accent": "#84cc16",
+ "accent": "#a3e635",
  "tags": [
   "健身美容",
   "健身房",
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "athletic",
+  "styleName": "运动力量·斜切",
+  "palette": {
+   "bg": "#101312",
+   "ink": "#eef2ee",
+   "accent": "#a3e635",
+   "accent2": "#1e2420"
+  },
+  "font": "hei",
+  "radius": 4,
+  "glyph": "力",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/fitness-gym.zip",
+ "thumbnail": "thumbs/fitness-gym.svg",
+ "screenshot": "thumbs/fitness-gym.png"
 }
