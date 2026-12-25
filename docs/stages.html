@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分阶段编写顺序（十六题综合） · website-template</title><meta name="description" content="原创开源网站模板库: 模板预览、分类看板与文档"><style>
+:root{--bg:#fff;--fg:#111827;--mut:#5b6472;--card:#f6f7f9;--line:#e2e5ea;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#e8ebef;--mut:#9aa3af;--card:#171c22;--line:#262d36;--acc:#60a5fa}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header .logo{font-weight:700}header a{color:var(--fg);text-decoration:none}header nav a{color:var(--mut);margin-right:14px}
+header nav a:hover{color:var(--acc)}main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px}.card p{margin:0;color:var(--mut);font-size:14px}
+.stat{font-size:30px;font-weight:700}.mut{color:var(--mut)}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:90px}.bar i{display:block;height:8px;background:var(--acc);border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--line);margin:12px 0;padding:2px 14px;color:var(--mut)}
+.note{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+</style></head><body><header><a class="logo" href="../index.html">website-template</a><nav><a href="../index.html">首页</a><a href="../templates/index.html">模板库</a><a href="../dashboard.html">看板</a><a href="../docs/index.html">文档</a></nav></header><main><h1>分阶段编写顺序（十六题综合）</h1>
+<table><thead><tr><th>阶段</th><th>交付物</th><th>验收</th><th>依赖</th></tr></thead><tbody><tr><td>1 数据层</td><td>SQLite 表 settings/pages/posts/versions + 页面 JSON schema</td><td>种子数据可查</td><td>无</td></tr><tr><td>2 API 层</td><td>REST settings/pages/posts/impact/publish</td><td>curl 全通</td><td>1</td></tr><tr><td>3 前台渲染</td><td>首页/列表/详情，CSS 变量主题</td><td>改主题色刷新生效</td><td>2</td></tr><tr><td>4 管理后台</td><td>全维度设置表单+文章 CRUD</td><td>改 logo 即时生效</td><td>2</td></tr><tr><td>5 拖拽编辑器</td><td>区块拖拽/增删/属性面板</td><td>排序保存后前台顺序变</td><td>1,2</td></tr><tr><td>6 依赖图</td><td>节点=设置项/页面/区块，边=引用；影响分析 BFS</td><td>/api/impact 列受影响页</td><td>1</td></tr><tr><td>7 发布版本</td><td>快照/回滚基础</td><td>publish 后 versions 有记录</td><td>2</td></tr><tr><td>8 静态化改善</td><td>SEO meta、图片懒加载、CDN 缓存、ISR 按需再生（规划）</td><td>Lighthouse</td><td>3</td></tr></tbody></table>
+<h1>模块细分层级</h1>
+<p>网站 → 页面(page) → 区块(block: hero/text/posts) → 组件(component: button) → 元素(element) → 属性(props)。 每级 JSON 节点 {id,type,props,children}，后台按级编辑；再细分到属性即叶子，不再拆。 页面组成部分：HTML 结构、CSS 样式（变量令牌）、JS 脚本、数据（API/DB）、资源（图片/字体）、状态、路由、构建产物。</p>
+<h1>独立编译</h1>
+<p>本模板零构建：静态文件与 API 分离，改任一 public 文件只影响该文件。 规模化路线：组件级增量构建（Vite/模块联邦微前端）、只编译改动组件并热更新； 依赖图拓扑排序决定编译顺序，循环依赖用 DFS 检测并以事件/状态层打破。</p>
+<h1>静态网站问题与改善</h1>
+<p>SEO：SSR/预渲染+meta；首屏：关键 CSS 内联、图片压缩懒加载；构建慢：增量构建/ISR； 动态功能：API 岛屿式注入；缓存：CDN+内容哈希；国际化：文案抽离语言包。</p></main><footer>纯开源不收费 · MIT · 模板为原创单文件页面; 后台/API/登录需本地运行 server.py, 本静态站不含后端。</footer></body></html>

@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>开源模板库（原创） · website-template</title><meta name="description" content="原创开源网站模板库: 模板预览、分类看板与文档"><style>
+:root{--bg:#fff;--fg:#111827;--mut:#5b6472;--card:#f6f7f9;--line:#e2e5ea;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#e8ebef;--mut:#9aa3af;--card:#171c22;--line:#262d36;--acc:#60a5fa}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header .logo{font-weight:700}header a{color:var(--fg);text-decoration:none}header nav a{color:var(--mut);margin-right:14px}
+header nav a:hover{color:var(--acc)}main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px}.card p{margin:0;color:var(--mut);font-size:14px}
+.stat{font-size:30px;font-weight:700}.mut{color:var(--mut)}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:90px}.bar i{display:block;height:8px;background:var(--acc);border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--line);margin:12px 0;padding:2px 14px;color:var(--mut)}
+.note{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+</style></head><body><header><a class="logo" href="../index.html">website-template</a><nav><a href="../index.html">首页</a><a href="../templates/index.html">模板库</a><a href="../dashboard.html">看板</a><a href="../docs/index.html">文档</a></nav></header><main><h1>开源模板库（原创）</h1>
+<p>82 个原创网站模板，多级分类管理：一级 12 大类（SaaS 官网、博客资讯、 电商独立站、个人作品集、后台控制台、营销官网、营销落地页、工具状态页、 文档帮助、行业服务站、政务门户、社区门户）→ 二级 34 类 → 三级具体模板。</p>
+<ul><li>在线预览：https://curzydj8.github.io/website-template/templates/</li></ul>
+<p>索引页支持同义词搜索、一/二/三级与版式筛选、质量分排序、收藏、对比、深色模式。 每模板三端同步（桌面 &gt;1024 / 平板 641-1024 / 手机 ≤640）， <code>preview.html?slug=&lt;slug&gt;</code> 可切换桌面 1280 / 平板 820 / 手机 390 查看。</p>
+<ul><li>五层组织：前端（页面/组件/样式/交互）、后端（API/鉴权/业务/任务）、</li></ul>
+<p>数据库（表结构/索引/迁移/备份）、管理后台（用户/内容/数据/设置）、 部署运维（构建/发布/监控/日志/回滚）；每模板 template.json 的 layers 按细分标注，fullstack 模板五层齐全、纯前端标注可选方案，详见 <code>STACK.md</code>。</p>
+<ul><li>每个模板是独立单文件 <code>templates/&lt;slug&gt;/index.html</code>（内联 CSS/JS，</li></ul>
+<p>无外部依赖、无外部图片），同目录 <code>template.json</code> 为元数据 （多级分类、标签、版本、质量分级、特性、兼容性）。</p>
+<ul><li><code>catalog.json</code> 为机器可读总目录（schema v2，含 taxonomy 与同义词表）。</li><li>每个模板内置：深色模式、中英切换、SEO JSON-LD/OG、无障碍跳过链接与焦点态、</li></ul>
+<p>打印样式、Cookie 同意、表单校验与蜜罐防垃圾、响应式断点。</p>
+<ul><li>重新生成：<code>python3 scripts/build_templates.py</code></li><li>逐模板验收：<code>python3 scripts/validate_templates.py</code></li></ul>
+<p>（完整性/清晰度/专业度检查，任一失败退出码非 0）</p>
+<h2>原创与许可</h2>
+<p>全部模板为本仓库原创实现，文案、视觉与代码均为自有，以 MIT 许可发布 （见仓库根目录 LICENSE），可自由使用、修改与商用，保留许可声明即可。 开发前仅参考了公开模板市场的分类与功能覆盖面（行业分类、常见区块与 功能清单），未复制任何开源或收费模板的代码、文案与素材。</p>
+<ul><li>内容层级：正常 8 级为基准，复杂类型更多（电商/SaaS 10 级、后台 11 级、</li></ul>
+<p>法律金融/社区/政务 9 级），简单类型更少（工具页 6 级、落地页/作品集 7 级）； 每模板 catalog 的 contentLevels 标注层级与完整度，detail 按组件变体等最细粒度标注。</p>
+<ul><li>完整多级分类树见 <code>TAXONOMY.md</code>。</li></ul>
+<p>&lt;!-- delivery-labels --&gt;</p>
+<h2>交付能力标注（每个模板如实标注，不夸大）</h2>
+<p>每个模板的 <code>template.json</code> / <code>catalog.json</code> 含 <code>delivery</code> 字段，索引页卡片、 ZIP 内 README 同步显示徽章：</p>
+<table><thead><tr><th>字段</th><th>取值</th><th>含义</th></tr></thead><tbody><tr><td><code>backendStatus</code></td><td><code>frontend-only</code></td><td>纯前端单文件，后端可选、需自行接入</td></tr><tr><td><code>backendStatus</code></td><td><code>spec-only</code></td><td>五层（后端/数据库/后台/部署）规格已标注，但 ZIP 内<strong>没有可运行的服务端代码</strong></td></tr><tr><td><code>authMode</code></td><td><code>local-demo</code></td><td>七级权限矩阵与注册/登录表单为前端演示，不创建真实账号/会话；正式环境需自接后端</td></tr><tr><td><code>formMode</code></td><td><code>local-demo</code></td><td>联系表单只做本地校验（蜜罐+隐私同意）与成功态演示，<strong>不发送到任何服务器</strong></td></tr><tr><td><code>requiresServer</code></td><td><code>false</code></td><td>解压后直接打开 <code>index.html</code>（file://）或放任意静态托管即可；接真实表单/账号时才需服务器</td></tr><tr><td><code>browserTested</code></td><td><code>true</code></td><td>已把 ZIP 解压后用无头 Chromium 以 file:// 打开实测（主题/语言/筛选/表单/注册交互，控制台零报错），见 <code>templates/ZIP_ACCEPTANCE.md</code></td></tr></tbody></table>
+<p>下载完整性：<code>templates/downloads/SHA256SUMS.txt</code> 为 82 个 ZIP 的 SHA-256 校验清单（<code>sha256sum -c SHA256SUMS.txt</code>），<code>catalog.json</code> 每条另含 <code>downloadSha256</code> / <code>downloadBytes</code>。ZIP 内含完整 MIT 许可文本（LICENSE）。 &lt;!-- /delivery-labels --&gt;</p>
+<h2>模块按需裁剪（Batch4）</h2>
+<p>每个模板分必需模块（hero/services/contact + 行业必需，如电商 items、政务 faq）与可选模块 （about/items/process/reviews/guarantee/cases/security/faq/roles/stack/cookie）。 导出时可关非必要区块，必需模块拒绝关闭，导航死链同步去掉：</p>
+<pre><code>python3 scripts/trim_template.py --list saas-ai
+python3 scripts/trim_template.py saas-ai --without roles,reviews,cookie --out /tmp/saas.zip
+python3 scripts/trim_template.py saas-ai --only-core --out /tmp/saas-core.zip</code></pre>
+<p>catalog.json / template.json 的 <code>modules</code> 字段标注每模板 required/optional。</p></main><footer>纯开源不收费 · MIT · 模板为原创单文件页面; 后台/API/登录需本地运行 server.py, 本静态站不含后端。</footer></body></html>

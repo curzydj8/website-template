@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>升级报告 v3（按 ChatGPT 审查 12 阶段路线） · website-template</title><meta name="description" content="原创开源网站模板库: 模板预览、分类看板与文档"><style>
+:root{--bg:#fff;--fg:#111827;--mut:#5b6472;--card:#f6f7f9;--line:#e2e5ea;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#e8ebef;--mut:#9aa3af;--card:#171c22;--line:#262d36;--acc:#60a5fa}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header .logo{font-weight:700}header a{color:var(--fg);text-decoration:none}header nav a{color:var(--mut);margin-right:14px}
+header nav a:hover{color:var(--acc)}main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px}.card p{margin:0;color:var(--mut);font-size:14px}
+.stat{font-size:30px;font-weight:700}.mut{color:var(--mut)}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:90px}.bar i{display:block;height:8px;background:var(--acc);border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--line);margin:12px 0;padding:2px 14px;color:var(--mut)}
+.note{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+</style></head><body><header><a class="logo" href="../index.html">website-template</a><nav><a href="../index.html">首页</a><a href="../templates/index.html">模板库</a><a href="../dashboard.html">看板</a><a href="../docs/index.html">文档</a></nav></header><main><h1>升级报告 v3（按 ChatGPT 审查 12 阶段路线）</h1>
+<p>日期 2026-12-25。零第三方依赖保留（Python 标准库 + SQLite）。当时测试 13/13 通过 （<code>python3 -m unittest discover -s tests -v</code>）。</p>
+<blockquote>更新注（2026-12-25 Batch2 文档同步）：本报告为 v3 升级当时快照，下表 13 项与 「备份恢复手动/无 CI/三角色 RBAC」等口径已被后续轮次 supersede——现行测试 25 项（Batch2 后口径，以 tests/test_template.py 实际方法数为准）； RBAC 已扩为七级注册分级；评论 API、账号自助导出/删除已落地；Batch1 已落地 默认 admin 强制改密、备份恢复脚本+迁移前自动备份、Docker/compose、CI 已启用 并跑绿、每模板 delivery 交付标注、ZIP SHA256 校验清单。现行口径见 docs/ROADMAP_16_STAGES.md、docs/SPEC_15.md、docs/API.md。性能基线（本机 20 次均值）：</blockquote>
+<p><code>/</code> 11.1ms、<code>/api/settings</code> 1.7ms、<code>/api/impact</code> 1.9ms、<code>/api/selfcheck</code> 2.2ms。</p>
+<table><thead><tr><th>阶段</th><th>内容</th><th>完成度</th><th>证据/说明</th></tr></thead><tbody><tr><td>0 基线</td><td>升级前备份+回归</td><td>✅</td><td>backups/pre-upgrade-*.tar.gz、server-v2.py.bak；旧功能保留（设置/拖拽/上传/版本/导出）</td></tr><tr><td>1 模块边界</td><td>分层 app.db/domain/render + server HTTP 层</td><td>✅</td><td>业务不再全挤 server.py（221→分层）；⚠️ 未做架构检查脚本</td></tr><tr><td>2 数据库</td><td>迁移管理器+checksum+幂等、四版本分离、乐观锁</td><td>✅</td><td>schema_migrations v1-3；pages schema/document_version、settings version、posts version；冲突 409 实测</td></tr><tr><td>3 组件引擎</td><td>稳定ID、定义/实例分离、属性Schema校验、插槽、错误隔离</td><td>🟡</td><td>COMPONENT_DEFS+validate_page（嵌套约束/重复ID/类型范围）；单组件异常不崩页；⚠️ 插槽仅 children 一种，属性迁移未做</td></tr><tr><td>4 编辑器</td><td>Command撤销重做、图层树、嵌套约束、自动保存草稿、多设备预览</td><td>🟡</td><td>Ctrl+Z/Y 快照栈、图层树、草稿 /draft、375/768/1280 预览；⚠️ 快照式撤销非命令对象，拖拽仍 HTML5 原生</td></tr><tr><td>5 配置与内容</td><td>配置分层继承、内容生命周期+定时发布</td><td>✅</td><td>system&lt;website&lt;page 深合并 /api/config/resolved；posts draft/published/archived+publish_at 过滤；⚠️ 无审核流/定时任务器（靠查询时过滤）</td></tr><tr><td>6 依赖图与事件</td><td>多类型边、循环检测、outbox、删除引用检查</td><td>✅</td><td>token/config/component/content/media 边；DFS 环检；outbox_events+dispatch；删 token/媒体有引用 409</td></tr><tr><td>7 缓存增量</td><td>渲染指纹、ETag、缓存表</td><td>🟡</td><td>输入版本指纹 render_cache，X-Cache HIT/MISS，304；⚠️ 全页级，未做到区块级增量</td></tr><tr><td>8 组件独立构建</td><td>manifest+哈希+原子替换</td><td>🟡</td><td>components/button,hero；bundle.json os.replace 原子；⚠️ 标准库受限构建（打包校验，非 JS/CSS 编译优化），构建产物未接入前台渲染管线</td></tr><tr><td>9 静态发布</td><td>Release Manifest、原子发布、sitemap/robots/404</td><td>✅</td><td>releases/&lt;时间戳&gt;/+current 链接、dist 原子替换、manifest 锁输入版本与文件哈希</td></tr><tr><td>10 安全</td><td>CSRF、登录限流、RBAC、审计、备份</td><td>🟡</td><td>双提交 CSRF（写操作 403 实测）、5分钟10次限流、admin/editor/viewer 角色权限（现七级，见更新注）、audit_logs、backup zip；⚠️ 无 HTTPS（需反代）、当时备份恢复无一键接口（现已有 backup/restore 脚本，见更新注）、SVG 仅拒 script</td></tr><tr><td>11 测试</td><td>unittest 分层、自检、性能基线</td><td>🟡</td><td>当时 13 测试（domain 单测+HTTP 集成，现 25 项见更新注）；/api/selfcheck；基线见上；⚠️ 当时无故障注入/持续回归 CI（CI 现已启用，见更新注）</td></tr></tbody></table>
+<h2>四类变更分离</h2>
+<p>A 配置（设置/令牌/配置层）→ 即时生效不编译；B 页面渲染（页面 JSON/文章）→ 只影响相关页； C 组件构建（manifest/模板）→ bundle 哈希，不自动发布；D 静态导出 → 锁定版本生成 release。 全部记入 change_records + outbox 事件，/api/changes 可查，测试断言 A/B/C/D 齐全。</p>
+<h2>精细化管理</h2>
+<ul><li>属性级：prop_diff 属性路径差异（如 theme.primary、blocks[0].props.title），保存返回 changedPaths，审计记差异。</li><li>令牌级：三层 primitive→semantic→component（button.bg→color.brand.primary→color.blue.600），</li></ul>
+<p>页面 props 可写 <code>token:color.brand.primary</code>，改令牌走影响分析，成环拒绝回滚。</p>
+<ul><li>权限级：RBAC 三角色 + 权限点（config.update/page.update/token.update/media.upload/release.publish/content.*），</li></ul>
+<p>viewer 写操作 403 实测；⚠️ 未到属性级权限/资源范围授权。</p>
+<h2>已知风险</h2>
+<p>默认密码 admin123 上线必改；单机 SQLite 不适合高并发；http.server 非生产级服务器； 组件构建产物未接渲染；备份恢复当时手动（现已有脚本+CI 演练，见更新注）；无多站点/多语言/搜索。</p></main><footer>纯开源不收费 · MIT · 模板为原创单文件页面; 后台/API/登录需本地运行 server.py, 本静态站不含后端。</footer></body></html>

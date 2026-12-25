@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>可选 OAuth 登录(阶段3) · website-template</title><meta name="description" content="原创开源网站模板库: 模板预览、分类看板与文档"><style>
+:root{--bg:#fff;--fg:#111827;--mut:#5b6472;--card:#f6f7f9;--line:#e2e5ea;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#e8ebef;--mut:#9aa3af;--card:#171c22;--line:#262d36;--acc:#60a5fa}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header .logo{font-weight:700}header a{color:var(--fg);text-decoration:none}header nav a{color:var(--mut);margin-right:14px}
+header nav a:hover{color:var(--acc)}main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px}.card p{margin:0;color:var(--mut);font-size:14px}
+.stat{font-size:30px;font-weight:700}.mut{color:var(--mut)}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:90px}.bar i{display:block;height:8px;background:var(--acc);border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--line);margin:12px 0;padding:2px 14px;color:var(--mut)}
+.note{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+</style></head><body><header><a class="logo" href="../index.html">website-template</a><nav><a href="../index.html">首页</a><a href="../templates/index.html">模板库</a><a href="../dashboard.html">看板</a><a href="../docs/index.html">文档</a></nav></header><main><h1>可选 OAuth 登录(阶段3)</h1>
+<p><code>app/oauth.py</code> 是零第三方依赖的 OAuth2 授权码 + PKCE 模块。 <strong>默认关闭</strong>: 不配置任何环境变量时状态为 <code>disabled</code>, 密码登录照常, 不破坏零依赖默认; 配置后为可选登录; 再开 <code>FORCE_OAUTH=1</code> 为强制 OAuth。</p>
+<h2>环境变量</h2>
+<table><thead><tr><th>变量</th><th>说明</th></tr></thead><tbody><tr><td><code>OAUTH_GITHUB_CLIENT_ID</code> / <code>OAUTH_GITHUB_CLIENT_SECRET</code></td><td>GitHub OAuth App</td></tr><tr><td><code>OAUTH_GOOGLE_CLIENT_ID</code> / <code>OAUTH_GOOGLE_CLIENT_SECRET</code></td><td>Google OAuth 客户端</td></tr><tr><td><code>OAUTH_&lt;NAME&gt;_CLIENT_ID</code> / <code>_CLIENT_SECRET</code></td><td>任意通用 provider(名字自定)</td></tr><tr><td><code>OAUTH_PROVIDERS=foo,bar</code></td><td>声明通用 provider 名(github/google 无需声明)</td></tr><tr><td><code>OAUTH_&lt;NAME&gt;_AUTHORIZE_URL</code> / <code>_TOKEN_URL</code> / <code>_USERINFO_URL</code></td><td>端点; 通用 provider 必填, github/google 有内置默认, 也可覆盖</td></tr><tr><td><code>OAUTH_&lt;NAME&gt;_SCOPE</code></td><td>覆盖默认 scope(github: <code>read:user user:email</code>; google: <code>openid email profile</code>)</td></tr><tr><td><code>OAUTH_REDIRECT_BASE</code></td><td>站点对外地址, 回调默认为 <code>&lt;base&gt;/auth/&lt;name&gt;/callback</code></td></tr><tr><td><code>OAUTH_&lt;NAME&gt;_REDIRECT_URI</code></td><td>单独覆盖某 provider 的回调地址</td></tr><tr><td><code>OAUTH_STATE_SECRET</code></td><td>可选: 开启 HMAC 签名 state(无状态校验); 不设则用随机 state + 服务端保存比对</td></tr><tr><td><code>FORCE_OAUTH=1</code></td><td>强制 OAuth(别名 <code>OAUTH_FORCE=1</code>)</td></tr></tbody></table>
+<p>密钥只从环境变量读, 永不落库、写日志、回接口; <code>oauth_status()</code> 只报 provider 名与 scope。provider 处登记的回调地址必须与 <code>&lt;OAUTH_REDIRECT_BASE&gt;/auth/&lt;name&gt;/callback</code> 完全一致。</p>
+<h2>三种模式</h2>
+<ul><li><code>disabled</code>(未配置): 入口不出现, 密码登录照常。本模块不假装可用。</li><li><code>optional</code>(已配置): OAuth 与密码登录并存。</li><li><code>forced</code>(<code>FORCE_OAUTH=1</code> 且已配置): <code>password_login_allowed()</code> 为假,</li></ul>
+<p>server 应拒绝密码登录; 未登录访问受保护页时 <code>login_gate_decision()</code> 返回 <code>redirect_oauth</code>。</p>
+<ul><li><code>forced-unconfigured</code>(强制开关开了但没配 provider): 配置错误。</li></ul>
+<p><code>login_gate_decision()</code> 返回 <code>deny_unconfigured</code> fail-closed, 页面应明说配置错误, 不要悄悄放行密码登录。<strong>先配好 provider 再开强制。</strong></p>
+<h2>流程(server 接线时)</h2>
+<ol><li><code>GET /auth/&lt;provider&gt;</code> 调 <code>begin_flow(provider, next_path=...)</code>,</li></ol>
+<p>把返回的 <code>state</code> 与 <code>code_verifier</code> 存 HttpOnly cookie/session, 302 跳 <code>authorize_url</code>。</p>
+<ol><li><code>GET /auth/&lt;provider&gt;/callback?code&amp;state</code>: 先 <code>verify_state()</code></li></ol>
+<p>(或 <code>verify_signed_state()</code>)校验 state, 失败直接拒绝; 再 <code>exchange_code()</code> 换 token, <code>fetch_userinfo()</code> 取身份。</p>
+<ol><li>用 <code>(provider, subject)</code> 查本地账号: 已绑定则签发本站 session;</li></ol>
+<p>未绑定则建号(需新增绑定表, 见缺口)或走绑定流程。</p>
+<ol><li><code>next_path</code> 已过 <code>safe_next_path()</code> 过滤, 只放行站内相对路径。</li></ol>
+<p><code>exchange_code</code> / <code>fetch_userinfo</code> 的 <code>opener</code> 参数可注入, 测试里用 mock, 不打真实网络(<code>tests/test_phase3.py</code>)。</p>
+<h2>已知缺口</h2>
+<ul><li>server.py 路由尚未接线(本阶段只交模块 + 文档, 路由清单见阶段报告)。</li><li>无账号绑定表: 需新增 <code>oauth_identities(provider, subject, user_id, ...)</code></li></ul>
+<p>及迁移; email 可能为空(GitHub 未公开邮箱), 不能拿空 email 建号, 需再查 GitHub <code>/user/emails</code> 或让用户补填。</p>
+<ul><li>不做 refresh token 续期与登出联动(revoke): 本站 session 独立,</li></ul>
+<p>provider token 用完即弃, 不落库。</p>
+<ul><li>Google id_token 未做签名校验: 当前只用 userinfo 接口结果,</li></ul>
+<p>若改用 id_token 必须先验签(JWKS)。</p></main><footer>纯开源不收费 · MIT · 模板为原创单文件页面; 后台/API/登录需本地运行 server.py, 本静态站不含后端。</footer></body></html>

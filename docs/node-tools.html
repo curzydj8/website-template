@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Node 工具链(零依赖) · website-template</title><meta name="description" content="原创开源网站模板库: 模板预览、分类看板与文档"><style>
+:root{--bg:#fff;--fg:#111827;--mut:#5b6472;--card:#f6f7f9;--line:#e2e5ea;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#e8ebef;--mut:#9aa3af;--card:#171c22;--line:#262d36;--acc:#60a5fa}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header .logo{font-weight:700}header a{color:var(--fg);text-decoration:none}header nav a{color:var(--mut);margin-right:14px}
+header nav a:hover{color:var(--acc)}main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px}.card p{margin:0;color:var(--mut);font-size:14px}
+.stat{font-size:30px;font-weight:700}.mut{color:var(--mut)}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:90px}.bar i{display:block;height:8px;background:var(--acc);border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--line);margin:12px 0;padding:2px 14px;color:var(--mut)}
+.note{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+</style></head><body><header><a class="logo" href="../index.html">website-template</a><nav><a href="../index.html">首页</a><a href="../templates/index.html">模板库</a><a href="../dashboard.html">看板</a><a href="../docs/index.html">文档</a></nav></header><main><h1>Node 工具链(零依赖)</h1>
+<p>不需要 <code>npm install</code>: 只用 Node &gt;= 18 内置模块。镜像 Python 侧工具功能, 给习惯 Node 的使用者同样的 search / list / validate / build。</p>
+<pre><code>cd node
+node cli.js search 餐厅            # 同义词扩展搜索(同模板库页面)
+node cli.js search pricing --json  # 机器可读输出
+node cli.js list --primary 行业服务站 --min-quality 92
+node cli.js validate               # 校验全部模板, 失败退出码 1
+node build.mjs                     # 先 validate, 再构建 Pages 静态站到 ../dist
+node --test                        # 跑测试
+# 或用 npm scripts: npm run search -- 餐厅 / npm run validate / npm run build / npm test</code></pre>
+<h2>命令</h2>
+<ul><li><code>search &lt;关键词...&gt;</code>: 按名称/品牌/标签/分类/风格匹配, 词表同义词双向扩展</li></ul>
+<p>(源自 <code>templates/catalog.json</code> 的 <code>synonyms</code>), 质量分次序。</p>
+<ul><li><code>list</code>: 列出模板; <code>--primary</code> / <code>--secondary</code> / <code>--style</code> / <code>--min-quality</code> 过滤。</li><li><code>validate</code>: 镜像 <code>scripts/validate_templates.py</code> 的核心检查(结构/SEO/</li></ul>
+<p>深色/i18n/a11y/五层/交付标签/下载 SHA 等)。Python 版仍是完整门禁 (30+ 项), 两边结论应在真实损坏时一致。</p>
+<ul><li><code>build.mjs</code>: 先 validate(失败中止), 再调用 <code>scripts/build_pages.py</code></li></ul>
+<p>生成 <code>dist/</code>(单一生成器, 避免双份逻辑漂移)。支持 <code>--out</code> / <code>--base-url</code> 透传, <code>--skip-validate</code> 跳过校验; Python 解释器可用 <code>PYTHON=</code> 指定。</p>
+<p>通用选项: <code>--root &lt;仓库目录&gt;</code>(默认 <code>node/</code> 上级, 或环境变量 <code>WT_ROOT</code>)、 <code>--limit n</code>、<code>--json</code>。</p></main><footer>纯开源不收费 · MIT · 模板为原创单文件页面; 后台/API/登录需本地运行 server.py, 本静态站不含后端。</footer></body></html>

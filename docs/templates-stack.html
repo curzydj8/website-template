@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五层构成说明（前端 / 后端 / 数据库 / 管理后台 / 部署运维） · website-template</title><meta name="description" content="原创开源网站模板库: 模板预览、分类看板与文档"><style>
+:root{--bg:#fff;--fg:#111827;--mut:#5b6472;--card:#f6f7f9;--line:#e2e5ea;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#e8ebef;--mut:#9aa3af;--card:#171c22;--line:#262d36;--acc:#60a5fa}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header .logo{font-weight:700}header a{color:var(--fg);text-decoration:none}header nav a{color:var(--mut);margin-right:14px}
+header nav a:hover{color:var(--acc)}main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px}.card p{margin:0;color:var(--mut);font-size:14px}
+.stat{font-size:30px;font-weight:700}.mut{color:var(--mut)}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:90px}.bar i{display:block;height:8px;background:var(--acc);border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--line);margin:12px 0;padding:2px 14px;color:var(--mut)}
+.note{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+</style></head><body><header><a class="logo" href="../index.html">website-template</a><nav><a href="../index.html">首页</a><a href="../templates/index.html">模板库</a><a href="../dashboard.html">看板</a><a href="../docs/index.html">文档</a></nav></header><main><h1>五层构成说明（前端 / 后端 / 数据库 / 管理后台 / 部署运维）</h1>
+<p>每个模板的 <code>template.json</code>/<code>catalog.json</code> 含 <code>layers</code> 五层构成与 <code>delivery</code> 交付标注（backendStatus frontend-only/spec-only、authMode/formMode local-demo、requiresServer、browserTested，如实标注不夸大；ZIP 含 SHA256 校验清单）； <code>type=fullstack</code> 的模板五层齐全（前端页面 + 后端 API 规格 + 数据库结构 + 管理后台规格 + 部署运维说明），<code>type=frontend</code> 的纯前端模板标注其余层可选方案。</p>
+<h2>1. 前端 Frontend</h2>
+<p>单文件 HTML（内联 CSS/JS），三端同步响应式：桌面 &gt;1024px、平板 641-1024px、 手机 ≤640px。预览页 <code>preview.html?slug=&lt;slug&gt;</code> 可切换三端尺寸查看。</p>
+<ul><li>页面：首页/列表/详情/联系（单页分区，锚点导航）</li><li>组件：导航、Hero、服务/商品卡片、FAQ、联系表单、页脚、Cookie 提示</li><li>样式：CSS 变量主题、深色模式、打印样式、焦点态、无障碍跳过链接</li><li>交互：分类筛选、深色切换、中英切换、表单校验与蜜罐防垃圾</li></ul>
+<h2>2. 后端 Backend（fullstack 规格）</h2>
+<p>REST API（零依赖 Python 或任意框架实现）：</p>
+<ul><li><code>GET /api/items</code> 列表（分页/筛选）、<code>GET /api/items/&lt;id&gt;</code> 详情</li><li><code>POST /api/inquiries</code> 表单提交（蜜罐字段校验、限流）</li><li><code>POST /api/auth/login</code> 登录（PBKDF2 哈希、HttpOnly session）</li><li>写操作需登录 + CSRF；RBAC 七级注册分级：guest → user → member →</li></ul>
+<p>contributor → editor → admin → super_admin（viewer 为旧版兼容，见 docs/USER_ROLES.md）； 仓库后端已实现注册/积分升级/投稿审核/评论/自助导出删除，逐模板内为前端演示 （delivery.authMode=local-demo 明示，不创建真实账号）</p>
+<ul><li>下载权限：ZIP 免费直链下载（游客可下）；矩阵 template.download/template.beta</li></ul>
+<p>为规格标注、非服务端门控（纯开源免费定位）</p>
+<ul><li>鉴权：PBKDF2 密码哈希、HttpOnly session、登录限流</li><li>业务：内容/订单/咨询的状态流转与校验</li><li>任务：定时备份、通知发送、数据导出等后台任务</li></ul>
+<h2>3. 数据库 Database</h2>
+<p>SQLite 起步（可迁 PostgreSQL），核心表按分类见各模板 template.json： users、contents/items、inquiries/orders、audit_log。</p>
+<ul><li>表结构：主键、状态字段、created_at/updated_at 审计字段</li><li>索引：状态与创建时间组合索引，查询字段按需加索引</li><li>迁移：版本化迁移脚本，可重复执行、带回滚说明</li><li>备份：仓库已实现 scripts/backup_db.py（SQLite 在线备份+sha256+轮转）与 restore_db.py（校验恢复），迁移前自动备份，CI 含恢复演练；定时/异地留存按部署自加</li></ul>
+<h2>4. 管理后台 Admin</h2>
+<p>复用本仓库后台：<code>/admin</code> 改设置即时生效、<code>/editor</code> 拖拽编辑、 版本历史与回滚、图片上传校验。默认 admin 首次登录强制改密。</p>
+<ul><li>用户：账号、七级角色（guest/user/member/contributor/editor/admin/super_admin）、权限分配、停用、投稿/评论审核</li><li>内容：文章/页面编辑、组件拖拽、版本历史与回滚</li><li>数据：统计看板、订单/咨询处理、数据导出</li><li>设置：站点信息、主题色、导航、页脚等全维度设置</li></ul>
+<h2>5. 部署运维 Deploy</h2>
+<ul><li>纯前端模板：任意静态托管（GitHub Pages / Nginx / 对象存储）。</li><li>全栈：<code>python3 server.py</code>，或仓库 Dockerfile/docker-compose.yml（非 root、只读根、数据卷、健康检查）+ Nginx 反代 + HTTPS；CI 已启用（.github/workflows/test-and-pages.yml 并跑绿）。</li><li>构建：静态导出或镜像构建，产物带版本号</li><li>发布：GitHub Pages / 服务器同步，发布后逐页验 200</li><li>监控：<code>/api/health</code> 健康检查与可用性巡检</li><li>日志：访问、错误、审计日志分开留存</li><li>回滚：版本快照一键回滚（设置+页面+文章）</li></ul></main><footer>纯开源不收费 · MIT · 模板为原创单文件页面; 后台/API/登录需本地运行 server.py, 本静态站不含后端。</footer></body></html>

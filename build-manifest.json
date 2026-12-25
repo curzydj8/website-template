@@ -1,0 +1,30 @@
+{
+  "generated": "2026-12-25 11:22:24",
+  "baseUrl": "https://curzydj8.github.io/website-template",
+  "templates": 82,
+  "primaryCategories": 12,
+  "docs": [
+    "api.html",
+    "audit_20261225.html",
+    "oauth.html",
+    "phase1.html",
+    "phase2.html",
+    "phases_p4p5.html",
+    "prd.html",
+    "roadmap_16_stages.html",
+    "spec_15.html",
+    "stages.html",
+    "upgrade_report.html",
+    "user_roles.html",
+    "readme.html",
+    "templates-acceptance.html",
+    "templates-quality.html",
+    "templates-readme.html",
+    "templates-stack.html",
+    "templates-taxonomy.html",
+    "templates-zip_acceptance.html",
+    "node-tools.html"
+  ],
+  "sitemapUrls": 118,
+  "builder": "scripts/build_pages.py"
+}

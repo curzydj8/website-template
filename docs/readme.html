@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>完整网站模板 · website-template</title><meta name="description" content="原创开源网站模板库: 模板预览、分类看板与文档"><style>
+:root{--bg:#fff;--fg:#111827;--mut:#5b6472;--card:#f6f7f9;--line:#e2e5ea;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#e8ebef;--mut:#9aa3af;--card:#171c22;--line:#262d36;--acc:#60a5fa}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header .logo{font-weight:700}header a{color:var(--fg);text-decoration:none}header nav a{color:var(--mut);margin-right:14px}
+header nav a:hover{color:var(--acc)}main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px}.card p{margin:0;color:var(--mut);font-size:14px}
+.stat{font-size:30px;font-weight:700}.mut{color:var(--mut)}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:90px}.bar i{display:block;height:8px;background:var(--acc);border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--line);margin:12px 0;padding:2px 14px;color:var(--mut)}
+.note{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+</style></head><body><header><a class="logo" href="../index.html">website-template</a><nav><a href="../index.html">首页</a><a href="../templates/index.html">模板库</a><a href="../dashboard.html">看板</a><a href="../docs/index.html">文档</a></nav></header><main><h1>完整网站模板</h1>
+<p>前后端完整：前台（首页/列表/详情）+ 管理后台（logo/导航/页脚/主题色/字体/图片尺寸/间距全维度）+ 拖拽页面编辑器 + SQLite + REST API。零依赖，Python 3 标准库。</p>
+<h2>启动</h2>
+<pre><code>cd website-template
+python3 server.py        # http://127.0.0.1:8899
+# API 文档: /api/docs (OpenAPI 3.1: /api/openapi.json)
+# 3 套可运行全栈样板(企业官网/内容社区/作品资源库): 见 samples/README.md
+# SMTP 可选: 配 SMTP_HOST 等环境变量后找回密码真发邮件, 见 docs/API.md</code></pre>
+<ul><li>前台 <code>/</code>，列表 <code>/list</code>，详情 <code>/post/&lt;id&gt;</code></li><li>后台 <code>/admin</code>：改设置保存即时生效（CSS 变量注入，无需编译）</li><li>编辑器 <code>/editor</code>：区块拖拽排序、增删、属性面板，保存写回页面 JSON schema</li><li>API：<code>/api/settings</code> <code>/api/pages/home</code> <code>/api/posts</code> <code>/api/impact?node=theme.primary</code> <code>/api/publish</code> <code>/api/versions</code></li></ul>
+<h2>数据流：即时 vs 编译</h2>
+<p>即时生效：logo/导航/页脚/主题/字体/间距/页面结构/文章——存 SQLite，前台每次请求读取渲染。 需编译部署：新增区块类型、改渲染器代码、改表结构（迁移脚本）、换框架。</p>
+<h2>生产级功能（v2）</h2>
+<ul><li>登录鉴权：默认账号 <code>admin</code> / 密码 <code>admin123</code>（首次启动可用环境变量 <code>ADMIN_PASSWORD</code> 指定自设密码，设了不强制改密）。<strong>未设 ADMIN_PASSWORD 时首次登录强制改密</strong>：未改密不能进 <code>/admin</code>、<code>/editor</code>（自动跳 <code>/change-password</code>），所有写操作与后台数据接口返回 403 <code>must_change_password</code>，只放行改密/登出；新密码需 ≥8 位含字母数字且不能是默认密码。已有库升级时若 admin 仍是默认密码，同样自动置强制改密。密码 PBKDF2 哈希存储，session cookie HttpOnly 7 天。后台/编辑器/API 写操作未登录返回 401/跳转登录。</li><li>备份恢复：<code>python3 scripts/backup_db.py --keep 14</code>（SQLite 在线备份 + sha256 校验文件，轮转保留 14 份）；<code>python3 scripts/restore_db.py backups/site-&lt;时间&gt;.db --yes</code>（校验 sha256/完整性/必需表，覆盖前自动备份现库为 <code>pre-restore-*.db</code>，恢复后重启服务）。<strong>数据库迁移前自动备份</strong>到 <code>backups/pre-migration-v&lt;旧&gt;-to-v&lt;新&gt;-&lt;时间&gt;.db</code>，备份失败中止迁移（<code>SITE_SKIP_MIGRATION_BACKUP=1</code> 可跳过，慎用）。备份目录可用 <code>SITE_BACKUP_DIR</code> 指定。</li><li>Docker：<code>docker compose up -d --build</code> → http://127.0.0.1:8899（非 root、只读根文件系统、数据卷持久化 data/uploads/backups、<code>/api/health</code> 健康检查；默认只绑本机，对外请走反代）。也可 <code>docker build -t website-template . &amp;&amp; docker run -p 127.0.0.1:8899:8899 website-template</code>。</li><li>图片上传：后台 logo/封面上传到 <code>uploads/</code>，限图片类型（扩展名+文件头校验）与 5MB。</li><li>组件级拖拽：编辑器区块内组件拖拽排序/增删，属性面板改文字/颜色/字号/间距/图片尺寸。</li><li>版本历史：发布快照列表、一键回滚（设置+页面+文章）。</li><li>静态化导出：后台一键导出 <code>dist/</code>（index/list/post-*.html，内联 CSS，可独立打开/部署静态托管）。</li><li>依赖图：<code>/api/impact?node=theme.primary</code> 细到区块级（affectedBlocks）。</li></ul>
+<h2>v3 升级（12 阶段，见 docs/UPGRADE_REPORT.md）</h2>
+<p>分层 app/db.py（迁移管理器 v1-3、四版本、乐观锁）app/domain.py（组件定义/属性Schema/ 三层设计令牌/配置继承/依赖图环检）app/render.py（错误隔离/指纹缓存/组件构建/静态发布）。 新 API：/api/health /api/selfcheck /api/tokens /api/config/resolved /api/deps /api/changes /api/audit /api/events /api/users /api/backup /api/components/&lt;name&gt;/build /api/pages/home/draft 写操作需登录+CSRF（前端 csrf.js 自动带）；RBAC 七级注册分级（guest/user/member/contributor/editor/admin/super_admin，viewer 为旧版兼容）。 测试：python3 -m unittest discover -s tests -v（25 项，2026-12-25 Batch2 后口径，以 tests/test_template.py 实际方法数为准）</p>
+<h2>用户注册分级（七级，纯免费）</h2>
+<p>游客 → 注册用户 → 活跃会员（积分≥100 自动）→ 贡献者（投稿审核通过）→ 编辑 → 管理员 → 超级管理员。 演示页 <code>/roles</code>，规格 <a href="user_roles.html">docs/USER_ROLES.md</a>；16 阶段路线图对照 <a href="roadmap_16_stages.html">docs/ROADMAP_16_STAGES.md</a>；15 方面规范 <a href="spec_15.html">docs/SPEC_15.md</a>；API <a href="api.html">docs/API.md</a>；PRD <a href="prd.html">docs/PRD.md</a>；隐私页 <code>/privacy</code>。</p>
+<h2>在 GitHub 上测试</h2>
+<ul><li>在线预览（已发布）：https://curzydj8.github.io/website-template/</li></ul>
+<p>这是静态导出前台（首页/列表/详情），由 <code>gh-pages</code> 分支经 GitHub Pages 发布。 GitHub Pages 不能运行 Python 后端，所以后台 <code>/admin</code>、编辑器 <code>/editor</code>、 SQLite 和 REST API 不在 Pages 上运行。</p>
+<ul><li>自动测试（CI 已启用）：<code>.github/workflows/test-and-pages.yml</code> 已在仓库中</li></ul>
+<p>并跑绿（<code>docs/github-actions-test-and-pages.yml</code> 为同内容副本）。每次 push 到 <code>main</code> 或提交 Pull Request，Actions 运行 <code>python3 -m unittest discover -s tests -v</code>（25 项，2026-12-25 Batch2 后口径）、 备份恢复演练、Docker build + 健康检查 + 默认 admin 强制改密断言、 <code>scripts/validate_templates.py</code> 与 <code>scripts/accept_templates.py</code> 模板验收； 在仓库 <strong>Actions</strong> 页看结果，也可手动 Run workflow。注意该工作流只跑 测试与验收，不发布 Pages 预览。</p>
+<ul><li>更新静态预览：本地运行</li></ul>
+<p><code>BASE_URL=https://curzydj8.github.io/website-template python3 scripts/export_static.py</code>， 把生成的 <code>dist/</code> 内容推到 <code>gh-pages</code> 分支根目录，Pages 会自动重新发布。</p>
+<ul><li>本地完整测试（后台/编辑器/API）：克隆仓库后运行 <code>python3 server.py</code>，</li></ul>
+<p>打开 http://127.0.0.1:8899 ，后台 http://127.0.0.1:8899/admin ， 编辑器 http://127.0.0.1:8899/editor 。默认账号 admin / admin123，上线前务必改密。</p>
+<h2>开源模板库（82 个原创模板）</h2>
+<p><code>templates/</code> 下有 82 个原创网站模板，多级分类（一级 12 大类 → 二级 34 类 → 三级模板），全部原创实现、MIT 许可。每模板带 <code>template.json</code> 元数据 （分类/标签/版本/质量分级），<code>catalog.json</code> 为 schema v2 总目录。</p>
+<ul><li>在线预览（同义词搜索、多维筛选、收藏对比）：https://curzydj8.github.io/website-template/templates/</li><li>每个模板为独立单文件 HTML，复制文件夹即可用；说明见 <code>templates/README.md</code></li><li>重新生成：<code>python3 scripts/build_templates.py</code>；验收：<code>python3 scripts/validate_templates.py</code></li><li>下载权限：纯开源免费，82 个 ZIP 为<strong>免费直链下载</strong>，游客无需登录即可下载。</li></ul>
+<p>权限矩阵中的 <code>template.download</code>（user+）/ <code>template.beta</code>（member+）只是 七级分级的规格标注，<strong>不是服务端门控</strong>，不拦截直链下载；分级只用于 收藏/评分/投稿/评论等站内互动与荣誉升级（见 docs/USER_ROLES.md）。</p>
+<p>&lt;!-- delivery-labels --&gt;</p>
+<h2>交付能力标注（每个模板如实标注，不夸大）</h2>
+<p>每个模板的 <code>template.json</code> / <code>catalog.json</code> 含 <code>delivery</code> 字段，索引页卡片、 ZIP 内 README 同步显示徽章：</p>
+<table><thead><tr><th>字段</th><th>取值</th><th>含义</th></tr></thead><tbody><tr><td><code>backendStatus</code></td><td><code>frontend-only</code></td><td>纯前端单文件，后端可选、需自行接入</td></tr><tr><td><code>backendStatus</code></td><td><code>spec-only</code></td><td>五层（后端/数据库/后台/部署）规格已标注，但 ZIP 内<strong>没有可运行的服务端代码</strong></td></tr><tr><td><code>authMode</code></td><td><code>local-demo</code></td><td>七级权限矩阵与注册/登录表单为前端演示，不创建真实账号/会话；正式环境需自接后端</td></tr><tr><td><code>formMode</code></td><td><code>local-demo</code></td><td>联系表单只做本地校验（蜜罐+隐私同意）与成功态演示，<strong>不发送到任何服务器</strong></td></tr><tr><td><code>requiresServer</code></td><td><code>false</code></td><td>解压后直接打开 <code>index.html</code>（file://）或放任意静态托管即可；接真实表单/账号时才需服务器</td></tr><tr><td><code>browserTested</code></td><td><code>true</code></td><td>已把 ZIP 解压后用无头 Chromium 以 file:// 打开实测（主题/语言/筛选/表单/注册交互，控制台零报错），见 <code>templates/ZIP_ACCEPTANCE.md</code></td></tr></tbody></table>
+<p>下载完整性：<code>templates/downloads/SHA256SUMS.txt</code> 为 82 个 ZIP 的 SHA-256 校验清单（<code>sha256sum -c SHA256SUMS.txt</code>），<code>catalog.json</code> 每条另含 <code>downloadSha256</code> / <code>downloadBytes</code>。ZIP 内含完整 MIT 许可文本（LICENSE）。 &lt;!-- /delivery-labels --&gt;</p></main><footer>纯开源不收费 · MIT · 模板为原创单文件页面; 后台/API/登录需本地运行 server.py, 本静态站不含后端。</footer></body></html>

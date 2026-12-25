@@ -1,7 +1,35 @@
-<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MySite</title><meta name="description" content="© 2026 MySite · 页脚可在后台修改"><style>:root{--primary:#2563eb;--bg:#ffffff;--text:#111827;--accent:#f59e0b;--font:system-ui,sans-serif;--fs:16px;--lh:1.6;--mw:1100px;--sp:24px;--radius:12px}*{box-sizing:border-box}body{margin:0;font-family:var(--font);font-size:var(--fs);line-height:var(--lh);background:var(--bg);color:var(--text)}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid #e5e7eb}.logo{font-weight:800;color:var(--primary);font-size:22px}nav a{margin-left:16px;color:var(--text);text-decoration:none}
-main{max-width:var(--mw);margin:auto;padding:var(--sp)} .block{padding:var(--sp);margin-bottom:var(--sp);border:1px solid #e5e7eb;border-radius:var(--radius)}
-.btn{display:inline-block;background:var(--primary);color:#fff;padding:10px 18px;border-radius:var(--radius);text-decoration:none}footer{text-align:center;padding:24px;color:#6b7280}
-input,textarea,select{width:100%;padding:8px;margin:4px 0 12px}label{font-size:13px;color:#374151}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.drag{cursor:grab;background:#f9fafb}.drag.over{outline:2px dashed var(--primary)}
-</style></head><body><header><div class="logo">MySite</div><nav><a href="index.html">首页</a><a href="list.html">文章</a><a href="https://github.com/curzydj8/website-template#本地完整测试后台编辑器api">后台</a></nav></header><main><section class="block" style="text-align:center;padding:24px"><h1 style="color:#2563eb;font-size:40px">完整网站模板</h1><p>后台改 logo、主题、字体、页面结构，即时生效</p><a class="btn" style="color:#2563eb;font-size:16px;margin:10px;background:#2563eb;color:#fff" href="https://github.com/curzydj8/website-template#本地完整测试后台编辑器api">进入管理后台</a><p style="color:#374151;font-size:14px;margin:8px">组件级拖拽：按钮与文本可排序、增删、改属性</p></section><section class="block" style="padding:24px"><h2 style="color:#111827">页面→区块→组件→元素→属性</h2><p>结构以 JSON schema 存入 SQLite，拖拽编辑器排序保存后前台立即渲染。</p></section><section class="block" style="padding:24px"><h2>最新文章</h2><p><a href="post-3.html">依赖图影响分析</a></p><p><a href="post-2.html">拖拽编辑器说明</a></p><p><a href="post-1.html">第一篇文章</a></p></section></main><footer>© 2026 MySite · 页脚可在后台修改</footer></body></html>
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>首页 · website-template</title><meta name="description" content="原创开源网站模板库: 模板预览、分类看板与文档"><style>
+:root{--bg:#fff;--fg:#111827;--mut:#5b6472;--card:#f6f7f9;--line:#e2e5ea;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#e8ebef;--mut:#9aa3af;--card:#171c22;--line:#262d36;--acc:#60a5fa}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header .logo{font-weight:700}header a{color:var(--fg);text-decoration:none}header nav a{color:var(--mut);margin-right:14px}
+header nav a:hover{color:var(--acc)}main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px}.card p{margin:0;color:var(--mut);font-size:14px}
+.stat{font-size:30px;font-weight:700}.mut{color:var(--mut)}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:90px}.bar i{display:block;height:8px;background:var(--acc);border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--line);margin:12px 0;padding:2px 14px;color:var(--mut)}
+.note{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+</style></head><body><header><a class="logo" href="index.html">website-template</a><nav><a href="index.html">首页</a><a href="templates/index.html">模板库</a><a href="dashboard.html">看板</a><a href="docs/index.html">文档</a></nav></header><main>
+<h1>website-template 原创模板库</h1>
+<p class="mut">纯开源不收费(MIT)。每个模板是差异化设计的单文件页面,
+可在线预览、三端切换、免费下载 ZIP。网络模板只作分类/功能参考, 代码文案素材全部原创。</p>
+<div class="grid"><div class="card"><div class="stat">82</div><p>原创模板</p></div><div class="card"><div class="stat">12</div><p>一级分类</p></div><div class="card"><div class="stat">92.0</div><p>平均质量分</p></div><div class="card"><div class="stat">1.2 MB</div><p>ZIP 总大小</p></div></div>
+<div class="grid">
+<div class="card"><h3><a href="templates/index.html">模板库</a></h3>
+<p>同义词搜索、多维筛选、收藏对比、三端预览、ZIP 下载。</p></div>
+<div class="card"><h3><a href="dashboard.html">看板</a></h3>
+<p>分类/风格/质量/交付状态的真实统计(源自 catalog.json)。</p></div>
+<div class="card"><h3><a href="docs/index.html">文档</a></h3>
+<p>API、路线图、规范、分类体系、OAuth 与 Node 工具链说明。</p></div>
+</div>
+<h2>一级分类</h2><div class="grid"><div class="card"><h3>行业服务站</h3><p>44 个模板</p><p><a href="templates/index.html">去模板库筛选</a></p></div><div class="card"><h3>博客资讯</h3><p>7 个模板</p><p><a href="templates/index.html">去模板库筛选</a></p></div><div class="card"><h3>工具状态页</h3><p>6 个模板</p><p><a href="templates/index.html">去模板库筛选</a></p></div><div class="card"><h3>电商独立站</h3><p>4 个模板</p><p><a href="templates/index.html">去模板库筛选</a></p></div><div class="card"><h3>个人作品集</h3><p>4 个模板</p><p><a href="templates/index.html">去模板库筛选</a></p></div><div class="card"><h3>SaaS 官网</h3><p>4 个模板</p><p><a href="templates/index.html">去模板库筛选</a></p></div><div class="card"><h3>营销官网</h3><p>3 个模板</p><p><a href="templates/index.html">去模板库筛选</a></p></div><div class="card"><h3>营销落地页</h3><p>3 个模板</p><p><a href="templates/index.html">去模板库筛选</a></p></div><div class="card"><h3>后台控制台</h3><p>2 个模板</p><p><a href="templates/index.html">去模板库筛选</a></p></div><div class="card"><h3>文档帮助</h3><p>2 个模板</p><p><a href="templates/index.html">去模板库筛选</a></p></div><div class="card"><h3>社区门户</h3><p>2 个模板</p><p><a href="templates/index.html">去模板库筛选</a></p></div><div class="card"><h3>政务门户</h3><p>1 个模板</p><p><a href="templates/index.html">去模板库筛选</a></p></div></div>
+<div class="note">本页是 GitHub Pages 静态预览: 只有模板库、看板与文档。
+后台编辑器、API、注册登录(含可选 OAuth)需本地运行 <code>python3 server.py</code>。</div>
+</main><footer>纯开源不收费 · MIT · 模板为原创单文件页面; 后台/API/登录需本地运行 server.py, 本静态站不含后端。</footer></body></html>

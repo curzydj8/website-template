@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>阶段1：CLI / SDK / 智能审计 / 数据看板埋点（可选层） · website-template</title><meta name="description" content="原创开源网站模板库: 模板预览、分类看板与文档"><style>
+:root{--bg:#fff;--fg:#111827;--mut:#5b6472;--card:#f6f7f9;--line:#e2e5ea;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#e8ebef;--mut:#9aa3af;--card:#171c22;--line:#262d36;--acc:#60a5fa}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header .logo{font-weight:700}header a{color:var(--fg);text-decoration:none}header nav a{color:var(--mut);margin-right:14px}
+header nav a:hover{color:var(--acc)}main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px}.card p{margin:0;color:var(--mut);font-size:14px}
+.stat{font-size:30px;font-weight:700}.mut{color:var(--mut)}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:90px}.bar i{display:block;height:8px;background:var(--acc);border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--line);margin:12px 0;padding:2px 14px;color:var(--mut)}
+.note{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+</style></head><body><header><a class="logo" href="../index.html">website-template</a><nav><a href="../index.html">首页</a><a href="../templates/index.html">模板库</a><a href="../dashboard.html">看板</a><a href="../docs/index.html">文档</a></nav></header><main><h1>阶段1：CLI / SDK / 智能审计 / 数据看板埋点（可选层）</h1>
+<p>全部为可选增量：零第三方依赖，<code>server.py</code> 未改动、默认行为不变。 不接路由时，CLI/SDK/审计可独立使用；看板页自动显示标注清楚的演示数据。</p>
+<h2>文件清单</h2>
+<table><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody><tr><td><code>tools/wt.py</code></td><td>CLI：search/list/info/install/validate/audit/stats，<code>--json</code> 机读输出</td></tr><tr><td><code>sdk/python/website_template_sdk.py</code></td><td>SDK：<code>Catalog</code> 目录查询/校验/审计/安装，纯标准库</td></tr><tr><td><code>scripts/smart_audit.py</code></td><td>确定性智能审计：82 模板五维度评分，输出 JSON+MD 报告</td></tr><tr><td><code>app/analytics.py</code></td><td>埋点事件 SQLite 存储 + 聚合查询（隐私见下）</td></tr><tr><td><code>public/analytics.html</code></td><td>数据看板页，调 <code>/api/analytics/summary</code>，纯 SVG 图表</td></tr><tr><td><code>tests/test_phase1.py</code></td><td>自测 18 项（临时目录，不写仓库/真库）</td></tr></tbody></table>
+<h2>CLI</h2>
+<pre><code>python3 tools/wt.py search 博客            # 同义词扩展（catalog synonyms）
+python3 tools/wt.py list --category 行业服务站 --backend spec-only
+python3 tools/wt.py info blog-personal
+python3 tools/wt.py install blog-personal ./my-site   # 非空目录拒绝，--force 覆盖
+python3 tools/wt.py validate               # 有 error 退出码 1（CI 可用）
+python3 tools/wt.py audit --min-score 90   # 任一模板低于阈值退出码 1
+python3 tools/wt.py --json stats</code></pre>
+<h2>SDK</h2>
+<pre><code>import sys; sys.path.insert(0, &quot;sdk/python&quot;)
+from website_template_sdk import Catalog
+cat = Catalog()                       # 自动定位 templates/catalog.json
+cat.search(&quot;电商&quot;)                     # [{template, score, matched}]
+cat.list(category=&quot;博客资讯&quot;); cat.get(&quot;blog-personal&quot;); cat.stats()
+cat.validate()                        # {ok, errors, warnings, checked}
+cat.audit()                           # {summary, results:[{slug,score,grade,dimensions,findings}]}
+cat.install(&quot;blog-personal&quot;, &quot;/tmp/my-site&quot;)</code></pre>
+<h2>智能审计口径（确定性）</h2>
+<p>五维度各 20 分：文件（index/meta/zip/缩略图/HTML 基础项）、元数据 （必填字段/三级分类/tags/features/版本许可/设计色板 WCAG 对比度）、 外链（仅计加载型资源，http 扣分；普通锚点只记 info）、安全 （eval/document.write/javascript: URL/动态 innerHTML/内联 on* 处理器/ target=_blank 无 noopener/疑似硬编码密钥）、交付标注 （backendStatus/authMode/formMode/requiresServer/browserTested/ downloadSha256 与 zip 实算比对）。 纯文件与字符串检查：无网络、无时钟、无随机；报告 JSON 不含时间戳， 同输入字节级同输出，可做 CI 回归门（<code>--min-score</code>）。</p>
+<pre><code>python3 scripts/smart_audit.py --out-dir reports   # smart-audit.json/.md</code></pre>
+<h2>埋点与隐私</h2>
+<p><code>app/analytics.py</code>：表 <code>analytics_events</code>（event/slug/path/referrer_host/ ua_family/visitor_hash/props_json/created_at/day + 索引），函数 <code>init_analytics / record_event / summary / timeseries / top_templates / purge_old</code>， 可传已有 sqlite 连接（复用 server 的 <code>db()</code>）或路径（默认 <code>SITE_DB</code> 或 <code>data/site.db</code>）。</p>
+<ul><li>原始 IP 不落库：<code>visitor_hash = sha256(salt + ip + day)</code>，每日轮换、跨日不可关联；</li></ul>
+<p>生产环境请设环境变量 <code>ANALYTICS_SALT</code> 为真实密钥，防单日内 IPv4 空间爆破。</p>
+<ul><li>原始 UA 不落库，只存粗粒度家族（chrome/firefox/safari/edge/bot/other）。</li><li>props 只留小体积标量，键名含 ip/email/password/token/name 等直接丢弃。</li><li>事件名白名单式校验 <code>^[a-z][a-z0-9_.\-]{0,63}$</code>；常用事件见 <code>KNOWN_EVENTS</code>。</li><li><code>purge_old(retention_days=180)</code> 做保留期清理。</li></ul>
+<h2>server.py 需接的路由建议（未实施，待批准）</h2>
+<p>在 <code>server.py</code> 顶部加 <code>from app import analytics</code>，然后：</p>
+<ol><li><code>GET /analytics</code>（<code>_get</code> 内）：建议 <code>self.require(c, &#x27;audit.read&#x27;)</code> 后</li></ol>
+<p><code>sendf(public/analytics.html)</code>，与 <code>/admin</code> 同级权限。</p>
+<ol><li><code>GET /api/analytics/summary?days=30</code>（<code>_get</code> 内）：同样要求 <code>audit.read</code>，</li></ol>
+<p><code>days</code> 钳制 1..365，返回 <code>self.sendj(analytics.summary(days, db=c))</code>。</p>
+<ol><li><code>POST /api/analytics/event</code>（<code>do_POST</code> 内）：公开埋点入口，<strong>不走 CSRF</strong></li></ol>
+<p>（sendBeacon 带不了自定义头），但必须限流（复用 auth_attempts 思路按 IP 哈希计数，如 120/分钟）且只接受小 body（如 ≤4KB）： <code>analytics.record_event(d.get(&#x27;event&#x27;), slug=d.get(&#x27;slug&#x27;), path=d.get(&#x27;path&#x27;), referrer=self.headers.get(&#x27;Referer&#x27;), ip=self.client_address[0], user_agent=self.headers.get(&#x27;User-Agent&#x27;), props=d.get(&#x27;props&#x27;), db=c)</code>， 成功回 <code>{&#x27;ok&#x27;: True}</code>，事件名非法回 400。</p>
+<ol><li>可选：在模板下载/预览现有路由里服务端直记 <code>template_download</code> /</li></ol>
+<p><code>template_view</code>（比前端埋点可靠）；前端页面可引入看板页同款 <code>wtTrack(event, props)</code> 小函数发 <code>page_view/search</code>。</p>
+<ol><li>可选：把 summary 补进 <code>app/openapi.py</code> 的 SPEC，并给 <code>purge_old</code></li></ol>
+<p>挂每日任务（保留 180 天）。</p>
+<p>注意：接路由后 <code>analytics_events</code> 表在首次调用时自动建（幂等）， 无需改迁移；若要纳入迁移体系，可把建表语句搬进 <code>app/db.py</code> 下一个 migration。</p></main><footer>纯开源不收费 · MIT · 模板为原创单文件页面; 后台/API/登录需本地运行 server.py, 本静态站不含后端。</footer></body></html>

@@ -1,7 +1,36 @@
-<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404</title><meta name="description" content="© 2026 MySite · 页脚可在后台修改"><style>:root{--primary:#2563eb;--bg:#ffffff;--text:#111827;--accent:#f59e0b;--font:system-ui,sans-serif;--fs:16px;--lh:1.6;--mw:1100px;--sp:24px;--radius:12px}*{box-sizing:border-box}body{margin:0;font-family:var(--font);font-size:var(--fs);line-height:var(--lh);background:var(--bg);color:var(--text)}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid #e5e7eb}.logo{font-weight:800;color:var(--primary);font-size:22px}nav a{margin-left:16px;color:var(--text);text-decoration:none}
-main{max-width:var(--mw);margin:auto;padding:var(--sp)} .block{padding:var(--sp);margin-bottom:var(--sp);border:1px solid #e5e7eb;border-radius:var(--radius)}
-.btn{display:inline-block;background:var(--primary);color:#fff;padding:10px 18px;border-radius:var(--radius);text-decoration:none}footer{text-align:center;padding:24px;color:#6b7280}
-input,textarea,select{width:100%;padding:8px;margin:4px 0 12px}label{font-size:13px;color:#374151}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.drag{cursor:grab;background:#f9fafb}.drag.over{outline:2px dashed var(--primary)}
-</style></head><body><header><div class="logo">MySite</div><nav><a href="index.html">首页</a><a href="list.html">文章</a><a href="https://github.com/curzydj8/website-template#本地完整测试后台编辑器api">后台</a></nav></header><main><h1>404</h1><p>页面不存在</p><p><a href="index.html">回首页</a></p></main><footer>© 2026 MySite · 页脚可在后台修改</footer></body></html>
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 · website-template</title><meta name="description" content="原创开源网站模板库: 模板预览、分类看板与文档"><style>
+:root{--bg:#fff;--fg:#111827;--mut:#5b6472;--card:#f6f7f9;--line:#e2e5ea;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#e8ebef;--mut:#9aa3af;--card:#171c22;--line:#262d36;--acc:#60a5fa}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header .logo{font-weight:700}header a{color:var(--fg);text-decoration:none}header nav a{color:var(--mut);margin-right:14px}
+header nav a:hover{color:var(--acc)}main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px}.card p{margin:0;color:var(--mut);font-size:14px}
+.stat{font-size:30px;font-weight:700}.mut{color:var(--mut)}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:90px}.bar i{display:block;height:8px;background:var(--acc);border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--line);margin:12px 0;padding:2px 14px;color:var(--mut)}
+.note{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+</style></head><body><header><a class="logo" href="index.html">website-template</a><nav><a href="index.html">首页</a><a href="templates/index.html">模板库</a><a href="dashboard.html">看板</a><a href="docs/index.html">文档</a></nav></header><main>
+<h1>404</h1><p>页面不存在, 或链接已移动。</p>
+<p><a href="index.html">回首页</a> · <a href="templates/index.html">模板库</a> ·
+<a href="docs/index.html">文档</a></p>
+<script>
+// Pages 的 404 会在任意深度被返回, 相对链接在深路径下会错位;
+// 在 github.io 上按第一段路径(仓库名)修正链接前缀, 其余环境保持相对。
+if (location.hostname.endsWith(".github.io")) {
+  var seg = location.pathname.split("/").filter(Boolean)[0];
+  if (seg) document.querySelectorAll("a[href]").forEach(function (a) {
+    var href = a.getAttribute("href");
+    if (href && !href.startsWith("/") && !href.startsWith("http")) {
+      a.setAttribute("href", "/" + seg + "/" + href);
+    }
+  });
+}
+</script>
+</main><footer>纯开源不收费 · MIT · 模板为原创单文件页面; 后台/API/登录需本地运行 server.py, 本静态站不含后端。</footer></body></html>

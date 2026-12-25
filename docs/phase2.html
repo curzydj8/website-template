@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>阶段2：82 套专属后端 / PostgreSQL·Redis·重 ORM 可选 / 微服务骨架 · website-template</title><meta name="description" content="原创开源网站模板库: 模板预览、分类看板与文档"><style>
+:root{--bg:#fff;--fg:#111827;--mut:#5b6472;--card:#f6f7f9;--line:#e2e5ea;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#e8ebef;--mut:#9aa3af;--card:#171c22;--line:#262d36;--acc:#60a5fa}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header .logo{font-weight:700}header a{color:var(--fg);text-decoration:none}header nav a{color:var(--mut);margin-right:14px}
+header nav a:hover{color:var(--acc)}main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px}.card p{margin:0;color:var(--mut);font-size:14px}
+.stat{font-size:30px;font-weight:700}.mut{color:var(--mut)}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:90px}.bar i{display:block;height:8px;background:var(--acc);border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--line);margin:12px 0;padding:2px 14px;color:var(--mut)}
+.note{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+</style></head><body><header><a class="logo" href="../index.html">website-template</a><nav><a href="../index.html">首页</a><a href="../templates/index.html">模板库</a><a href="../dashboard.html">看板</a><a href="../docs/index.html">文档</a></nav></header><main><h1>阶段2：82 套专属后端 / PostgreSQL·Redis·重 ORM 可选 / 微服务骨架</h1>
+<p>全部为可选增量：<code>server.py</code> 未改动、零依赖默认行为不变。不启用时单体照常跑； 启用哪层装哪层的驱动（PG: <code>psycopg[binary]</code>，Redis: <code>redis</code>）。</p>
+<h2>文件清单</h2>
+<table><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody><tr><td><code>scripts/gen_backends.py</code></td><td>读 <code>templates/catalog.json</code> 生成 82 套后端（<code>--check</code> 校验、<code>--only a,b</code> 局部生成）</td></tr><tr><td><code>backends/&lt;slug&gt;/server.py</code> + <code>README.md</code></td><td>每套独立后端：SQLite + REST + 注册登录 + 询盘 + 托管对应前端</td></tr><tr><td><code>backends/README.md</code></td><td>82 套总索引（模板/品牌/分类/业务资源）</td></tr><tr><td><code>app/orm.py</code></td><td>重 ORM：<code>Model</code>/<code>Field</code>/<code>Query</code> 链式，SQLite + PostgreSQL 双言</td></tr><tr><td><code>app/pg.py</code></td><td>PostgreSQL 可选连接：无驱动明确报错（不静默回退 SQLite）</td></tr><tr><td><code>app/cache.py</code></td><td>Redis 可选缓存：未设 <code>REDIS_URL</code>/无驱动/连不上自动内存回退并标注原因</td></tr><tr><td><code>microservices/{gateway,auth,catalog,analytics}/server.py</code></td><td>微服务骨架（各零依赖）</td></tr><tr><td><code>microservices/docker-compose.micro.yml</code></td><td>编排：4 服务 + PG/Redis 可选 profile</td></tr><tr><td><code>tests/test_phase2.py</code></td><td>自测 10 项（抽测 3 套后端 + 微服务全链路，临时 DB）</td></tr></tbody></table>
+<h2>82 套后端</h2>
+<p>每套业务资源按行业区分（电商 <code>products</code>、餐厅 <code>menu_items</code>、教育 <code>courses</code>、 医疗 <code>appointments</code>、房产 <code>listings</code>、博客 <code>articles</code> 等 21 种），专属字段随行业 （库存/辣度/课时数/医生/面积…），种子数据来自该模板 features/tags。</p>
+<pre><code>python3 scripts/gen_backends.py                 # 重新生成全部（覆盖 server.py）
+cd backends/shop-fashion
+ADMIN_TOKEN=改我 python3 server.py              # http://127.0.0.1:8899
+curl http://127.0.0.1:8899/api/products
+curl -X POST http://127.0.0.1:8899/api/inquiries \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;name&quot;:&quot;张三&quot;,&quot;contact&quot;:&quot;a@b.c&quot;,&quot;message&quot;:&quot;想了解&quot;}&#x27;</code></pre>
+<p>写接口需 <code>X-Admin-Token</code>；未设 <code>ADMIN_TOKEN</code> 时写接口 403（防裸奔）。</p>
+<h2>ORM / PG / Redis</h2>
+<pre><code>from app.orm import Database, Model, CharField, FloatField, IntField
+
+class Product(Model):
+    table = &quot;products&quot;
+    name = CharField(max_length=200)
+    price = FloatField(default=0)
+    stock = IntField(default=0, index=True)
+
+Product.bind(Database.sqlite(&quot;data/app.db&quot;))   # 默认零依赖
+# Product.bind(Database.postgres())            # 读 DATABASE_URL，需装 psycopg
+Product.create_table()
+Product.objects.create(name=&quot;茶杯&quot;, price=39.0, stock=5)
+Product.objects.filter(price__gte=10).order_by(&quot;-price&quot;).limit(5).all()
+Product.objects.filter(stock=0).update(stock=10)
+
+from app.cache import get_cache
+cache = get_cache()          # REDIS_URL 未设 -&gt; 内存；status() 标注后端与回退原因
+cache.set(&quot;k&quot;, {&quot;a&quot;: 1}, ttl=60); cache.get(&quot;k&quot;)</code></pre>
+<h2>微服务</h2>
+<p>见 <code>microservices/README.md</code>。网关 9000 聚合健康并转发 <code>/api/{auth,catalog,analytics}/*</code>；catalog 首启导入 82 模板。</p>
+<h2>已知缺口（如实标注）</h2>
+<ul><li>PG/Redis 未做真实服务联调：本机无 Docker、未装 redis-py；PG 驱动本机有</li></ul>
+<p>psycopg2 但无 PG 服务。已验：PG 方言 SQL/DDL 生成、无驱动报错路径（mock）、 Redis 不可达回退。真连通需在有 PG/Redis 的环境再验一轮。</p>
+<ul><li>ORM 为骨架级：无关系字段（FK/多对多）、无迁移生成、无连接池</li></ul>
+<p>（PG 单连接+锁）、无事务上下文管理器。</p>
+<ul><li>微服务无服务发现/分布式事务/跨服务鉴权校验，网关只透传凭证头。</li><li>82 套后端共用同一生成模板（行业资源/字段/种子不同），无支付/订单状态机等</li></ul>
+<p>行业深度业务；前端表单未自动改接各后端 API（接口已备，需前端 fetch 接入）。</p></main><footer>纯开源不收费 · MIT · 模板为原创单文件页面; 后台/API/登录需本地运行 server.py, 本静态站不含后端。</footer></body></html>

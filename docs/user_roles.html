@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用户注册分级与权限体系 · website-template</title><meta name="description" content="原创开源网站模板库: 模板预览、分类看板与文档"><style>
+:root{--bg:#fff;--fg:#111827;--mut:#5b6472;--card:#f6f7f9;--line:#e2e5ea;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#e8ebef;--mut:#9aa3af;--card:#171c22;--line:#262d36;--acc:#60a5fa}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header .logo{font-weight:700}header a{color:var(--fg);text-decoration:none}header nav a{color:var(--mut);margin-right:14px}
+header nav a:hover{color:var(--acc)}main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px}.card p{margin:0;color:var(--mut);font-size:14px}
+.stat{font-size:30px;font-weight:700}.mut{color:var(--mut)}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:90px}.bar i{display:block;height:8px;background:var(--acc);border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--line);margin:12px 0;padding:2px 14px;color:var(--mut)}
+.note{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+</style></head><body><header><a class="logo" href="../index.html">website-template</a><nav><a href="../index.html">首页</a><a href="../templates/index.html">模板库</a><a href="../dashboard.html">看板</a><a href="../docs/index.html">文档</a></nav></header><main><h1>用户注册分级与权限体系</h1>
+<p>纯开源免费（MIT），荣誉 + 贡献驱动，不收费、无付费会员。</p>
+<blockquote>咨询来源（2026-12-25，多家 API 原文存档于工作区 <code>proactivity/2026-12-25-user-roles/</code>）： Astra（gpt-6.3-astra 网关）、AMD（DeepSeek-V4-Flash）、Gemini（gemini-2.5-flash）。 三家共识：七级分级、积分自动升级 + 人工授予高权限、注册防滥用（限速/蜜罐/强密码）、 审计日志、后台用户管理（列表/改角色/停用/审核队列）。本文为综合落地版，与代码一致。</blockquote>
+<h2>七级分级</h2>
+<table><thead><tr><th>级别</th><th>角色</th><th>定位</th><th>获得方式</th></tr></thead><tbody><tr><td>L0</td><td>guest 游客</td><td>浏览/预览模板、读公开内容</td><td>未登录默认</td></tr><tr><td>L1</td><td>user 注册用户</td><td>收藏、评分、评论、改资料（下载免费直链，游客亦可，见下）</td><td>自助注册（<code>/api/register</code> 或 <code>/roles</code> 页）</td></tr><tr><td>L2</td><td>member 活跃会员</td><td>内测标注（template.beta，规格标注非门控，见下）、投稿</td><td>积分 ≥ 100 自动升级</td></tr><tr><td>L3</td><td>contributor 贡献者</td><td>投稿、编辑自己的投稿、贡献者徽章</td><td>投稿审核通过自动升级</td></tr><tr><td>L4</td><td>editor 编辑</td><td>内容/页面/配置/令牌/媒体/发布、投稿审核、评论管理、审计查看</td><td>管理员人工授予</td></tr><tr><td>L5</td><td>admin 管理员</td><td>编辑全部 + 用户管理、内容删除</td><td>仅超级管理员授予</td></tr><tr><td>L6</td><td>super_admin 超级管理员</td><td>全部权限（<code>*</code>），含授予管理员/超管</td><td>仅超级管理员授予；旧版默认 <code>admin</code> 账号自动升为此级</td></tr></tbody></table>
+<p><code>viewer</code> 为旧版兼容角色（仅 content.read），新部署不要再用。</p>
+<blockquote><strong>下载权限明示（纯开源免费定位）</strong>：82 个模板 ZIP 为免费直链下载，游客无需 登录即可下载。矩阵中的 <code>template.download</code>（user+）与 <code>template.beta</code> （member+）只是分级规格标注，<strong>不是服务端门控</strong>，不拦截直链；服务端实际 门控的是收藏/评分/投稿/评论等站内互动接口。分级靠荣誉与贡献，不靠下载锁。</blockquote>
+<h2>权限矩阵（与 <code>app/db.py</code> PERMISSIONS 一致，<code>GET /api/roles</code> 可查）</h2>
+<table><thead><tr><th>权限</th><th>guest</th><th>user</th><th>member</th><th>contributor</th><th>editor</th><th>admin</th><th>super_admin</th></tr></thead><tbody><tr><td>template.browse / template.preview / content.read</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>template.download / favorite / rating、comment.create、profile.update</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>template.beta、submission.create</td><td>—</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>submission.edit_own、badge.contributor</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>content.update、page.update、config.update、token.update、media.upload、release.publish、submission.review、comment.moderate、audit.read</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>user.manage、content.delete</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td><code>*</code>（含授予 admin/super_admin、操作系统级配置）</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr></tbody></table>
+<h2>升级 / 降级 / 停用</h2>
+<ul><li>积分：收藏 +2、首次评分 +5、投稿审核通过 +50（<code>POINTS</code>，<code>app/db.py</code>）。</li><li>user → member：积分 ≥ 100 时在加分动作中自动升级并写审计。</li><li>→ contributor：投稿被 editor 及以上审核通过时自动升级（低于该级才升，不降级）。</li><li>editor / admin / super_admin：人工授予；admin 与 super_admin 只能由 super_admin 授予。</li><li>防误操作：不能改自己的角色、不能停用自己、不能降级最后一个 super_admin、</li></ul>
+<p>非 super_admin 不能操作 super_admin 账号。</p>
+<ul><li>停用：<code>active / suspended / banned</code>；非 active 立即删除全部 session 且禁止登录。</li><li>降级：管理员在后台改角色即时生效（权限每次请求查 <code>role_permissions</code>）。</li></ul>
+<h2>注册与安全</h2>
+<ul><li>注册校验：用户名 3–32 位字母/数字/下划线/连字符；邮箱可选但填了须合法且唯一；</li></ul>
+<p>密码 ≥ 8 位且含字母和数字；蜜罐字段 <code>website</code> 非空直接拒绝；同 IP 注册 5 次/小时限速。</p>
+<ul><li>密码 PBKDF2-HMAC-SHA256（20 万次）+ 独立盐；session 为随机 token、HttpOnly、SameSite=Lax、7 天。</li><li>登录限速：同 IP 5 分钟 10 次失败后 429；停用账号登录返回 403。</li><li>写操作全部需登录 + CSRF 双提交 token；越权返回 403 并带所需权限名。</li><li>审计：注册/登录/停用/改角色/加分/升级/投稿/审核全部写 <code>audit_logs</code>。</li><li>隐私最小化：只存用户名、邮箱（可选）、积分、状态、时间；不存明文密码、不做行为追踪上传。</li><li>默认 admin 首次强制改密：未设 <code>ADMIN_PASSWORD</code> 用默认密码建号、或已有库 admin 仍为默认密码时，首次登录必须改密（未改密写操作与后台接口 403 <code>must_change_password</code>，只放行改密/登出/<code>/api/me</code>/<code>/api/csrf</code>）；管理员建号可带 <code>mustChangePassword: true</code>。</li><li>生产注意：默认 <code>admin/admin123</code> 上线前务必改密（强制改密已兜底）；HTTPS 下应给 cookie 加 <code>Secure</code>（反代层或改代码）；</li></ul>
+<p>邮箱验证/找回密码需接 SMTP，未内置（见路线图 P7 缺口）。</p>
+<h2>数据模型（迁移 v4 分级表 + v5 强制改密）</h2>
+<ul><li><code>users</code> 扩展：<code>email, status(active/suspended/banned), points, created_at, last_login_at</code>（v4），<code>must_change_password</code>（v5）（原有 name/salt/hash/role）。</li><li><code>role_permissions(role, permission)</code>：启动时以代码 <code>PERMISSIONS</code> 为权威同步。</li><li><code>favorites(user, slug)</code>、<code>ratings(user, slug, score)</code>、<code>comments</code>、<code>submissions(user,title,slug,status,reviewed_by)</code>、</li></ul>
+<p><code>auth_attempts(ip, action, ts)</code>、<code>sessions</code>、<code>audit_logs</code>（既有）。</p>
+<h2>API</h2>
+<table><thead><tr><th>接口</th><th>权限</th><th>说明</th></tr></thead><tbody><tr><td><code>GET /api/roles</code></td><td>公开</td><td>等级/标签/权限矩阵/积分与升级规则</td></tr><tr><td><code>GET /api/me</code></td><td>公开</td><td>当前身份、等级、积分、权限列表（未登录为 guest）</td></tr><tr><td><code>POST /api/register</code></td><td>公开（限速+蜜罐）</td><td>注册为 user 并自动登录</td></tr><tr><td><code>POST /api/login</code> / <code>POST /api/logout</code></td><td>公开/登录</td><td>登录（查状态）/退出</td></tr><tr><td><code>POST /api/favorites</code>、<code>POST /api/ratings</code></td><td>user+</td><td>收藏切换/评分，加分</td></tr><tr><td><code>POST /api/submissions</code>、<code>GET /api/submissions</code></td><td>member+ / 审核者看全部</td><td>投稿/我的投稿</td></tr><tr><td><code>POST /api/submissions/&lt;id&gt;/review</code></td><td>editor+</td><td>审核，通过给作者 +50 分并升 contributor</td></tr><tr><td><code>GET /api/comments?slug=</code> / <code>POST /api/comments</code></td><td>公开读 / user+</td><td>评论列表（visible）/ 发评论（限速+蜜罐）</td></tr><tr><td><code>POST /api/comments/&lt;id&gt;/moderate</code></td><td>editor+</td><td>评论隐藏/恢复</td></tr><tr><td><code>GET /api/me/export</code> / <code>POST /api/me/delete</code></td><td>登录 / 登录+密码确认</td><td>自助导出本人数据 / 自助删除账号（最后一个 super_admin 保护）</td></tr><tr><td><code>POST /api/password</code></td><td>登录</td><td>改密（强制改密期间放行；≥8 位含字母数字且非默认密码）</td></tr><tr><td><code>GET /api/users</code>、<code>POST /api/users</code></td><td>admin+（授 admin/super 需 super）</td><td>用户列表/创建更新角色</td></tr><tr><td><code>POST /api/users/&lt;name&gt;/status</code></td><td>admin+</td><td>停用/恢复，踢 session</td></tr></tbody></table>
+<h2>前台与后台</h2>
+<ul><li>前台演示：<code>/roles</code>（七级卡片、权限矩阵、升级路径、注册表单、收藏/评分/投稿演示）。</li><li>模板库新模板 <code>templates/auth-roles</code>（注册分级权限模板，单文件三端）。</li><li>后台 <code>/admin</code>：用户列表（等级/状态/积分）、创建/更新用户（七级下拉）、设置状态、投稿审核队列；</li></ul>
+<p><code>/admin</code> 与 <code>/editor</code> 需 editor 及以上，低等级登录后访问返回 403 并引导到 <code>/roles</code>。</p>
+<h2>与登录门控内容站衔接（如 crozz.me 白帽中心）</h2>
+<ul><li>现状（2026-12-22 已验）：未登录跳登录、普通注册用户与 admin 均可见白帽入口、admin 另有管理入口，</li></ul>
+<p>三态入口完整。分级优化建议：把「登录可见」细化为等级可见——普通内容 user+、 高级/专家内容 member/contributor+、管理入口 admin+；入口按等级显隐且服务端 <code>auth_request</code> 校验等级而非只校验登录，避免直链越级。此项需改生产 login-site，未在本轮直接改生产（见汇报缺口）。</p></main><footer>纯开源不收费 · MIT · 模板为原创单文件页面; 后台/API/登录需本地运行 server.py, 本静态站不含后端。</footer></body></html>

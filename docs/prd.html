@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PRD：完整网站模板 + 开源模板库 · website-template</title><meta name="description" content="原创开源网站模板库: 模板预览、分类看板与文档"><style>
+:root{--bg:#fff;--fg:#111827;--mut:#5b6472;--card:#f6f7f9;--line:#e2e5ea;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1216;--fg:#e8ebef;--mut:#9aa3af;--card:#171c22;--line:#262d36;--acc:#60a5fa}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header .logo{font-weight:700}header a{color:var(--fg);text-decoration:none}header nav a{color:var(--mut);margin-right:14px}
+header nav a:hover{color:var(--acc)}main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px}.card p{margin:0;color:var(--mut);font-size:14px}
+.stat{font-size:30px;font-weight:700}.mut{color:var(--mut)}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:90px}.bar i{display:block;height:8px;background:var(--acc);border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+blockquote{border-left:3px solid var(--line);margin:12px 0;padding:2px 14px;color:var(--mut)}
+.note{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+</style></head><body><header><a class="logo" href="../index.html">website-template</a><nav><a href="../index.html">首页</a><a href="../templates/index.html">模板库</a><a href="../dashboard.html">看板</a><a href="../docs/index.html">文档</a></nav></header><main><h1>PRD：完整网站模板 + 开源模板库</h1>
+<h2>定位</h2>
+<p>纯开源免费（MIT）、零依赖（Python 3 标准库 + SQLite）的完整网站模板， 附 82 个原创网站模板库。下载即跑：<code>python3 server.py</code>。</p>
+<h2>用户</h2>
+<ul><li>个人站长/独立开发者：要一个能改 logo/主题/页面结构、带后台和编辑器的完整站。</li><li>模板使用者：按行业/用途/版式搜索模板，三端预览，免费下载 ZIP 改文案上线。</li><li>贡献者：投稿模板，经审核后成为贡献者（荣誉分级，不收费）。</li></ul>
+<h2>范围（已交付）</h2>
+<ul><li>前台：首页/列表/详情、模板库索引（搜索/多级筛选/收藏/对比/深色）、分级演示、隐私页。</li><li>后台：全站设置即时生效、拖拽编辑器、文章、设计令牌、用户分级管理、投稿审核、审计、版本回滚、静态导出、备份。</li><li>模板库：82 模板、多级分类、五层构成（前端/后端/数据库/后台/部署）、8 级内容基准、ZIP+缩略图、验收流水线。</li><li>账号：七级注册分级（guest→super_admin）、积分升级、投稿审核、评论（API+审核）、</li></ul>
+<p>停用、审计、账号自助导出/删除、默认 admin 首次强制改密。</p>
+<ul><li>运维：备份恢复脚本（在线备份+sha256、迁移前自动备份）、Docker/compose、</li></ul>
+<p>CI 已启用并跑绿（unittest 25 项，2026-12-25 Batch2 后口径 + 模板验收）。</p>
+<ul><li>下载：ZIP 免费直链下载（游客可下），矩阵 template.download/template.beta 为</li></ul>
+<p>规格标注、非服务端门控；每模板 delivery 交付标注 + SHA256 校验清单。</p>
+<h2>非目标</h2>
+<ul><li>收费/付费会员/支付；重前端框架迁移；多租户 SaaS；逐模板可运行后端（fullstack 为规格+本仓库后端复用）。</li></ul>
+<h2>成功标准</h2>
+<ul><li>零依赖启动；测试全绿；模板验收 fails=0；Pages 预览逐页 200；无外部引用、无密钥入库。</li></ul>
+<h2>路线</h2>
+<p>见 <a href="roadmap_16_stages.html">ROADMAP_16_STAGES.md</a>（P0–P15）与 <a href="spec_15.html">SPEC_15.md</a>（15 方面规范对照）。</p></main><footer>纯开源不收费 · MIT · 模板为原创单文件页面; 后台/API/登录需本地运行 server.py, 本静态站不含后端。</footer></body></html>
