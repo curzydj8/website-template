@@ -5,7 +5,7 @@
  "brand": "江南小馆",
  "tagline": "家常味道，认真做菜",
  "description": "社区小馆，每日鲜市，当季菜单。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "organic",
+  "styleName": "江南有机·拱形",
+  "palette": {
+   "bg": "#fdf6ec",
+   "ink": "#33241a",
+   "accent": "#b45309",
+   "accent2": "#f3ddba"
+  },
+  "font": "kai",
+  "radius": 28,
+  "glyph": "江",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/restaurant-bistro.zip",
+ "thumbnail": "thumbs/restaurant-bistro.svg",
+ "screenshot": "thumbs/restaurant-bistro.png"
 }
