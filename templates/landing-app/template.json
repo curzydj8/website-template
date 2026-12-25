@@ -5,7 +5,7 @@
  "brand": "步履",
  "tagline": "每天走一万步，奖励自己",
  "description": "步数挑战与好友排行，把运动变成游戏。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -226,5 +226,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "playful",
+  "styleName": "活力贴纸·App",
+  "palette": {
+   "bg": "#fff4e5",
+   "ink": "#331c04",
+   "accent": "#ea580c",
+   "accent2": "#ffdfae"
+  },
+  "font": "round",
+  "radius": 26,
+  "glyph": "步",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/landing-app.zip",
+ "thumbnail": "thumbs/landing-app.svg",
+ "screenshot": "thumbs/landing-app.png"
 }
