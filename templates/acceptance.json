@@ -1,0 +1,548 @@
+{
+ "templates": 60,
+ "archetypes": 51,
+ "hubs": 12,
+ "fails": [],
+ "rows": [
+  {
+   "slug": "corp-consulting",
+   "archetype": "editorial",
+   "style": "编辑部衬线·咨询报告",
+   "contrast": 13.83,
+   "sizeKB": 15.3,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "corp-manufacturing",
+   "archetype": "industrial",
+   "style": "工业蓝图·网格图纸",
+   "contrast": 13.0,
+   "sizeKB": 15.4,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "blog-personal",
+   "archetype": "paper",
+   "style": "手账纸面·楷体慢读",
+   "contrast": 11.8,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "blog-magazine",
+   "archetype": "cover",
+   "style": "杂志封面·大标题",
+   "contrast": 18.88,
+   "sizeKB": 14.8,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "shop-fashion",
+   "archetype": "boutique",
+   "style": "精品店·留白陈列",
+   "contrast": 16.06,
+   "sizeKB": 15.1,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "shop-grocery",
+   "archetype": "market",
+   "style": "市集鲜活·价签贴纸",
+   "contrast": 13.89,
+   "sizeKB": 15.1,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "portfolio-designer",
+   "archetype": "brutal",
+   "style": "野兽派·硬阴影",
+   "contrast": 16.83,
+   "sizeKB": 15.1,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "portfolio-photographer",
+   "archetype": "cinema",
+   "style": "影院黑金·宽银幕",
+   "contrast": 16.05,
+   "sizeKB": 14.8,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "landing-saas",
+   "archetype": "aurora",
+   "style": "极光玻璃·SaaS",
+   "contrast": 14.97,
+   "sizeKB": 15.2,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "landing-app",
+   "archetype": "playful",
+   "style": "活力贴纸·App",
+   "contrast": 14.77,
+   "sizeKB": 14.8,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "admin-analytics",
+   "archetype": "console",
+   "style": "数据控制台·深色面板",
+   "contrast": 14.97,
+   "sizeKB": 15.2,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "admin-crm",
+   "archetype": "console-light",
+   "style": "浅色工作台·CRM",
+   "contrast": 14.37,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "docs-dev",
+   "archetype": "terminal",
+   "style": "开发者终端·代码风",
+   "contrast": 16.02,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "docs-help",
+   "archetype": "search",
+   "style": "搜索优先·帮助中心",
+   "contrast": 13.98,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "restaurant-bistro",
+   "archetype": "organic",
+   "style": "江南有机·拱形",
+   "contrast": 13.9,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "restaurant-cafe",
+   "archetype": "retro",
+   "style": "复古咖啡馆·双线框",
+   "contrast": 13.05,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "edu-courses",
+   "archetype": "playful",
+   "style": "课堂活泼·课程卡",
+   "contrast": 12.98,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "edu-school",
+   "archetype": "academy",
+   "style": "学院庄重·校徽蓝",
+   "contrast": 14.28,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "medical-clinic",
+   "archetype": "clinical",
+   "style": "临床洁净·薄荷",
+   "contrast": 13.64,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "medical-dental",
+   "archetype": "clinical-blue",
+   "style": "齿科清透·天蓝",
+   "contrast": 13.89,
+   "sizeKB": 14.8,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "estate-agency",
+   "archetype": "luxury",
+   "style": "地产奢华·金线",
+   "contrast": 15.08,
+   "sizeKB": 15.1,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "estate-rental",
+   "archetype": "soft",
+   "style": "公寓柔和·紫调圆角",
+   "contrast": 14.35,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "event-conference",
+   "archetype": "neon",
+   "style": "峰会霓虹·深空",
+   "contrast": 16.82,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "event-wedding",
+   "archetype": "romantic",
+   "style": "婚礼浪漫·花体衬线",
+   "contrast": 13.44,
+   "sizeKB": 14.7,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "saas-ai",
+   "archetype": "ai-chat",
+   "style": "AI对话·深色气泡",
+   "contrast": 16.11,
+   "sizeKB": 15.1,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "saas-finance",
+   "archetype": "fintech",
+   "style": "金融科技·清爽绿",
+   "contrast": 13.21,
+   "sizeKB": 14.8,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "travel-hotel",
+   "archetype": "organic",
+   "style": "山居民宿·大地色",
+   "contrast": 12.77,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "travel-agency",
+   "archetype": "postcard",
+   "style": "明信片·旅行票根",
+   "contrast": 12.57,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "fitness-gym",
+   "archetype": "athletic",
+   "style": "运动力量·斜切",
+   "contrast": 16.52,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "beauty-salon",
+   "archetype": "beauty",
+   "style": "美妆柔粉·花瓣",
+   "contrast": 13.02,
+   "sizeKB": 14.6,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "pet-service",
+   "archetype": "playful",
+   "style": "宠物乐园·爪印圆点",
+   "contrast": 12.82,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "nonprofit-charity",
+   "archetype": "warm",
+   "style": "公益温暖·微光",
+   "contrast": 13.11,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "pet-clinic",
+   "archetype": "clinical",
+   "style": "宠物医院·安心绿",
+   "contrast": 12.79,
+   "sizeKB": 15.1,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "nonprofit-volunteer",
+   "archetype": "sticker",
+   "style": "志愿贴纸·行动派",
+   "contrast": 13.26,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "legal-lawfirm",
+   "archetype": "classic",
+   "style": "律所经典·石柱灰",
+   "contrast": 14.09,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "finance-advisor",
+   "archetype": "fintech-dark",
+   "style": "财富稳健·深绿金",
+   "contrast": 14.13,
+   "sizeKB": 14.8,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "utility-coming-soon",
+   "archetype": "aurora",
+   "style": "星尘预告·紫色极光",
+   "contrast": 15.27,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "utility-404",
+   "archetype": "playful",
+   "style": "迷路趣味·大数字",
+   "contrast": 14.61,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "auth-login",
+   "archetype": "minimal",
+   "style": "极简登录·苹果式留白",
+   "contrast": 15.46,
+   "sizeKB": 15.1,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "auth-modal",
+   "archetype": "glass-pink",
+   "style": "浮层玻璃·粉色",
+   "contrast": 12.87,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "saas-status",
+   "archetype": "console-light",
+   "style": "状态监控·绿点",
+   "contrast": 12.69,
+   "sizeKB": 14.8,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "landing-waitlist",
+   "archetype": "ai-chat",
+   "style": "回声等待·深靛",
+   "contrast": 16.23,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "creator-newsletter",
+   "archetype": "newsletter",
+   "style": "独立周刊·报纸栏",
+   "contrast": 14.14,
+   "sizeKB": 14.8,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "blog-tech",
+   "archetype": "terminal",
+   "style": "技术博客·深色代码",
+   "contrast": 16.02,
+   "sizeKB": 14.7,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "portfolio-developer",
+   "archetype": "bento-dev",
+   "style": "开发者Bento·网格",
+   "contrast": 15.0,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "crypto-web3",
+   "archetype": "web3",
+   "style": "Web3链上·青色辉光",
+   "contrast": 16.36,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "marketing-agency",
+   "archetype": "brutal-warm",
+   "style": "增长机构·橙色野兽派",
+   "contrast": 15.27,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "gov-portal",
+   "archetype": "gov",
+   "style": "政务门户·红蓝庄重",
+   "contrast": 14.09,
+   "sizeKB": 15.1,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "community-forum",
+   "archetype": "forum",
+   "style": "社区论坛·信息流",
+   "contrast": 13.97,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "news-portal",
+   "archetype": "newspaper",
+   "style": "新闻门户·报头红",
+   "contrast": 18.42,
+   "sizeKB": 14.8,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "saas-pricing",
+   "archetype": "pricing",
+   "style": "定价页·对比突出",
+   "contrast": 14.94,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "game-indie",
+   "archetype": "game",
+   "style": "独立游戏·像素原野",
+   "contrast": 14.46,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "music-band",
+   "archetype": "music",
+   "style": "乐队夜航·紫色舞台",
+   "contrast": 16.17,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "auto-dealer",
+   "archetype": "auto",
+   "style": "汽车经销·速度红",
+   "contrast": 14.67,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "home-interior",
+   "archetype": "home",
+   "style": "家居原木·暖调陈列",
+   "contrast": 12.91,
+   "sizeKB": 14.8,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "kids-edu",
+   "archetype": "kids",
+   "style": "少儿成长·糖果圆点",
+   "contrast": 12.71,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "shop-digital",
+   "archetype": "digital",
+   "style": "数码商城·科技蓝",
+   "contrast": 14.84,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "food-delivery",
+   "archetype": "food",
+   "style": "外卖快送·橙色速度",
+   "contrast": 14.95,
+   "sizeKB": 14.7,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "travel-camp",
+   "archetype": "camp",
+   "style": "星野露营·夜空绿",
+   "contrast": 14.73,
+   "sizeKB": 14.8,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "saas-analytics",
+   "archetype": "analytics",
+   "style": "数据洞察·靛蓝图表",
+   "contrast": 14.92,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  }
+ ]
+}
