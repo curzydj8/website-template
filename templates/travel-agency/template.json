@@ -1,0 +1,54 @@
+{
+ "id": "tpl-travel-agency",
+ "slug": "travel-agency",
+ "name": "旅行社",
+ "brand": "远行假期",
+ "tagline": "路线有人替你踩过",
+ "description": "小团定制与自由行打包服务。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "旅行酒店",
+  "tertiary": "旅行社"
+ },
+ "style": "Bento Grid",
+ "layout": 5,
+ "accent": "#0369a1",
+ "tags": [
+  "旅行酒店",
+  "旅行社",
+  "行业服务站",
+  "小团定制",
+  "自由行打包",
+  "签证代办"
+ ],
+ "features": [
+  "小团定制",
+  "自由行打包",
+  "签证代办",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 93,
+  "qualityGrade": "A",
+  "complexity": "Medium"
+ },
+ "preview": "travel-agency/index.html",
+ "metaFile": "travel-agency/template.json",
+ "updatedAt": "2026-12-25"
+}
