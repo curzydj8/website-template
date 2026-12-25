@@ -50,10 +50,24 @@ html.dark{--bg:#101318;--ink:#eef1f6;--ac2:#232a36}
 @media(max-width:640px){.split,.side{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento div:first-child{grid-column:span 1}.grid{grid-template-columns:1fr}.hero{padding:40px 0 32px}nav{flex-direction:column;align-items:flex-start}.links{gap:12px}form{max-width:100%}.btn{display:block;text-align:center;margin:8px 0}.stats span{font-size:13px}section{padding:36px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{nav,footer,.filters,.cookie,.toolbtn{display:none!important}body{background:#fff;color:#000;font-size:12pt}}
+</style><style id="dx-redesign">
+:root{--bg:#f3ead9;--ink:#2e2118;--ac:#7c4a21;--ac2:#e2cfae}
+body{font-family:'Songti SC','STSong','SimSun',serif}
+.card,.visual,input,textarea,select{border-radius:6px}
+.btn{border-radius:6px}
+.dx-banner{display:flex;align-items:center;gap:18px;padding:18px 0 2px;overflow:hidden}
+.dx-glyph{flex:0 0 auto;width:64px;height:64px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;background:var(--ac);border-radius:6px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.dx-marquee{white-space:nowrap;font-weight:800;letter-spacing:.14em;opacity:.55;font-size:13px;animation:dxslide 26s linear infinite}
+@keyframes dxslide{from{transform:translateX(0)}to{transform:translateX(-46%)}}
+.dx-style{font-size:12px;font-weight:700;letter-spacing:.18em;opacity:.65;text-transform:uppercase}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px)}
+.hero{border:3px double var(--ac);outline:1px solid var(--ac);outline-offset:6px;padding:56px 34px;margin-top:30px;text-align:center} .hero p{margin-inline:auto} .card{background:#fbf4e2;border:1.5px solid var(--ac)} .stats{justify-content:center}
+@media(prefers-reduced-motion:reduce){.dx-marquee{animation:none}}
 </style></head>
 <body><a class="skip" href="#main">跳到正文</a><div class="wrap"><nav aria-label="主导航"><div class="logo">山外咖啡<i>.</i></div>
 <div class="links"><a href="#items" data-i18n="nav.items">推荐</a><a href="#contact" data-i18n="nav.contact">联系</a><a href="../index.html" data-i18n="nav.lib">模板库</a><button class="toolbtn" id="themeBtn" aria-label="切换深色模式">深色</button> <button class="toolbtn" id="langBtn" aria-label="Switch language">EN</button></div></nav>
-<main id="main"><div class="hero"><span class="tag">行业服务站 › 餐厅 › 咖啡馆</span><h1>一杯好咖啡，半日慢时光</h1><p>自家烘焙豆，手冲与意式，宠物友好。</p><a class="btn" href="#items" data-i18n="cta.start">立即开始</a> <a class="btn ghost" href="#contact" data-i18n="cta.contact">联系我们</a><div class="stats"><span>宠物友好</span><span>免费 WiFi</span><span>豆子订阅</span></div><div class="bento"><div>自家烘焙</div><div>手冲吧台</div><div>豆子订阅</div><div>一杯好咖啡，半日慢时光</div></div></div>
+<main id="main"><div class="dx-banner" aria-hidden="true"><div class="dx-glyph">山</div><div><div class="dx-style">复古咖啡馆·双线框 · v2.0 原创设计</div><div class="dx-marquee">自家烘焙 · 手冲吧台 · 豆子订阅 · 复古咖啡馆·双线框 · 自家烘焙 · 手冲吧台 · 豆子订阅 · 复古咖啡馆·双线框</div></div></div><div class="hero"><span class="tag">行业服务站 › 餐厅 › 咖啡馆</span><h1>一杯好咖啡，半日慢时光</h1><p>自家烘焙豆，手冲与意式，宠物友好。</p><a class="btn" href="#items" data-i18n="cta.start">立即开始</a> <a class="btn ghost" href="#contact" data-i18n="cta.contact">联系我们</a><div class="stats"><span>宠物友好</span><span>免费 WiFi</span><span>豆子订阅</span></div><div class="bento"><div>自家烘焙</div><div>手冲吧台</div><div>豆子订阅</div><div>一杯好咖啡，半日慢时光</div></div></div>
 <section aria-label="核心服务"><h2><span data-i18n="sec.why" data-suffix="山外咖啡">为什么选择山外咖啡</span></h2><p class="sub">核心服务与能力</p><div class="grid"><div class="card"><h3>自家烘焙</h3><p class="meta">自家烘焙豆，手冲与意式，宠物友好。</p></div><div class="card"><h3>手冲吧台</h3><p class="meta">自家烘焙豆，手冲与意式，宠物友好。</p></div><div class="card"><h3>豆子订阅</h3><p class="meta">自家烘焙豆，手冲与意式，宠物友好。</p></div></div></section>
 <section id="items" aria-label="精选推荐"><h2 data-i18n="sec.items">精选推荐</h2><p class="sub">可按分类筛选</p><div class="filters" role="group" aria-label="筛选"><button class="on" data-f="all">全部</button><button data-f="精选">精选</button><button data-f="热门">热门</button><button data-f="新品">新品</button><button data-f="推荐">推荐</button></div><div class="grid"><div class="card" data-cat="精选"><h3>埃塞手冲</h3><p class="meta">花香柑橘 · 精选</p><p class="price">¥38</p></div><div class="card" data-cat="热门"><h3>燕麦拿铁</h3><p class="meta">招牌 · 热门</p><p class="price">¥32</p></div><div class="card" data-cat="新品"><h3>巴斯克蛋糕</h3><p class="meta">每日现烤 · 新品</p><p class="price">¥28</p></div><div class="card" data-cat="推荐"><h3>烘焙豆 200g</h3><p class="meta">订阅装 · 推荐</p><p class="price">¥68</p></div></div></section>
 <section class="faq" aria-label="常见问题"><h2 data-i18n="sec.faq">常见问题</h2><p class="sub">下单或预约前先看这里</p>
