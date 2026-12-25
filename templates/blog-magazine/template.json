@@ -1,0 +1,54 @@
+{
+ "id": "tpl-blog-magazine",
+ "slug": "blog-magazine",
+ "name": "杂志资讯",
+ "brand": "棱镜周刊",
+ "tagline": "一周大事，一次看清",
+ "description": "科技、商业与文化的深度报道与数据图解。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "博客资讯",
+  "secondary": "博客",
+  "tertiary": "杂志资讯"
+ },
+ "style": "杂志 Editorial",
+ "layout": 4,
+ "accent": "#c8102e",
+ "tags": [
+  "博客",
+  "杂志资讯",
+  "博客资讯",
+  "深度报道",
+  "数据图解",
+  "专题策划"
+ ],
+ "features": [
+  "深度报道",
+  "数据图解",
+  "专题策划",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 92,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "blog-magazine/index.html",
+ "metaFile": "blog-magazine/template.json",
+ "updatedAt": "2026-12-25"
+}
