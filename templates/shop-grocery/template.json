@@ -1,0 +1,54 @@
+{
+ "id": "tpl-shop-grocery",
+ "slug": "shop-grocery",
+ "name": "生鲜电商",
+ "brand": "青禾市集",
+ "tagline": "今早摘的，今晚到家",
+ "description": "同城生鲜直达，产地直采，坏果包赔。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "电商独立站",
+  "secondary": "电商",
+  "tertiary": "生鲜电商"
+ },
+ "style": "分栏 Split",
+ "layout": 0,
+ "accent": "#4d7c0f",
+ "tags": [
+  "电商",
+  "生鲜电商",
+  "电商独立站",
+  "同城半日达",
+  "产地直采",
+  "坏果包赔"
+ ],
+ "features": [
+  "同城半日达",
+  "产地直采",
+  "坏果包赔",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 92,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "shop-grocery/index.html",
+ "metaFile": "shop-grocery/template.json",
+ "updatedAt": "2026-12-25"
+}
