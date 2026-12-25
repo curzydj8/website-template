@@ -5,7 +5,7 @@
  "brand": "未来峰会 2027",
  "tagline": "与行业同行，面对面",
  "description": "两天议程、40 位讲者与展区交流。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "深色 Dark",
  "layout": 2,
- "accent": "#7c6cff",
+ "accent": "#8b7cff",
  "tags": [
   "活动",
   "会议活动",
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "neon",
+  "styleName": "峰会霓虹·深空",
+  "palette": {
+   "bg": "#0b0e24",
+   "ink": "#eef0ff",
+   "accent": "#8b7cff",
+   "accent2": "#1d2148"
+  },
+  "font": "hei",
+  "radius": 14,
+  "glyph": "未",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/event-conference.zip",
+ "thumbnail": "thumbs/event-conference.svg",
+ "screenshot": "thumbs/event-conference.png"
 }
