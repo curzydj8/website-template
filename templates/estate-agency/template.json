@@ -5,7 +5,7 @@
  "brand": "安屿地产",
  "tagline": "找房，先看清再决定",
  "description": "真房源、实拍图与成交价透明查询。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "Bento Grid",
  "layout": 5,
- "accent": "#96660f",
+ "accent": "#c8a24a",
  "tags": [
   "房产",
   "房产中介",
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "luxury",
+  "styleName": "地产奢华·金线",
+  "palette": {
+   "bg": "#171512",
+   "ink": "#f0e9da",
+   "accent": "#c8a24a",
+   "accent2": "#2a261e"
+  },
+  "font": "serif",
+  "radius": 2,
+  "glyph": "安",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/estate-agency.zip",
+ "thumbnail": "thumbs/estate-agency.svg",
+ "screenshot": "thumbs/estate-agency.png"
 }
