@@ -1,0 +1,54 @@
+{
+ "id": "tpl-event-wedding",
+ "slug": "event-wedding",
+ "name": "婚庆活动",
+ "brand": "拾光婚礼",
+ "tagline": "把日子，过成纪念",
+ "description": "婚礼策划、摄影与场地一站式服务。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "活动",
+  "tertiary": "婚庆活动"
+ },
+ "style": "杂志 Editorial",
+ "layout": 4,
+ "accent": "#be5a6b",
+ "tags": [
+  "活动",
+  "婚庆活动",
+  "行业服务站",
+  "婚礼策划",
+  "摄影摄像",
+  "场地推荐"
+ ],
+ "features": [
+  "婚礼策划",
+  "摄影摄像",
+  "场地推荐",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 92,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "event-wedding/index.html",
+ "metaFile": "event-wedding/template.json",
+ "updatedAt": "2026-12-25"
+}
