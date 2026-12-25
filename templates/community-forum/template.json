@@ -5,7 +5,7 @@
  "brand": "邻里圈",
  "tagline": "同城邻里，互帮互助",
  "description": "二手闲置、拼单团购与社区活动。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -228,5 +228,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "forum",
+  "styleName": "社区论坛·信息流",
+  "palette": {
+   "bg": "#f6f9f0",
+   "ink": "#1e2b16",
+   "accent": "#65a30d",
+   "accent2": "#dcebc4"
+  },
+  "font": "sans",
+  "radius": 14,
+  "glyph": "邻",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/community-forum.zip",
+ "thumbnail": "thumbs/community-forum.svg",
+ "screenshot": "thumbs/community-forum.png"
 }
