@@ -1,0 +1,54 @@
+{
+ "id": "tpl-admin-analytics",
+ "slug": "admin-analytics",
+ "name": "数据后台",
+ "brand": "数衡控制台",
+ "tagline": "业务数据，一屏看清",
+ "description": "销售、用户与库存的实时指标与异常提醒。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "后台控制台",
+  "secondary": "后台",
+  "tertiary": "数据后台"
+ },
+ "style": "侧边栏 Sidebar",
+ "layout": 3,
+ "accent": "#4f46e5",
+ "tags": [
+  "后台",
+  "数据后台",
+  "后台控制台",
+  "实时指标",
+  "异常提醒",
+  "报表导出"
+ ],
+ "features": [
+  "实时指标",
+  "异常提醒",
+  "报表导出",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 93,
+  "qualityGrade": "A",
+  "complexity": "Medium"
+ },
+ "preview": "admin-analytics/index.html",
+ "metaFile": "admin-analytics/template.json",
+ "updatedAt": "2026-12-25"
+}
