@@ -1,0 +1,54 @@
+{
+ "id": "tpl-saas-pricing",
+ "slug": "saas-pricing",
+ "name": "定价页",
+ "brand": "云启定价",
+ "tagline": "按需付费，透明无坑",
+ "description": "月付年付灵活切换，随时升降级。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "SaaS 官网",
+  "secondary": "SaaS",
+  "tertiary": "定价页"
+ },
+ "style": "居中 Center",
+ "layout": 1,
+ "accent": "#2563eb",
+ "tags": [
+  "SaaS",
+  "定价页",
+  "SaaS 官网",
+  "月付年付",
+  "功能对比",
+  "企业定制"
+ ],
+ "features": [
+  "月付年付",
+  "功能对比",
+  "企业定制",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 91,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "saas-pricing/index.html",
+ "metaFile": "saas-pricing/template.json",
+ "updatedAt": "2026-12-25"
+}
