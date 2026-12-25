@@ -1,0 +1,54 @@
+{
+ "id": "tpl-blog-tech",
+ "slug": "blog-tech",
+ "name": "技术博客",
+ "brand": "码农手记",
+ "tagline": "代码之外，还有生活",
+ "description": "工程实践、工具与开源项目记录。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "博客资讯",
+  "secondary": "博客",
+  "tertiary": "技术博客"
+ },
+ "style": "杂志 Editorial",
+ "layout": 4,
+ "accent": "#3fb950",
+ "tags": [
+  "博客",
+  "技术博客",
+  "博客资讯",
+  "技术文章",
+  "开源项目",
+  "工具推荐"
+ ],
+ "features": [
+  "技术文章",
+  "开源项目",
+  "工具推荐",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 92,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "blog-tech/index.html",
+ "metaFile": "blog-tech/template.json",
+ "updatedAt": "2026-12-25"
+}
