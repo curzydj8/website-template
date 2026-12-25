@@ -1,0 +1,54 @@
+{
+ "id": "tpl-pet-service",
+ "slug": "pet-service",
+ "name": "宠物服务",
+ "brand": "毛球生活馆",
+ "tagline": "毛孩子的第二个家",
+ "description": "洗护、寄养与宠物用品一站式。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "宠物",
+  "tertiary": "宠物服务"
+ },
+ "style": "Bento Grid",
+ "layout": 5,
+ "accent": "#d97706",
+ "tags": [
+  "宠物",
+  "宠物服务",
+  "行业服务站",
+  "洗护美容",
+  "寄养托管",
+  "用品商城"
+ ],
+ "features": [
+  "洗护美容",
+  "寄养托管",
+  "用品商城",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 93,
+  "qualityGrade": "A",
+  "complexity": "Medium"
+ },
+ "preview": "pet-service/index.html",
+ "metaFile": "pet-service/template.json",
+ "updatedAt": "2026-12-25"
+}
