@@ -5,7 +5,7 @@
  "brand": "临江市政务服务",
  "tagline": "办事，一次办好",
  "description": "政务公开、在线办事与便民服务入口。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "分栏 Split",
  "layout": 0,
- "accent": "#1d4ed8",
+ "accent": "#b91c1c",
  "tags": [
   "政务",
   "政务门户",
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "gov",
+  "styleName": "政务门户·红蓝庄重",
+  "palette": {
+   "bg": "#f4f6fb",
+   "ink": "#14263f",
+   "accent": "#b91c1c",
+   "accent2": "#dbe4f5"
+  },
+  "font": "hei",
+  "radius": 4,
+  "glyph": "临",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/gov-portal.zip",
+ "thumbnail": "thumbs/gov-portal.svg",
+ "screenshot": "thumbs/gov-portal.png"
 }
