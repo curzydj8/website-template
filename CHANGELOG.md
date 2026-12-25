@@ -11,5 +11,7 @@
 - 每模板细节落地：深色模式、中英切换、SEO JSON-LD/OG、无障碍、打印样式、
   Cookie 同意、表单校验与蜜罐。
 - `scripts/validate_templates.py` 逐模板验收（完整/清晰/专业）。
+- 三端同步：桌面/平板/手机断点适配，`templates/preview.html` 三端尺寸切换预览。
+- 五层组织与细分：前端/后端/数据库/管理后台/部署运维，元数据与 STACK.md 按细分标注。
 ### Fixed
 - 3 处生成文案乱码。
