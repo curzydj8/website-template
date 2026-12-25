@@ -1,0 +1,54 @@
+{
+ "id": "tpl-travel-hotel",
+ "slug": "travel-hotel",
+ "name": "民宿酒店",
+ "brand": "山外民宿",
+ "tagline": "住进山里，睡个好觉",
+ "description": "山间民宿，温泉、徒步与在地早餐。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "旅行酒店",
+  "tertiary": "民宿酒店"
+ },
+ "style": "分栏 Split",
+ "layout": 0,
+ "accent": "#5b7553",
+ "tags": [
+  "旅行酒店",
+  "民宿酒店",
+  "行业服务站",
+  "在线订房",
+  "温泉泡池",
+  "徒步向导"
+ ],
+ "features": [
+  "在线订房",
+  "温泉泡池",
+  "徒步向导",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 92,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "travel-hotel/index.html",
+ "metaFile": "travel-hotel/template.json",
+ "updatedAt": "2026-12-25"
+}
