@@ -192,6 +192,56 @@
    },
    "preview": "corp-consulting/index.html",
    "metaFile": "corp-consulting/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=corp-consulting"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -246,6 +296,56 @@
    },
    "preview": "corp-manufacturing/index.html",
    "metaFile": "corp-manufacturing/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=corp-manufacturing"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -300,6 +400,56 @@
    },
    "preview": "blog-personal/index.html",
    "metaFile": "blog-personal/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=blog-personal"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -354,6 +504,56 @@
    },
    "preview": "blog-magazine/index.html",
    "metaFile": "blog-magazine/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=blog-magazine"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -408,6 +608,56 @@
    },
    "preview": "shop-fashion/index.html",
    "metaFile": "shop-fashion/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=shop-fashion"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：products/orders/users",
+     "schema": "products/orders/users",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -462,6 +712,56 @@
    },
    "preview": "shop-grocery/index.html",
    "metaFile": "shop-grocery/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=shop-grocery"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：products/orders/users",
+     "schema": "products/orders/users",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -516,6 +816,56 @@
    },
    "preview": "portfolio-designer/index.html",
    "metaFile": "portfolio-designer/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=portfolio-designer"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -570,6 +920,56 @@
    },
    "preview": "portfolio-photographer/index.html",
    "metaFile": "portfolio-photographer/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=portfolio-photographer"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -624,6 +1024,56 @@
    },
    "preview": "landing-saas/index.html",
    "metaFile": "landing-saas/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=landing-saas"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：contents/inquiries/users",
+     "schema": "contents/inquiries/users",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -678,6 +1128,56 @@
    },
    "preview": "landing-app/index.html",
    "metaFile": "landing-app/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=landing-app"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -732,6 +1232,56 @@
    },
    "preview": "admin-analytics/index.html",
    "metaFile": "admin-analytics/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=admin-analytics"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：users/records/audit_log",
+     "schema": "users/records/audit_log",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -786,6 +1336,56 @@
    },
    "preview": "admin-crm/index.html",
    "metaFile": "admin-crm/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=admin-crm"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：users/records/audit_log",
+     "schema": "users/records/audit_log",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -840,6 +1440,56 @@
    },
    "preview": "docs-dev/index.html",
    "metaFile": "docs-dev/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=docs-dev"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：articles/categories",
+     "schema": "articles/categories",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -894,6 +1544,56 @@
    },
    "preview": "docs-help/index.html",
    "metaFile": "docs-help/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=docs-help"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：articles/categories",
+     "schema": "articles/categories",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -948,6 +1648,56 @@
    },
    "preview": "restaurant-bistro/index.html",
    "metaFile": "restaurant-bistro/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=restaurant-bistro"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1002,6 +1752,56 @@
    },
    "preview": "restaurant-cafe/index.html",
    "metaFile": "restaurant-cafe/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=restaurant-cafe"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1056,6 +1856,56 @@
    },
    "preview": "edu-courses/index.html",
    "metaFile": "edu-courses/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=edu-courses"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1110,6 +1960,56 @@
    },
    "preview": "edu-school/index.html",
    "metaFile": "edu-school/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=edu-school"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1164,6 +2064,56 @@
    },
    "preview": "medical-clinic/index.html",
    "metaFile": "medical-clinic/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=medical-clinic"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：contents/inquiries/users",
+     "schema": "contents/inquiries/users",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1218,6 +2168,56 @@
    },
    "preview": "medical-dental/index.html",
    "metaFile": "medical-dental/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=medical-dental"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1272,6 +2272,56 @@
    },
    "preview": "estate-agency/index.html",
    "metaFile": "estate-agency/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=estate-agency"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：contents/inquiries/users",
+     "schema": "contents/inquiries/users",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1326,6 +2376,56 @@
    },
    "preview": "estate-rental/index.html",
    "metaFile": "estate-rental/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=estate-rental"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1380,6 +2480,56 @@
    },
    "preview": "event-conference/index.html",
    "metaFile": "event-conference/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=event-conference"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1434,6 +2584,56 @@
    },
    "preview": "event-wedding/index.html",
    "metaFile": "event-wedding/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=event-wedding"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1488,6 +2688,56 @@
    },
    "preview": "saas-ai/index.html",
    "metaFile": "saas-ai/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=saas-ai"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：tenants/users/subscriptions",
+     "schema": "tenants/users/subscriptions",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1542,6 +2792,56 @@
    },
    "preview": "saas-finance/index.html",
    "metaFile": "saas-finance/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=saas-finance"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：tenants/users/subscriptions",
+     "schema": "tenants/users/subscriptions",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1596,6 +2896,56 @@
    },
    "preview": "travel-hotel/index.html",
    "metaFile": "travel-hotel/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=travel-hotel"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1650,6 +3000,56 @@
    },
    "preview": "travel-agency/index.html",
    "metaFile": "travel-agency/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=travel-agency"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1704,6 +3104,56 @@
    },
    "preview": "fitness-gym/index.html",
    "metaFile": "fitness-gym/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=fitness-gym"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1758,6 +3208,56 @@
    },
    "preview": "beauty-salon/index.html",
    "metaFile": "beauty-salon/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=beauty-salon"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1812,6 +3312,56 @@
    },
    "preview": "pet-service/index.html",
    "metaFile": "pet-service/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=pet-service"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1866,6 +3416,56 @@
    },
    "preview": "nonprofit-charity/index.html",
    "metaFile": "nonprofit-charity/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=nonprofit-charity"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1920,6 +3520,56 @@
    },
    "preview": "pet-clinic/index.html",
    "metaFile": "pet-clinic/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=pet-clinic"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -1974,6 +3624,56 @@
    },
    "preview": "nonprofit-volunteer/index.html",
    "metaFile": "nonprofit-volunteer/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=nonprofit-volunteer"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2028,6 +3728,56 @@
    },
    "preview": "legal-lawfirm/index.html",
    "metaFile": "legal-lawfirm/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=legal-lawfirm"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2082,6 +3832,56 @@
    },
    "preview": "finance-advisor/index.html",
    "metaFile": "finance-advisor/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=finance-advisor"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2136,6 +3936,56 @@
    },
    "preview": "utility-coming-soon/index.html",
    "metaFile": "utility-coming-soon/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=utility-coming-soon"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：users/sessions（SQLite 起步）",
+     "schema": "users/sessions",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2190,6 +4040,56 @@
    },
    "preview": "utility-404/index.html",
    "metaFile": "utility-404/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=utility-404"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：users/sessions（SQLite 起步）",
+     "schema": "users/sessions",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2244,6 +4144,56 @@
    },
    "preview": "auth-login/index.html",
    "metaFile": "auth-login/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=auth-login"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：users/sessions",
+     "schema": "users/sessions",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2298,6 +4248,56 @@
    },
    "preview": "auth-modal/index.html",
    "metaFile": "auth-modal/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=auth-modal"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：users/sessions",
+     "schema": "users/sessions",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2352,6 +4352,56 @@
    },
    "preview": "saas-status/index.html",
    "metaFile": "saas-status/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=saas-status"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：users/sessions",
+     "schema": "users/sessions",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2406,6 +4456,56 @@
    },
    "preview": "landing-waitlist/index.html",
    "metaFile": "landing-waitlist/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=landing-waitlist"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2460,6 +4560,56 @@
    },
    "preview": "creator-newsletter/index.html",
    "metaFile": "creator-newsletter/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=creator-newsletter"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：contents/inquiries/users",
+     "schema": "contents/inquiries/users",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2514,6 +4664,56 @@
    },
    "preview": "blog-tech/index.html",
    "metaFile": "blog-tech/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=blog-tech"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2568,6 +4768,56 @@
    },
    "preview": "portfolio-developer/index.html",
    "metaFile": "portfolio-developer/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=portfolio-developer"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2622,6 +4872,56 @@
    },
    "preview": "crypto-web3/index.html",
    "metaFile": "crypto-web3/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=crypto-web3"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2676,6 +4976,56 @@
    },
    "preview": "marketing-agency/index.html",
    "metaFile": "marketing-agency/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=marketing-agency"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2730,6 +5080,56 @@
    },
    "preview": "gov-portal/index.html",
    "metaFile": "gov-portal/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=gov-portal"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：services/applications",
+     "schema": "services/applications",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2784,6 +5184,56 @@
    },
    "preview": "community-forum/index.html",
    "metaFile": "community-forum/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=community-forum"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：users/posts/comments",
+     "schema": "users/posts/comments",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2838,6 +5288,56 @@
    },
    "preview": "news-portal/index.html",
    "metaFile": "news-portal/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=news-portal"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
    "updatedAt": "2026-12-25"
   },
   {
@@ -2892,6 +5392,56 @@
    },
    "preview": "saas-pricing/index.html",
    "metaFile": "saas-pricing/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=saas-pricing"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：tenants/users/subscriptions",
+     "schema": "tenants/users/subscriptions",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
    "updatedAt": "2026-12-25"
   }
  ]
