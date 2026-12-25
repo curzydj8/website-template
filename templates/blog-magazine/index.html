@@ -50,10 +50,24 @@ html.dark{--bg:#101318;--ink:#eef1f6;--ac2:#232a36}
 @media(max-width:640px){.split,.side{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento div:first-child{grid-column:span 1}.grid{grid-template-columns:1fr}.hero{padding:40px 0 32px}nav{flex-direction:column;align-items:flex-start}.links{gap:12px}form{max-width:100%}.btn{display:block;text-align:center;margin:8px 0}.stats span{font-size:13px}section{padding:36px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{nav,footer,.filters,.cookie,.toolbtn{display:none!important}body{background:#fff;color:#000;font-size:12pt}}
+</style><style id="dx-redesign">
+:root{--bg:#ffffff;--ink:#111111;--ac:#c8102e;--ac2:#f5e6e6}
+body{font-family:'PingFang SC','Microsoft YaHei','Heiti SC',sans-serif}
+.card,.visual,input,textarea,select{border-radius:0px}
+.btn{border-radius:4px}
+.dx-banner{display:flex;align-items:center;gap:18px;padding:18px 0 2px;overflow:hidden}
+.dx-glyph{flex:0 0 auto;width:64px;height:64px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;background:var(--ac);border-radius:0px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.dx-marquee{white-space:nowrap;font-weight:800;letter-spacing:.14em;opacity:.55;font-size:13px;animation:dxslide 26s linear infinite}
+@keyframes dxslide{from{transform:translateX(0)}to{transform:translateX(-46%)}}
+.dx-style{font-size:12px;font-weight:700;letter-spacing:.18em;opacity:.65;text-transform:uppercase}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px)}
+.hero{text-align:left;border-bottom:8px solid var(--ink);padding-top:44px} .hero h1{font-size:clamp(42px,7vw,84px);text-transform:none;line-height:1.02} .card{border:0;border-left:5px solid var(--ac);background:transparent} .btn{border-radius:0}
+@media(prefers-reduced-motion:reduce){.dx-marquee{animation:none}}
 </style></head>
 <body><a class="skip" href="#main">跳到正文</a><div class="wrap"><nav aria-label="主导航"><div class="logo">棱镜周刊<i>.</i></div>
 <div class="links"><a href="#items" data-i18n="nav.items">推荐</a><a href="#contact" data-i18n="nav.contact">联系</a><a href="../index.html" data-i18n="nav.lib">模板库</a><button class="toolbtn" id="themeBtn" aria-label="切换深色模式">深色</button> <button class="toolbtn" id="langBtn" aria-label="Switch language">EN</button></div></nav>
-<main id="main"><div class="hero mag"><span class="tag">博客</span><h1>一周大事，一次看清</h1><p class="lead">科技、商业与文化的深度报道与数据图解。</p><div class="stats"><span>每日更新</span><span>48 位作者</span><span>12 个专栏</span></div></div>
+<main id="main"><div class="dx-banner" aria-hidden="true"><div class="dx-glyph">棱</div><div><div class="dx-style">杂志封面·大标题 · v2.0 原创设计</div><div class="dx-marquee">深度报道 · 数据图解 · 专题策划 · 杂志封面·大标题 · 深度报道 · 数据图解 · 专题策划 · 杂志封面·大标题</div></div></div><div class="hero mag"><span class="tag">博客</span><h1>一周大事，一次看清</h1><p class="lead">科技、商业与文化的深度报道与数据图解。</p><div class="stats"><span>每日更新</span><span>48 位作者</span><span>12 个专栏</span></div></div>
 <section aria-label="核心服务"><h2><span data-i18n="sec.why" data-suffix="棱镜周刊">为什么选择棱镜周刊</span></h2><p class="sub">核心服务与能力</p><div class="grid"><div class="card"><h3>深度报道</h3><p class="meta">科技、商业与文化的深度报道与数据图解。</p></div><div class="card"><h3>数据图解</h3><p class="meta">科技、商业与文化的深度报道与数据图解。</p></div><div class="card"><h3>专题策划</h3><p class="meta">科技、商业与文化的深度报道与数据图解。</p></div></div></section>
 <section id="items" aria-label="精选推荐"><h2 data-i18n="sec.items">精选推荐</h2><p class="sub">可按分类筛选</p><div class="filters" role="group" aria-label="筛选"><button class="on" data-f="all">全部</button><button data-f="精选">精选</button><button data-f="热门">热门</button><button data-f="新品">新品</button><button data-f="推荐">推荐</button></div><div class="grid"><div class="card" data-cat="精选"><h3>芯片供应链新局</h3><p class="meta">科技 · 精选</p><p class="price">头条</p></div><div class="card" data-cat="热门"><h3>县城咖啡馆热</h3><p class="meta">商业 · 热门</p><p class="price">观察</p></div><div class="card" data-cat="新品"><h3>非遗进校园</h3><p class="meta">文化 · 新品</p><p class="price">专题</p></div><div class="card" data-cat="推荐"><h3>新能源车下乡</h3><p class="meta">产业 · 推荐</p><p class="price">调查</p></div></div></section>
 <section class="faq" aria-label="常见问题"><h2 data-i18n="sec.faq">常见问题</h2><p class="sub">下单或预约前先看这里</p>
