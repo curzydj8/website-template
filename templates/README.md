@@ -33,3 +33,23 @@
   法律金融/社区/政务 9 级），简单类型更少（工具页 6 级、落地页/作品集 7 级）；
   每模板 catalog 的 contentLevels 标注层级与完整度，detail 按组件变体等最细粒度标注。
 - 完整多级分类树见 `TAXONOMY.md`。
+
+<!-- delivery-labels -->
+## 交付能力标注（每个模板如实标注，不夸大）
+
+每个模板的 `template.json` / `catalog.json` 含 `delivery` 字段，索引页卡片、
+ZIP 内 README 同步显示徽章：
+
+| 字段 | 取值 | 含义 |
+|---|---|---|
+| `backendStatus` | `frontend-only` | 纯前端单文件，后端可选、需自行接入 |
+| `backendStatus` | `spec-only` | 五层（后端/数据库/后台/部署）规格已标注，但 ZIP 内**没有可运行的服务端代码** |
+| `authMode` | `local-demo` | 七级权限矩阵与注册/登录表单为前端演示，不创建真实账号/会话；正式环境需自接后端 |
+| `formMode` | `local-demo` | 联系表单只做本地校验（蜜罐+隐私同意）与成功态演示，**不发送到任何服务器** |
+| `requiresServer` | `false` | 解压后直接打开 `index.html`（file://）或放任意静态托管即可；接真实表单/账号时才需服务器 |
+| `browserTested` | `true` | 已把 ZIP 解压后用无头 Chromium 以 file:// 打开实测（主题/语言/筛选/表单/注册交互，控制台零报错），见 `templates/ZIP_ACCEPTANCE.md` |
+
+下载完整性：`templates/downloads/SHA256SUMS.txt` 为 82 个 ZIP 的 SHA-256
+校验清单（`sha256sum -c SHA256SUMS.txt`），`catalog.json` 每条另含
+`downloadSha256` / `downloadBytes`。ZIP 内含完整 MIT 许可文本（LICENSE）。
+<!-- /delivery-labels -->

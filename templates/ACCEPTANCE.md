@@ -21,7 +21,7 @@
 | admin-crm | console-light | 浅色工作台·CRM | 14.37 | 32.3 | ✓ |
 | docs-dev | terminal | 开发者终端·代码风 | 16.02 | 31.2 | ✓ |
 | docs-help | search | 搜索优先·帮助中心 | 13.98 | 31.3 | ✓ |
-| restaurant-bistro | organic | 江南有机·拱形 | 13.9 | 31.1 | ✓ |
+| restaurant-bistro | organic | 江南有机·拱形 | 13.9 | 31.2 | ✓ |
 | restaurant-cafe | retro | 复古咖啡馆·双线框 | 13.05 | 31.3 | ✓ |
 | edu-courses | playful | 课堂活泼·课程卡 | 12.98 | 31.3 | ✓ |
 | edu-school | academy | 学院庄重·校徽蓝 | 14.28 | 31.2 | ✓ |

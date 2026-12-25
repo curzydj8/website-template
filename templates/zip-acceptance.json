@@ -1,0 +1,827 @@
+{
+ "templates": 82,
+ "passed": 82,
+ "chromium": "/home/hatch/.cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell",
+ "rows": [
+  {
+   "slug": "corp-consulting",
+   "staticBad": [],
+   "sha256": "17ed48b8d105a8ca2987864cb339bb36a175fa2d56ff3793ea41415a8ea672a8",
+   "bytes": 15256,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "衡策咨询 · 咨询企业模板"
+  },
+  {
+   "slug": "corp-manufacturing",
+   "staticBad": [],
+   "sha256": "a4ed1b0b923b759c0ab73033486b7c8e494d7c75ce6b60e00395ebc9135eba1e",
+   "bytes": 15362,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "澄屿制造 · 制造企业模板"
+  },
+  {
+   "slug": "blog-personal",
+   "staticBad": [],
+   "sha256": "9941fbffb75a7f14ed5b468c68384f8630d0215c49586eb3abccd5bbc632bc40",
+   "bytes": 15154,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "慢读手记 · 个人博客模板"
+  },
+  {
+   "slug": "blog-magazine",
+   "staticBad": [],
+   "sha256": "91230b59f695b1f6dfb7d29efce40b8ab5055afa403c5a06dce5b7ad62acdeed",
+   "bytes": 15090,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "棱镜周刊 · 杂志资讯模板"
+  },
+  {
+   "slug": "shop-fashion",
+   "staticBad": [],
+   "sha256": "9aaa7c124d48fec65f423c4db2107d8289f1316a5a9c50f0cbe83beabad16ffb",
+   "bytes": 15873,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "集盒选物 · 时尚电商模板"
+  },
+  {
+   "slug": "shop-grocery",
+   "staticBad": [],
+   "sha256": "792bf512bce6e466dd7ab05ef3ef916f05ce48f1ac75c58a47dc9d97e57d984f",
+   "bytes": 15838,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "青禾市集 · 生鲜电商模板"
+  },
+  {
+   "slug": "portfolio-designer",
+   "staticBad": [],
+   "sha256": "594f6d4182659a38736c16441c0488294c48648ff9e50ffe1e12c33fdc3cde13",
+   "bytes": 15089,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "方圆工作室 · 设计师作品集模板"
+  },
+  {
+   "slug": "portfolio-photographer",
+   "staticBad": [],
+   "sha256": "ca57df7e3c40d486a053579608356dc163ad38a4a0e408baec5aeec52b1baa94",
+   "bytes": 15129,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "光影集 · 摄影作品集模板"
+  },
+  {
+   "slug": "landing-saas",
+   "staticBad": [],
+   "sha256": "e1b47b8f5ff9609ff9a93d5a7dbea32b8701b88786d956ceedbf8c72df8f328b",
+   "bytes": 15243,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "云启 Cloudrise · SaaS 落地页模板"
+  },
+  {
+   "slug": "landing-app",
+   "staticBad": [],
+   "sha256": "7cf9c435d02f64d45351ad9ac0151133593f7a168ea76ced8d192dfc5846a123",
+   "bytes": 15047,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "步履 · App 落地页模板"
+  },
+  {
+   "slug": "admin-analytics",
+   "staticBad": [],
+   "sha256": "77630b83c1c482e282b6197dfe27c814cac93bd2c77b41e200f98257ed114fb9",
+   "bytes": 15782,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "数衡控制台 · 数据后台模板"
+  },
+  {
+   "slug": "admin-crm",
+   "staticBad": [],
+   "sha256": "8aa437f42a2edcfcb6d67cadb55a9a16620518fdb3bd52f964ce5332ce726192",
+   "bytes": 15643,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "客达 CRM · CRM 后台模板"
+  },
+  {
+   "slug": "docs-dev",
+   "staticBad": [],
+   "sha256": "3f0c1828ba1f9825e1998f4db5508cd4234894dae1396ecc2503ea901f43c398",
+   "bytes": 15206,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "DevDocs 示例 · 开发文档模板"
+  },
+  {
+   "slug": "docs-help",
+   "staticBad": [],
+   "sha256": "3f3b6bc09212966f0d609940915acea01fa5fdb820d11bff26ac6cc2b2650b30",
+   "bytes": 15149,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "帮助中心 · 帮助中心模板"
+  },
+  {
+   "slug": "restaurant-bistro",
+   "staticBad": [],
+   "sha256": "59e5780a557f3e1e28bc4b58c0aed11cbce384f90b326b525aa364afacf2b0e7",
+   "bytes": 15097,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "江南小馆 · 社区餐厅模板"
+  },
+  {
+   "slug": "restaurant-cafe",
+   "staticBad": [],
+   "sha256": "94c6543cb22f35857175624fd3066c51da6a54ca8a16f989edbddec80c80bae3",
+   "bytes": 15127,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "山外咖啡 · 咖啡馆模板"
+  },
+  {
+   "slug": "edu-courses",
+   "staticBad": [],
+   "sha256": "dab8799e701def106ec2e31c8e00ca23301f72c090f79eb9cff05c8889f08778",
+   "bytes": 15096,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "青禾课堂 · 在线课程模板"
+  },
+  {
+   "slug": "edu-school",
+   "staticBad": [],
+   "sha256": "f560ce46652bb92a1360b5fc7d7a0a88e44596a2579339f10d6954150f447f51",
+   "bytes": 15075,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "明德学校 · 学校官网模板"
+  },
+  {
+   "slug": "medical-clinic",
+   "staticBad": [],
+   "sha256": "69ae963882cac75ca31e79eabbb97f4b74ba338c9392bdfec4e9a1774310c8b2",
+   "bytes": 15177,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "白塔诊所 · 诊所模板"
+  },
+  {
+   "slug": "medical-dental",
+   "staticBad": [],
+   "sha256": "c35c4edccc35ddb4eeb21642e7d3a453007d06a9cae224c6ffbaf6bec7ab56a0",
+   "bytes": 15067,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "皓齿口腔 · 牙科模板"
+  },
+  {
+   "slug": "estate-agency",
+   "staticBad": [],
+   "sha256": "999d348be7ee328b81bad49f40356c2c0dff79de7f45a96af902cf4171ef7834",
+   "bytes": 15164,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "安屿地产 · 房产中介模板"
+  },
+  {
+   "slug": "estate-rental",
+   "staticBad": [],
+   "sha256": "85a9aefa031b564e84b6b32f4d14b94fb6c5322055822bb2d3e3596900215bc4",
+   "bytes": 15039,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "栖迟公寓 · 长租公寓模板"
+  },
+  {
+   "slug": "event-conference",
+   "staticBad": [],
+   "sha256": "1d89e1dc3bd8016ac18427f83d755145ef7201b54643383ca5e250ffda2688bc",
+   "bytes": 15084,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "未来峰会 2027 · 会议活动模板"
+  },
+  {
+   "slug": "event-wedding",
+   "staticBad": [],
+   "sha256": "9b7ff6f0687cb90ed7c23f44e7de8f9752454aebda78404b858f806fe85d8dc6",
+   "bytes": 14996,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "拾光婚礼 · 婚庆活动模板"
+  },
+  {
+   "slug": "saas-ai",
+   "staticBad": [],
+   "sha256": "6d9079c8be273074967de35823042a604f9dc7d7fc346a5265ec5e31b6db70c4",
+   "bytes": 15737,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "智答 AI · AI 产品模板"
+  },
+  {
+   "slug": "saas-finance",
+   "staticBad": [],
+   "sha256": "0fd5cb2590fb42d7841928e839eea1c8a0a2049ae1c6670404e8176ddea194a5",
+   "bytes": 15733,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "账清云 · 财务 SaaS模板"
+  },
+  {
+   "slug": "travel-hotel",
+   "staticBad": [],
+   "sha256": "9b48f457ef1e5561ff96c78fa891a51fc0d566e98a99068e36db0ccdcdfba90f",
+   "bytes": 15069,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "山外民宿 · 民宿酒店模板"
+  },
+  {
+   "slug": "travel-agency",
+   "staticBad": [],
+   "sha256": "565145d5f3643981bf5c0853bd5a9889d1154a11903a3002bc83895342ab3dfd",
+   "bytes": 15074,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "远行假期 · 旅行社模板"
+  },
+  {
+   "slug": "fitness-gym",
+   "staticBad": [],
+   "sha256": "34e54a2289c2584ba62dd28595dad5c9f98664fe25f07702caf3a5f0fc242659",
+   "bytes": 14993,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "力场健身 · 健身房模板"
+  },
+  {
+   "slug": "beauty-salon",
+   "staticBad": [],
+   "sha256": "98aa22bf17c651f2fc7b4b293995814333b3d4a457123922f7be6f0efa312522",
+   "bytes": 14948,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "花间集 · 美容沙龙模板"
+  },
+  {
+   "slug": "pet-service",
+   "staticBad": [],
+   "sha256": "bf31cc688f0678fe15eac31198fe7e24409d93dcbc90728c30a645535b0021be",
+   "bytes": 15049,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "毛球生活馆 · 宠物服务模板"
+  },
+  {
+   "slug": "nonprofit-charity",
+   "staticBad": [],
+   "sha256": "4b756eb21fbe174a3b452aecf2c6f307bc7aa5318ea18750d58dff04e2f31c94",
+   "bytes": 15168,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "微光基金会 · 公益慈善模板"
+  },
+  {
+   "slug": "pet-clinic",
+   "staticBad": [],
+   "sha256": "9b17c61c4da5ab28e79e3a212e058d1b6dcdc4207d8a17f522a67e80be50eca4",
+   "bytes": 15040,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "安宠动物医院 · 宠物医院模板"
+  },
+  {
+   "slug": "nonprofit-volunteer",
+   "staticBad": [],
+   "sha256": "39d834450c9511a3b8a80559c7b7913eb1ae46dc6aaa3eab2b7bdfae272fabae",
+   "bytes": 15193,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "城市守护者 · 志愿者组织模板"
+  },
+  {
+   "slug": "legal-lawfirm",
+   "staticBad": [],
+   "sha256": "0f59a670b6f8c76eb3dc9c771158e07f2f04e43c10ded96dee304356f762564b",
+   "bytes": 15277,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "正衡律师事务所 · 律所模板"
+  },
+  {
+   "slug": "finance-advisor",
+   "staticBad": [],
+   "sha256": "6a24c7b33bf9ae448dc06bb71f0ef0afed36016a1e186ccf90fd88b1d619d791",
+   "bytes": 15271,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "稳进财富 · 理财顾问模板"
+  },
+  {
+   "slug": "utility-coming-soon",
+   "staticBad": [],
+   "sha256": "a8a07168ecd3247c1a60e6abf9d09940b392f8cb5f675219b92c35f7208081c5",
+   "bytes": 15270,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "星尘工坊 · 即将上线模板"
+  },
+  {
+   "slug": "utility-404",
+   "staticBad": [],
+   "sha256": "fa39f4e60f4199571493a11028d0dc10d644a3f970d4009a0f0bb5f82dadcf8e",
+   "bytes": 15080,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "迷路站 · 404 错误页模板"
+  },
+  {
+   "slug": "auth-login",
+   "staticBad": [],
+   "sha256": "e4c864e759f4f21b4113fdcf29c58c5b93de70b625e6eb6b7bad7e3ae54104a7",
+   "bytes": 15182,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "云启账户 · 登录注册模板"
+  },
+  {
+   "slug": "auth-modal",
+   "staticBad": [],
+   "sha256": "28761b5d98140a0fde6748fdaff89d659f8deecbbf47d26db497b3d1fd0cc2ca",
+   "bytes": 15149,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "浮层账户 · 登录弹窗模板"
+  },
+  {
+   "slug": "saas-status",
+   "staticBad": [],
+   "sha256": "d449d39000cd9c96fb6da8fa919b6389514d07e398bd3b7d46fa865e2ebf9d91",
+   "bytes": 15101,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "云启状态 · 服务状态页模板"
+  },
+  {
+   "slug": "landing-waitlist",
+   "staticBad": [],
+   "sha256": "ddcf6127f5eaf92a204ebad444028a29b57b6ba599337da302bfb02f813c0f12",
+   "bytes": 15124,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "回声 Echo · 等待名单模板"
+  },
+  {
+   "slug": "creator-newsletter",
+   "staticBad": [],
+   "sha256": "1123810c2b6f3d7e72bb1bcf53173f32b06e5fd2b02f649c60e13936eb91b3bb",
+   "bytes": 15204,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "独立周刊 · 创作者周刊模板"
+  },
+  {
+   "slug": "blog-tech",
+   "staticBad": [],
+   "sha256": "29825209a2513e501d1b5a5d77929bfe6ded38b3f7b400f75a6b5f260c5ff2a1",
+   "bytes": 15029,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "码农手记 · 技术博客模板"
+  },
+  {
+   "slug": "portfolio-developer",
+   "staticBad": [],
+   "sha256": "2db075c193060a3fe26d4b4b7798abbf53e711cafa07a005e835102a40eea348",
+   "bytes": 15137,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "林澈 · 全栈开发 · 开发者作品集模板"
+  },
+  {
+   "slug": "crypto-web3",
+   "staticBad": [],
+   "sha256": "a8e5c009fe7ebe4a0935cd22560e17c464fc1c487d4eeadfddeb54762d8870d3",
+   "bytes": 15253,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "链衡 Chain · Web3 产品模板"
+  },
+  {
+   "slug": "marketing-agency",
+   "staticBad": [],
+   "sha256": "46e9dd413f5f5dde91b4e59212a4be6e642df2b7fd6c2f8a15695995d4bf1f90",
+   "bytes": 15162,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "增长工坊 · 营销机构模板"
+  },
+  {
+   "slug": "gov-portal",
+   "staticBad": [],
+   "sha256": "f78a9bc5e2ce976685f11d903bb55ab5dd89b5c0334b6de1497a4506097ec288",
+   "bytes": 15291,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "临江市政务服务 · 政务门户模板"
+  },
+  {
+   "slug": "community-forum",
+   "staticBad": [],
+   "sha256": "16f1b45e6431631da96222de27a53049a7cc673831abe04a65a2b265cb85c995",
+   "bytes": 15323,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "邻里圈 · 社区论坛模板"
+  },
+  {
+   "slug": "news-portal",
+   "staticBad": [],
+   "sha256": "a909d5c47ab694f5282c99b86063895ff61e5dad39a5168d15e7c2324474b679",
+   "bytes": 15004,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "江城新闻 · 新闻门户模板"
+  },
+  {
+   "slug": "saas-pricing",
+   "staticBad": [],
+   "sha256": "a0bc50715cd084b4535360577c286c0d96a2a1674edb4f6ae7e34e7e03c0c503",
+   "bytes": 15691,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "云启定价 · 定价页模板"
+  },
+  {
+   "slug": "game-indie",
+   "staticBad": [],
+   "sha256": "d4cf155b9fd9321607779863884c1d126d361b371d65be88b925e42757ee9b12",
+   "bytes": 15162,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "像素原野 · 独立游戏模板"
+  },
+  {
+   "slug": "music-band",
+   "staticBad": [],
+   "sha256": "6631813306fdf23f8d874140eb112cec7f0a11d000aaf0afbb0d6475c04a7bbc",
+   "bytes": 15102,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "夜航乐队 · 乐队官网模板"
+  },
+  {
+   "slug": "auto-dealer",
+   "staticBad": [],
+   "sha256": "f6febef812b712ca8a61ecb7cfc61375d1e64e0b00e7ec2959d6257f91352a8d",
+   "bytes": 15027,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "驰远汽车 · 汽车经销模板"
+  },
+  {
+   "slug": "home-interior",
+   "staticBad": [],
+   "sha256": "c38e381bdc8e86da4ebbdfa39b8482723409e75e5bcdf1e1bed608f304795227",
+   "bytes": 14982,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "木白家居 · 家居设计模板"
+  },
+  {
+   "slug": "kids-edu",
+   "staticBad": [],
+   "sha256": "2b47988f298d521f2944b199b9b066905c8cba469d2e0615931d9188d5a250c7",
+   "bytes": 15053,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "小芽成长 · 少儿教育模板"
+  },
+  {
+   "slug": "shop-digital",
+   "staticBad": [],
+   "sha256": "c2d06931b21aab98856f7b26955dc08ded1fa221fba17c852c8f189c2debeab7",
+   "bytes": 15626,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "极客数码 · 数码商城模板"
+  },
+  {
+   "slug": "food-delivery",
+   "staticBad": [],
+   "sha256": "18ee9394222a8f5fa2722c101073d74df082c096f2e6ef8685b0003d6d1afeb1",
+   "bytes": 15031,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "快饭团 · 外卖订餐模板"
+  },
+  {
+   "slug": "travel-camp",
+   "staticBad": [],
+   "sha256": "8e761494cda0a347bbf08b123f9a4d1a7e31e0e8a2bf1a61f4b70a8b71ab65fd",
+   "bytes": 15031,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "星野营地 · 露营营地模板"
+  },
+  {
+   "slug": "saas-analytics",
+   "staticBad": [],
+   "sha256": "809c495bbfe8afcaa8512e4985ad5ec387f4a81b044b6741a83c7f930c6d3bb1",
+   "bytes": 15630,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "洞察云 · 数据分析 SaaS模板"
+  },
+  {
+   "slug": "agriculture",
+   "staticBad": [],
+   "sha256": "0f48b73fea42fda2ced5c20f3aa6d52e3bd11ca7ebd9de939a3fa4f953f3dfe2",
+   "bytes": 15140,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "沃禾合作社 · 现代农业模板"
+  },
+  {
+   "slug": "auto-dealer-ev",
+   "staticBad": [],
+   "sha256": "a2aff36dea70438086aff72786d852e1c499dc745d16e94f70c7e91fb9e51420",
+   "bytes": 15073,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "星驰汽车 · 新能源汽车模板"
+  },
+  {
+   "slug": "catering-delivery",
+   "staticBad": [],
+   "sha256": "4c7766d6d43ffa6cbe0c74567be8fdeb4ad6b64ba03a7b36d9a1bacb8705b64c",
+   "bytes": 15100,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "椒点山城 · 餐饮外卖品牌模板"
+  },
+  {
+   "slug": "childcare",
+   "staticBad": [],
+   "sha256": "f23bd5486d544004f93ef9f67105bf77aaaa93e25da2e58e42bf20d022bae7ee",
+   "bytes": 15085,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "小树苗托育 · 托育早教模板"
+  },
+  {
+   "slug": "construction",
+   "staticBad": [],
+   "sha256": "8ac2062ed0237dc51141df66edcc1f015f1f006eaf68428c0d78a285e2d66450",
+   "bytes": 15047,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "筑工装饰 · 建筑装修模板"
+  },
+  {
+   "slug": "coworking",
+   "staticBad": [],
+   "sha256": "7999439cb0998c04d6de8ffc48d194edc6f764d544895f98ec6af94a5e32d86b",
+   "bytes": 15088,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "云港联合办公 · 联合办公模板"
+  },
+  {
+   "slug": "elder-care",
+   "staticBad": [],
+   "sha256": "1ed5e3efee70c2dc499db9ed656d54085e22ab1f3d03bf052bf73ce79ecab28c",
+   "bytes": 15040,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "松鹤康养中心 · 养老康养模板"
+  },
+  {
+   "slug": "exhibition",
+   "staticBad": [],
+   "sha256": "0655a792c7d7b72686263f7f62ced4617c45827208a133f05d9d8bc022cedd20",
+   "bytes": 14965,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "屿光博物馆 · 博物馆展览模板"
+  },
+  {
+   "slug": "fashion-magazine",
+   "staticBad": [],
+   "sha256": "c4018493f52c9c744a77bb9eeb1bfc2c614ff2556a21795b62d9c836f8602249",
+   "bytes": 15064,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "MUZE 独立时尚志 · 时尚杂志模板"
+  },
+  {
+   "slug": "game-studio",
+   "staticBad": [],
+   "sha256": "8971d4397542fd0cf78532eb7f3c22ed8edc85ca22f84bac8d03cf9aef5fdb6f",
+   "bytes": 15116,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "纸鸢工作室 · 游戏工作室模板"
+  },
+  {
+   "slug": "home-soft",
+   "staticBad": [],
+   "sha256": "be66c93b1557b0b7d5424b7111dab1edf3079bc0794a6f84e765ce04e00ec96b",
+   "bytes": 14905,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "栖木家居 · 家居软装模板"
+  },
+  {
+   "slug": "jobs-board",
+   "staticBad": [],
+   "sha256": "de53dde88c8beb3dc4129980860770e49f1880248c96c9aebb6cb53b2d2b89d9",
+   "bytes": 15169,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "职通车 · 招聘求职模板"
+  },
+  {
+   "slug": "knowledge-pay",
+   "staticBad": [],
+   "sha256": "a3d2227852923e5a935e64d6c17311c45c8cdea0ce6800a73fcf4b8a2eeafdc9",
+   "bytes": 15087,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "知涯专栏 · 知识付费模板"
+  },
+  {
+   "slug": "local-life",
+   "staticBad": [],
+   "sha256": "ef7dc8e847c280345f4358e345d2f3efb858b8dcf687ef64b1f0156a3c85f437",
+   "bytes": 15300,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "邻里帮 · 本地生活模板"
+  },
+  {
+   "slug": "logistics",
+   "staticBad": [],
+   "sha256": "823558b5ac389cc361c340af0933fb4a442f9a83d8baf80d951398d21744fb90",
+   "bytes": 15304,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "翼通物流 · 物流货运模板"
+  },
+  {
+   "slug": "marketplace-used",
+   "staticBad": [],
+   "sha256": "6ecfb38beab1896e0f5e47423284aa7093cf03a36f2dd54a516e7e7dbd1c4e59",
+   "bytes": 15750,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "闲置集市 · 二手市集模板"
+  },
+  {
+   "slug": "music-artist",
+   "staticBad": [],
+   "sha256": "2877e8c2eb21d01cb11096f59b8467ab4cf951f196a17a4720299ab3e8962a3d",
+   "bytes": 14990,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "苏晚晴 · 独立音乐人模板"
+  },
+  {
+   "slug": "photo-gallery",
+   "staticBad": [],
+   "sha256": "77e36456ff6475e621624f915a15c1b9c02cf5c6c22133297341b9422c75c434",
+   "bytes": 14923,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "拾光集 · 摄影图库模板"
+  },
+  {
+   "slug": "podcast",
+   "staticBad": [],
+   "sha256": "a851f17114a2a2498c84af37983d59882559dd7ccced887817e921052f4aa698",
+   "bytes": 15033,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "声浪电台 · 播客电台模板"
+  },
+  {
+   "slug": "sports-club",
+   "staticBad": [],
+   "sha256": "00aa9747ca629d968db41ac262545146d488f76f512635e062fb1fc0a2bf2943",
+   "bytes": 15016,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "锐驰体育俱乐部 · 体育俱乐部模板"
+  },
+  {
+   "slug": "video-channel",
+   "staticBad": [],
+   "sha256": "e03f93fba9063ece3d8426f29608169446f805fe4b173a776490f3574d0cd611",
+   "bytes": 15004,
+   "backendStatus": "frontend-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "幕间视频 · 视频频道模板"
+  },
+  {
+   "slug": "auth-roles",
+   "staticBad": [],
+   "sha256": "3e9ca4aa1414ff9731ba17cd8f0031b6cb8ba6e791ebc5e0e5211e5da0521378",
+   "bytes": 15650,
+   "backendStatus": "spec-only",
+   "browserOk": true,
+   "bad": [],
+   "title": "阶梯账户 · 注册分级权限模板"
+  }
+ ]
+}
