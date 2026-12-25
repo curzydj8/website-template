@@ -1,6 +1,6 @@
 {
  "schemaVersion": "2.1",
- "count": 51,
+ "count": 60,
  "license": "MIT",
  "taxonomy": {
   "SaaS 官网": [
@@ -40,12 +40,16 @@
    "健身美容",
    "医疗",
    "宠物",
+   "家居",
    "房产",
    "教育",
    "旅行酒店",
+   "汽车",
    "法律金融",
    "活动",
+   "游戏",
    "非营利",
+   "音乐",
    "餐厅"
   ]
  },
@@ -74,18 +78,22 @@
     "博客",
     "后台",
     "宠物",
+    "家居",
     "工具页",
     "房产",
     "政务",
     "教育",
     "文档",
     "旅行酒店",
+    "汽车",
     "法律金融",
     "活动",
+    "游戏",
     "电商",
     "社区",
     "落地页",
     "非营利",
+    "音乐",
     "餐厅"
    ],
    "tertiary": "具体模板",
@@ -396,7 +404,7 @@
    "brand": "衡策咨询",
    "tagline": "把复杂问题，拆成可执行的下一步",
    "description": "为成长型企业提供战略、运营与数字化咨询，陪跑到结果落地。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -407,7 +415,7 @@
    },
    "style": "分栏 Split",
    "layout": 0,
-   "accent": "#b3541e",
+   "accent": "#9a3412",
    "tags": [
     "企业站",
     "咨询企业",
@@ -618,7 +626,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "editorial",
+    "styleName": "编辑部衬线·咨询报告",
+    "palette": {
+     "bg": "#f6f1e7",
+     "ink": "#20242b",
+     "accent": "#9a3412",
+     "accent2": "#e7dcc4"
+    },
+    "font": "serif",
+    "radius": 4,
+    "glyph": "衡",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/corp-consulting.zip",
+   "thumbnail": "thumbs/corp-consulting.svg",
+   "screenshot": "thumbs/corp-consulting.png"
   },
   {
    "id": "tpl-corp-manufacturing",
@@ -627,7 +653,7 @@
    "brand": "澄屿制造",
    "tagline": "精密制造，交付确定性",
    "description": "专注精密零部件与整机装配，服务新能源、医疗与工业自动化客户。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -638,7 +664,7 @@
    },
    "style": "Bento Grid",
    "layout": 5,
-   "accent": "#0f6f8f",
+   "accent": "#38bdf8",
    "tags": [
     "企业站",
     "制造企业",
@@ -849,7 +875,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "industrial",
+    "styleName": "工业蓝图·网格图纸",
+    "palette": {
+     "bg": "#0e2a3f",
+     "ink": "#e8f2f8",
+     "accent": "#38bdf8",
+     "accent2": "#16405e"
+    },
+    "font": "mono",
+    "radius": 2,
+    "glyph": "澄",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/corp-manufacturing.zip",
+   "thumbnail": "thumbs/corp-manufacturing.svg",
+   "screenshot": "thumbs/corp-manufacturing.png"
   },
   {
    "id": "tpl-blog-personal",
@@ -858,7 +902,7 @@
    "brand": "慢读手记",
    "tagline": "慢慢读，认真写",
    "description": "记录技术、阅读与日常观察的个人博客，每周更新两篇。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -869,7 +913,7 @@
    },
    "style": "杂志 Editorial",
    "layout": 4,
-   "accent": "#8a5a2b",
+   "accent": "#a16207",
    "tags": [
     "博客",
     "个人博客",
@@ -1080,7 +1124,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "paper",
+    "styleName": "手账纸面·楷体慢读",
+    "palette": {
+     "bg": "#fbf6ea",
+     "ink": "#3a3128",
+     "accent": "#a16207",
+     "accent2": "#f0e2c4"
+    },
+    "font": "kai",
+    "radius": 14,
+    "glyph": "慢",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/blog-personal.zip",
+   "thumbnail": "thumbs/blog-personal.svg",
+   "screenshot": "thumbs/blog-personal.png"
   },
   {
    "id": "tpl-blog-magazine",
@@ -1089,7 +1151,7 @@
    "brand": "棱镜周刊",
    "tagline": "一周大事，一次看清",
    "description": "科技、商业与文化的深度报道与数据图解。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -1311,7 +1373,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "cover",
+    "styleName": "杂志封面·大标题",
+    "palette": {
+     "bg": "#ffffff",
+     "ink": "#111111",
+     "accent": "#c8102e",
+     "accent2": "#f5e6e6"
+    },
+    "font": "hei",
+    "radius": 0,
+    "glyph": "棱",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/blog-magazine.zip",
+   "thumbnail": "thumbs/blog-magazine.svg",
+   "screenshot": "thumbs/blog-magazine.png"
   },
   {
    "id": "tpl-shop-fashion",
@@ -1320,7 +1400,7 @@
    "brand": "集盒选物",
    "tagline": "日常之物，认真挑选",
    "description": "小批量设计师服饰与生活用品，每周上新。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -1331,7 +1411,7 @@
    },
    "style": "Bento Grid",
    "layout": 5,
-   "accent": "#a03d2d",
+   "accent": "#7c2d12",
    "tags": [
     "电商",
     "时尚电商",
@@ -1544,7 +1624,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "boutique",
+    "styleName": "精品店·留白陈列",
+    "palette": {
+     "bg": "#faf7f2",
+     "ink": "#211a15",
+     "accent": "#7c2d12",
+     "accent2": "#eadfd2"
+    },
+    "font": "serif",
+    "radius": 0,
+    "glyph": "集",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/shop-fashion.zip",
+   "thumbnail": "thumbs/shop-fashion.svg",
+   "screenshot": "thumbs/shop-fashion.png"
   },
   {
    "id": "tpl-shop-grocery",
@@ -1553,7 +1651,7 @@
    "brand": "青禾市集",
    "tagline": "今早摘的，今晚到家",
    "description": "同城生鲜直达，产地直采，坏果包赔。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -1777,7 +1875,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "market",
+    "styleName": "市集鲜活·价签贴纸",
+    "palette": {
+     "bg": "#f2f9e8",
+     "ink": "#1c2b12",
+     "accent": "#4d7c0f",
+     "accent2": "#d9edba"
+    },
+    "font": "round",
+    "radius": 18,
+    "glyph": "青",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/shop-grocery.zip",
+   "thumbnail": "thumbs/shop-grocery.svg",
+   "screenshot": "thumbs/shop-grocery.png"
   },
   {
    "id": "tpl-portfolio-designer",
@@ -1786,7 +1902,7 @@
    "brand": "方圆工作室",
    "tagline": "品牌与界面，一次做对",
    "description": "独立设计工作室，专注品牌识别与数字产品界面。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -1797,7 +1913,7 @@
    },
    "style": "深色 Dark",
    "layout": 2,
-   "accent": "#d8ff3e",
+   "accent": "#3f3fd8",
    "tags": [
     "作品集",
     "设计师作品集",
@@ -2007,7 +2123,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "brutal",
+    "styleName": "野兽派·硬阴影",
+    "palette": {
+     "bg": "#f4f1ea",
+     "ink": "#101014",
+     "accent": "#3f3fd8",
+     "accent2": "#d8ff3e"
+    },
+    "font": "hei",
+    "radius": 0,
+    "glyph": "方",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/portfolio-designer.zip",
+   "thumbnail": "thumbs/portfolio-designer.svg",
+   "screenshot": "thumbs/portfolio-designer.png"
   },
   {
    "id": "tpl-portfolio-photographer",
@@ -2016,7 +2150,7 @@
    "brand": "光影集",
    "tagline": "用光，留住瞬间",
    "description": "人像、婚礼与商业摄影，档期开放预约。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -2237,7 +2371,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "cinema",
+    "styleName": "影院黑金·宽银幕",
+    "palette": {
+     "bg": "#0a0a0c",
+     "ink": "#ece7dd",
+     "accent": "#c9a227",
+     "accent2": "#23211a"
+    },
+    "font": "serif",
+    "radius": 2,
+    "glyph": "光",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/portfolio-photographer.zip",
+   "thumbnail": "thumbs/portfolio-photographer.svg",
+   "screenshot": "thumbs/portfolio-photographer.png"
   },
   {
    "id": "tpl-landing-saas",
@@ -2246,7 +2398,7 @@
    "brand": "云启 Cloudrise",
    "tagline": "团队协作，快人一步",
    "description": "任务、文档与会议纪要在一个工作台，免费开始。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -2257,7 +2409,7 @@
    },
    "style": "居中 Center",
    "layout": 1,
-   "accent": "#2563eb",
+   "accent": "#4f46e5",
    "tags": [
     "落地页",
     "SaaS 落地页",
@@ -2467,7 +2619,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "aurora",
+    "styleName": "极光玻璃·SaaS",
+    "palette": {
+     "bg": "#eef2ff",
+     "ink": "#131c3a",
+     "accent": "#4f46e5",
+     "accent2": "#c7d2fe"
+    },
+    "font": "sans",
+    "radius": 20,
+    "glyph": "云",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/landing-saas.zip",
+   "thumbnail": "thumbs/landing-saas.svg",
+   "screenshot": "thumbs/landing-saas.png"
   },
   {
    "id": "tpl-landing-app",
@@ -2476,7 +2646,7 @@
    "brand": "步履",
    "tagline": "每天走一万步，奖励自己",
    "description": "步数挑战与好友排行，把运动变成游戏。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -2697,7 +2867,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "playful",
+    "styleName": "活力贴纸·App",
+    "palette": {
+     "bg": "#fff4e5",
+     "ink": "#331c04",
+     "accent": "#ea580c",
+     "accent2": "#ffdfae"
+    },
+    "font": "round",
+    "radius": 26,
+    "glyph": "步",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/landing-app.zip",
+   "thumbnail": "thumbs/landing-app.svg",
+   "screenshot": "thumbs/landing-app.png"
   },
   {
    "id": "tpl-admin-analytics",
@@ -2706,7 +2894,7 @@
    "brand": "数衡控制台",
    "tagline": "业务数据，一屏看清",
    "description": "销售、用户与库存的实时指标与异常提醒。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -2717,7 +2905,7 @@
    },
    "style": "侧边栏 Sidebar",
    "layout": 3,
-   "accent": "#4f46e5",
+   "accent": "#22d3ee",
    "tags": [
     "后台",
     "数据后台",
@@ -2931,7 +3119,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "console",
+    "styleName": "数据控制台·深色面板",
+    "palette": {
+     "bg": "#0d1420",
+     "ink": "#e2e8f0",
+     "accent": "#22d3ee",
+     "accent2": "#16233a"
+    },
+    "font": "mono",
+    "radius": 10,
+    "glyph": "数",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/admin-analytics.zip",
+   "thumbnail": "thumbs/admin-analytics.svg",
+   "screenshot": "thumbs/admin-analytics.png"
   },
   {
    "id": "tpl-admin-crm",
@@ -2940,7 +3146,7 @@
    "brand": "客达 CRM",
    "tagline": "客户跟进，不再漏单",
    "description": "线索、商机与回访提醒的一体化客户管理。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -3165,7 +3371,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "console-light",
+    "styleName": "浅色工作台·CRM",
+    "palette": {
+     "bg": "#f4f6f1",
+     "ink": "#1d2618",
+     "accent": "#3f7d2c",
+     "accent2": "#dfe9d2"
+    },
+    "font": "sans",
+    "radius": 12,
+    "glyph": "客",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/admin-crm.zip",
+   "thumbnail": "thumbs/admin-crm.svg",
+   "screenshot": "thumbs/admin-crm.png"
   },
   {
    "id": "tpl-docs-dev",
@@ -3174,7 +3398,7 @@
    "brand": "DevDocs 示例",
    "tagline": "五分钟接入，稳定上线",
    "description": "API 参考、快速开始与最佳实践文档站。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -3185,7 +3409,7 @@
    },
    "style": "侧边栏 Sidebar",
    "layout": 3,
-   "accent": "#0e7490",
+   "accent": "#3fb950",
    "tags": [
     "文档",
     "开发文档",
@@ -3395,7 +3619,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "terminal",
+    "styleName": "开发者终端·代码风",
+    "palette": {
+     "bg": "#0d1117",
+     "ink": "#e6edf3",
+     "accent": "#3fb950",
+     "accent2": "#161b22"
+    },
+    "font": "mono",
+    "radius": 6,
+    "glyph": "</>",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/docs-dev.zip",
+   "thumbnail": "thumbs/docs-dev.svg",
+   "screenshot": "thumbs/docs-dev.png"
   },
   {
    "id": "tpl-docs-help",
@@ -3404,7 +3646,7 @@
    "brand": "帮助中心",
    "tagline": "问题答案，先搜这里",
    "description": "账户、订单与售后的自助服务中心。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -3625,7 +3867,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "search",
+    "styleName": "搜索优先·帮助中心",
+    "palette": {
+     "bg": "#f8fafc",
+     "ink": "#1e293b",
+     "accent": "#0369a1",
+     "accent2": "#dbeafe"
+    },
+    "font": "sans",
+    "radius": 16,
+    "glyph": "?",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/docs-help.zip",
+   "thumbnail": "thumbs/docs-help.svg",
+   "screenshot": "thumbs/docs-help.png"
   },
   {
    "id": "tpl-restaurant-bistro",
@@ -3634,7 +3894,7 @@
    "brand": "江南小馆",
    "tagline": "家常味道，认真做菜",
    "description": "社区小馆，每日鲜市，当季菜单。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -3856,7 +4116,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "organic",
+    "styleName": "江南有机·拱形",
+    "palette": {
+     "bg": "#fdf6ec",
+     "ink": "#33241a",
+     "accent": "#b45309",
+     "accent2": "#f3ddba"
+    },
+    "font": "kai",
+    "radius": 28,
+    "glyph": "江",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/restaurant-bistro.zip",
+   "thumbnail": "thumbs/restaurant-bistro.svg",
+   "screenshot": "thumbs/restaurant-bistro.png"
   },
   {
    "id": "tpl-restaurant-cafe",
@@ -3865,7 +4143,7 @@
    "brand": "山外咖啡",
    "tagline": "一杯好咖啡，半日慢时光",
    "description": "自家烘焙豆，手冲与意式，宠物友好。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -4087,7 +4365,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "retro",
+    "styleName": "复古咖啡馆·双线框",
+    "palette": {
+     "bg": "#f3ead9",
+     "ink": "#2e2118",
+     "accent": "#7c4a21",
+     "accent2": "#e2cfae"
+    },
+    "font": "serif",
+    "radius": 6,
+    "glyph": "山",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/restaurant-cafe.zip",
+   "thumbnail": "thumbs/restaurant-cafe.svg",
+   "screenshot": "thumbs/restaurant-cafe.png"
   },
   {
    "id": "tpl-edu-courses",
@@ -4096,7 +4392,7 @@
    "brand": "青禾课堂",
    "tagline": "把难的，讲简单",
    "description": "编程、设计与职场技能的系统课程。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -4107,7 +4403,7 @@
    },
    "style": "Bento Grid",
    "layout": 5,
-   "accent": "#1d8a4e",
+   "accent": "#16a34a",
    "tags": [
     "教育",
     "在线课程",
@@ -4318,7 +4614,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "playful",
+    "styleName": "课堂活泼·课程卡",
+    "palette": {
+     "bg": "#eef7f0",
+     "ink": "#17301f",
+     "accent": "#16a34a",
+     "accent2": "#bbf7d0"
+    },
+    "font": "round",
+    "radius": 22,
+    "glyph": "青",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/edu-courses.zip",
+   "thumbnail": "thumbs/edu-courses.svg",
+   "screenshot": "thumbs/edu-courses.png"
   },
   {
    "id": "tpl-edu-school",
@@ -4327,7 +4641,7 @@
    "brand": "明德学校",
    "tagline": "明德至善，知行合一",
    "description": "十二年一贯制学校，招生进行中。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -4549,7 +4863,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "academy",
+    "styleName": "学院庄重·校徽蓝",
+    "palette": {
+     "bg": "#f2f5fb",
+     "ink": "#16233f",
+     "accent": "#1e40af",
+     "accent2": "#cfdcf5"
+    },
+    "font": "serif",
+    "radius": 4,
+    "glyph": "明",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/edu-school.zip",
+   "thumbnail": "thumbs/edu-school.svg",
+   "screenshot": "thumbs/edu-school.png"
   },
   {
    "id": "tpl-medical-clinic",
@@ -4558,7 +4890,7 @@
    "brand": "白塔诊所",
    "tagline": "小病不出社区",
    "description": "全科、儿科与慢病管理，预约就诊。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -4569,7 +4901,7 @@
    },
    "style": "分栏 Split",
    "layout": 0,
-   "accent": "#0f766e",
+   "accent": "#0d9488",
    "tags": [
     "医疗",
     "诊所",
@@ -4780,7 +5112,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "clinical",
+    "styleName": "临床洁净·薄荷",
+    "palette": {
+     "bg": "#effaf8",
+     "ink": "#0f2e2a",
+     "accent": "#0d9488",
+     "accent2": "#c7ece5"
+    },
+    "font": "sans",
+    "radius": 18,
+    "glyph": "白",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/medical-clinic.zip",
+   "thumbnail": "thumbs/medical-clinic.svg",
+   "screenshot": "thumbs/medical-clinic.png"
   },
   {
    "id": "tpl-medical-dental",
@@ -4789,7 +5139,7 @@
    "brand": "皓齿口腔",
    "tagline": "让笑容更自信",
    "description": "种植、正畸与美学修复，数字化诊疗。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -5011,7 +5361,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "clinical-blue",
+    "styleName": "齿科清透·天蓝",
+    "palette": {
+     "bg": "#f0f7ff",
+     "ink": "#12283f",
+     "accent": "#0284c7",
+     "accent2": "#cde7fa"
+    },
+    "font": "round",
+    "radius": 24,
+    "glyph": "皓",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/medical-dental.zip",
+   "thumbnail": "thumbs/medical-dental.svg",
+   "screenshot": "thumbs/medical-dental.png"
   },
   {
    "id": "tpl-estate-agency",
@@ -5020,7 +5388,7 @@
    "brand": "安屿地产",
    "tagline": "找房，先看清再决定",
    "description": "真房源、实拍图与成交价透明查询。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -5031,7 +5399,7 @@
    },
    "style": "Bento Grid",
    "layout": 5,
-   "accent": "#96660f",
+   "accent": "#c8a24a",
    "tags": [
     "房产",
     "房产中介",
@@ -5242,7 +5610,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "luxury",
+    "styleName": "地产奢华·金线",
+    "palette": {
+     "bg": "#171512",
+     "ink": "#f0e9da",
+     "accent": "#c8a24a",
+     "accent2": "#2a261e"
+    },
+    "font": "serif",
+    "radius": 2,
+    "glyph": "安",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/estate-agency.zip",
+   "thumbnail": "thumbs/estate-agency.svg",
+   "screenshot": "thumbs/estate-agency.png"
   },
   {
    "id": "tpl-estate-rental",
@@ -5251,7 +5637,7 @@
    "brand": "栖迟公寓",
    "tagline": "拎包入住，长住优惠",
    "description": "青年长租公寓，月付押一，管家服务。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -5262,7 +5648,7 @@
    },
    "style": "分栏 Split",
    "layout": 0,
-   "accent": "#6d28d9",
+   "accent": "#7c3aed",
    "tags": [
     "房产",
     "长租公寓",
@@ -5473,7 +5859,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "soft",
+    "styleName": "公寓柔和·紫调圆角",
+    "palette": {
+     "bg": "#f4f1fb",
+     "ink": "#241d3a",
+     "accent": "#7c3aed",
+     "accent2": "#ddd0f7"
+    },
+    "font": "round",
+    "radius": 26,
+    "glyph": "栖",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/estate-rental.zip",
+   "thumbnail": "thumbs/estate-rental.svg",
+   "screenshot": "thumbs/estate-rental.png"
   },
   {
    "id": "tpl-event-conference",
@@ -5482,7 +5886,7 @@
    "brand": "未来峰会 2027",
    "tagline": "与行业同行，面对面",
    "description": "两天议程、40 位讲者与展区交流。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -5493,7 +5897,7 @@
    },
    "style": "深色 Dark",
    "layout": 2,
-   "accent": "#7c6cff",
+   "accent": "#8b7cff",
    "tags": [
     "活动",
     "会议活动",
@@ -5704,7 +6108,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "neon",
+    "styleName": "峰会霓虹·深空",
+    "palette": {
+     "bg": "#0b0e24",
+     "ink": "#eef0ff",
+     "accent": "#8b7cff",
+     "accent2": "#1d2148"
+    },
+    "font": "hei",
+    "radius": 14,
+    "glyph": "未",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/event-conference.zip",
+   "thumbnail": "thumbs/event-conference.svg",
+   "screenshot": "thumbs/event-conference.png"
   },
   {
    "id": "tpl-event-wedding",
@@ -5713,7 +6135,7 @@
    "brand": "拾光婚礼",
    "tagline": "把日子，过成纪念",
    "description": "婚礼策划、摄影与场地一站式服务。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -5935,7 +6357,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "romantic",
+    "styleName": "婚礼浪漫·花体衬线",
+    "palette": {
+     "bg": "#fdf3f4",
+     "ink": "#3a2226",
+     "accent": "#be5a6b",
+     "accent2": "#f6d9de"
+    },
+    "font": "kai",
+    "radius": 30,
+    "glyph": "拾",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/event-wedding.zip",
+   "thumbnail": "thumbs/event-wedding.svg",
+   "screenshot": "thumbs/event-wedding.png"
   },
   {
    "id": "tpl-saas-ai",
@@ -5944,7 +6384,7 @@
    "brand": "智答 AI",
    "tagline": "客服答得快，客户更满意",
    "description": "接入知识库的智能客服，准确率可查。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -6168,7 +6608,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "ai-chat",
+    "styleName": "AI对话·深色气泡",
+    "palette": {
+     "bg": "#0b1020",
+     "ink": "#e8ecff",
+     "accent": "#38bdf8",
+     "accent2": "#1b2447"
+    },
+    "font": "sans",
+    "radius": 22,
+    "glyph": "智",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/saas-ai.zip",
+   "thumbnail": "thumbs/saas-ai.svg",
+   "screenshot": "thumbs/saas-ai.png"
   },
   {
    "id": "tpl-saas-finance",
@@ -6177,7 +6635,7 @@
    "brand": "账清云",
    "tagline": "小微企业的账，一目了然",
    "description": "记账、开票与报表自动生成。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -6401,7 +6859,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "fintech",
+    "styleName": "金融科技·清爽绿",
+    "palette": {
+     "bg": "#f2f8f4",
+     "ink": "#16301f",
+     "accent": "#15803d",
+     "accent2": "#cdeeda"
+    },
+    "font": "sans",
+    "radius": 14,
+    "glyph": "账",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/saas-finance.zip",
+   "thumbnail": "thumbs/saas-finance.svg",
+   "screenshot": "thumbs/saas-finance.png"
   },
   {
    "id": "tpl-travel-hotel",
@@ -6410,7 +6886,7 @@
    "brand": "山外民宿",
    "tagline": "住进山里，睡个好觉",
    "description": "山间民宿，温泉、徒步与在地早餐。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -6632,7 +7108,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "organic",
+    "styleName": "山居民宿·大地色",
+    "palette": {
+     "bg": "#f4f1e9",
+     "ink": "#2c2a1e",
+     "accent": "#5b7553",
+     "accent2": "#dde3cf"
+    },
+    "font": "serif",
+    "radius": 30,
+    "glyph": "山",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/travel-hotel.zip",
+   "thumbnail": "thumbs/travel-hotel.svg",
+   "screenshot": "thumbs/travel-hotel.png"
   },
   {
    "id": "tpl-travel-agency",
@@ -6641,7 +7135,7 @@
    "brand": "远行假期",
    "tagline": "路线有人替你踩过",
    "description": "小团定制与自由行打包服务。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -6863,7 +7357,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "postcard",
+    "styleName": "明信片·旅行票根",
+    "palette": {
+     "bg": "#eef6fb",
+     "ink": "#16303f",
+     "accent": "#0369a1",
+     "accent2": "#fde68a"
+    },
+    "font": "round",
+    "radius": 12,
+    "glyph": "远",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/travel-agency.zip",
+   "thumbnail": "thumbs/travel-agency.svg",
+   "screenshot": "thumbs/travel-agency.png"
   },
   {
    "id": "tpl-fitness-gym",
@@ -6872,7 +7384,7 @@
    "brand": "力场健身",
    "tagline": "练一次，算一次",
    "description": "月卡灵活，私教与团课齐全。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -6883,7 +7395,7 @@
    },
    "style": "深色 Dark",
    "layout": 2,
-   "accent": "#84cc16",
+   "accent": "#a3e635",
    "tags": [
     "健身美容",
     "健身房",
@@ -7094,7 +7606,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "athletic",
+    "styleName": "运动力量·斜切",
+    "palette": {
+     "bg": "#101312",
+     "ink": "#eef2ee",
+     "accent": "#a3e635",
+     "accent2": "#1e2420"
+    },
+    "font": "hei",
+    "radius": 4,
+    "glyph": "力",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/fitness-gym.zip",
+   "thumbnail": "thumbs/fitness-gym.svg",
+   "screenshot": "thumbs/fitness-gym.png"
   },
   {
    "id": "tpl-beauty-salon",
@@ -7103,7 +7633,7 @@
    "brand": "花间集",
    "tagline": "把状态，养回来",
    "description": "皮肤管理、美甲与造型预约。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -7114,7 +7644,7 @@
    },
    "style": "杂志 Editorial",
    "layout": 4,
-   "accent": "#c2417a",
+   "accent": "#db2777",
    "tags": [
     "健身美容",
     "美容沙龙",
@@ -7325,7 +7855,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "beauty",
+    "styleName": "美妆柔粉·花瓣",
+    "palette": {
+     "bg": "#fdf4f6",
+     "ink": "#3d2430",
+     "accent": "#db2777",
+     "accent2": "#f7d7e4"
+    },
+    "font": "serif",
+    "radius": 34,
+    "glyph": "花",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/beauty-salon.zip",
+   "thumbnail": "thumbs/beauty-salon.svg",
+   "screenshot": "thumbs/beauty-salon.png"
   },
   {
    "id": "tpl-pet-service",
@@ -7334,7 +7882,7 @@
    "brand": "毛球生活馆",
    "tagline": "毛孩子的第二个家",
    "description": "洗护、寄养与宠物用品一站式。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -7556,7 +8104,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "playful",
+    "styleName": "宠物乐园·爪印圆点",
+    "palette": {
+     "bg": "#fff8ec",
+     "ink": "#3a2c16",
+     "accent": "#d97706",
+     "accent2": "#f7e3bb"
+    },
+    "font": "round",
+    "radius": 28,
+    "glyph": "毛",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/pet-service.zip",
+   "thumbnail": "thumbs/pet-service.svg",
+   "screenshot": "thumbs/pet-service.png"
   },
   {
    "id": "tpl-nonprofit-charity",
@@ -7565,7 +8131,7 @@
    "brand": "微光基金会",
    "tagline": "每一份善意，都有回音",
    "description": "助学与乡村图书项目，财务公开。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -7787,7 +8353,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "warm",
+    "styleName": "公益温暖·微光",
+    "palette": {
+     "bg": "#f7f5ee",
+     "ink": "#2f2a1c",
+     "accent": "#b7791f",
+     "accent2": "#ecdfc0"
+    },
+    "font": "serif",
+    "radius": 16,
+    "glyph": "微",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/nonprofit-charity.zip",
+   "thumbnail": "thumbs/nonprofit-charity.svg",
+   "screenshot": "thumbs/nonprofit-charity.png"
   },
   {
    "id": "tpl-pet-clinic",
@@ -7796,7 +8380,7 @@
    "brand": "安宠动物医院",
    "tagline": "毛孩子的健康管家",
    "description": "疫苗、绝育与内科诊疗，24 小时急诊。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -8018,7 +8602,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "clinical",
+    "styleName": "宠物医院·安心绿",
+    "palette": {
+     "bg": "#eef7f2",
+     "ink": "#1d3026",
+     "accent": "#2e7d5b",
+     "accent2": "#cfe8da"
+    },
+    "font": "round",
+    "radius": 20,
+    "glyph": "安",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/pet-clinic.zip",
+   "thumbnail": "thumbs/pet-clinic.svg",
+   "screenshot": "thumbs/pet-clinic.png"
   },
   {
    "id": "tpl-nonprofit-volunteer",
@@ -8027,7 +8629,7 @@
    "brand": "城市守护者",
    "tagline": "周末两小时，改变一点点",
    "description": "社区服务、环保行动与支教志愿者招募。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -8249,7 +8851,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "sticker",
+    "styleName": "志愿贴纸·行动派",
+    "palette": {
+     "bg": "#fdf6e9",
+     "ink": "#33291a",
+     "accent": "#c07a12",
+     "accent2": "#f3e2bc"
+    },
+    "font": "hei",
+    "radius": 10,
+    "glyph": "城",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/nonprofit-volunteer.zip",
+   "thumbnail": "thumbs/nonprofit-volunteer.svg",
+   "screenshot": "thumbs/nonprofit-volunteer.png"
   },
   {
    "id": "tpl-legal-lawfirm",
@@ -8258,7 +8878,7 @@
    "brand": "正衡律师事务所",
    "tagline": "专业的事，交给专业的人",
    "description": "公司、劳动与婚姻家事法律服务。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -8481,7 +9101,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "classic",
+    "styleName": "律所经典·石柱灰",
+    "palette": {
+     "bg": "#f4f4f2",
+     "ink": "#1f2430",
+     "accent": "#334155",
+     "accent2": "#d8dde6"
+    },
+    "font": "serif",
+    "radius": 2,
+    "glyph": "正",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/legal-lawfirm.zip",
+   "thumbnail": "thumbs/legal-lawfirm.svg",
+   "screenshot": "thumbs/legal-lawfirm.png"
   },
   {
    "id": "tpl-finance-advisor",
@@ -8490,7 +9128,7 @@
    "brand": "稳进财富",
    "tagline": "先保本，再增值",
    "description": "家庭资产配置与保险规划咨询。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -8501,7 +9139,7 @@
    },
    "style": "居中 Center",
    "layout": 1,
-   "accent": "#0f766e",
+   "accent": "#d4af37",
    "tags": [
     "法律金融",
     "理财顾问",
@@ -8713,7 +9351,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "fintech-dark",
+    "styleName": "财富稳健·深绿金",
+    "palette": {
+     "bg": "#0f2420",
+     "ink": "#e6f2ec",
+     "accent": "#d4af37",
+     "accent2": "#1a3831"
+    },
+    "font": "serif",
+    "radius": 8,
+    "glyph": "稳",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/finance-advisor.zip",
+   "thumbnail": "thumbs/finance-advisor.svg",
+   "screenshot": "thumbs/finance-advisor.png"
   },
   {
    "id": "tpl-utility-coming-soon",
@@ -8722,7 +9378,7 @@
    "brand": "星尘工坊",
    "tagline": "新产品，正在路上",
    "description": "留下邮箱，上线第一时间通知你。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -8733,7 +9389,7 @@
    },
    "style": "居中 Center",
    "layout": 1,
-   "accent": "#7c3aed",
+   "accent": "#a78bfa",
    "tags": [
     "工具页",
     "即将上线",
@@ -8941,7 +9597,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "aurora",
+    "styleName": "星尘预告·紫色极光",
+    "palette": {
+     "bg": "#171233",
+     "ink": "#efeaff",
+     "accent": "#a78bfa",
+     "accent2": "#2a2060"
+    },
+    "font": "sans",
+    "radius": 24,
+    "glyph": "星",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/utility-coming-soon.zip",
+   "thumbnail": "thumbs/utility-coming-soon.svg",
+   "screenshot": "thumbs/utility-coming-soon.png"
   },
   {
    "id": "tpl-utility-404",
@@ -8950,7 +9624,7 @@
    "brand": "迷路站",
    "tagline": "这一页，走丢了",
    "description": "链接可能已失效，回到首页或搜索你想找的内容。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -9169,7 +9843,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "playful",
+    "styleName": "迷路趣味·大数字",
+    "palette": {
+     "bg": "#fff7ed",
+     "ink": "#33200e",
+     "accent": "#ea580c",
+     "accent2": "#fed7aa"
+    },
+    "font": "hei",
+    "radius": 20,
+    "glyph": "404",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/utility-404.zip",
+   "thumbnail": "thumbs/utility-404.svg",
+   "screenshot": "thumbs/utility-404.png"
   },
   {
    "id": "tpl-auth-login",
@@ -9178,7 +9870,7 @@
    "brand": "云启账户",
    "tagline": "欢迎回来",
    "description": "登录后继续你的工作，支持邮箱与手机号。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -9189,7 +9881,7 @@
    },
    "style": "分栏 Split",
    "layout": 0,
-   "accent": "#2563eb",
+   "accent": "#0066cc",
    "tags": [
     "工具页",
     "登录注册",
@@ -9397,7 +10089,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "minimal",
+    "styleName": "极简登录·苹果式留白",
+    "palette": {
+     "bg": "#f5f5f7",
+     "ink": "#1d1d1f",
+     "accent": "#0066cc",
+     "accent2": "#e8e8ed"
+    },
+    "font": "sans",
+    "radius": 18,
+    "glyph": "云",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/auth-login.zip",
+   "thumbnail": "thumbs/auth-login.svg",
+   "screenshot": "thumbs/auth-login.png"
   },
   {
    "id": "tpl-auth-modal",
@@ -9406,7 +10116,7 @@
    "brand": "浮层账户",
    "tagline": "一分钟完成注册",
    "description": "不离开当前页面，弹窗内完成登录注册。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -9625,7 +10335,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "glass-pink",
+    "styleName": "浮层玻璃·粉色",
+    "palette": {
+     "bg": "#fdf2f7",
+     "ink": "#3d2430",
+     "accent": "#db2777",
+     "accent2": "#fbcfe8"
+    },
+    "font": "round",
+    "radius": 28,
+    "glyph": "浮",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/auth-modal.zip",
+   "thumbnail": "thumbs/auth-modal.svg",
+   "screenshot": "thumbs/auth-modal.png"
   },
   {
    "id": "tpl-saas-status",
@@ -9634,7 +10362,7 @@
    "brand": "云启状态",
    "tagline": "服务运行状态，一目了然",
    "description": "实时可用率、故障公告与维护计划。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -9853,7 +10581,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "console-light",
+    "styleName": "状态监控·绿点",
+    "palette": {
+     "bg": "#f2f8f7",
+     "ink": "#12332f",
+     "accent": "#0f766e",
+     "accent2": "#c7e8e2"
+    },
+    "font": "mono",
+    "radius": 12,
+    "glyph": "●",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/saas-status.zip",
+   "thumbnail": "thumbs/saas-status.svg",
+   "screenshot": "thumbs/saas-status.png"
   },
   {
    "id": "tpl-landing-waitlist",
@@ -9862,7 +10608,7 @@
    "brand": "回声 Echo",
    "tagline": "把会议，变成可搜索的记忆",
    "description": "加入等待名单，首批开放时优先邀请。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -10083,7 +10829,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "ai-chat",
+    "styleName": "回声等待·深靛",
+    "palette": {
+     "bg": "#0a0e24",
+     "ink": "#e8ecff",
+     "accent": "#818cf8",
+     "accent2": "#1c2350"
+    },
+    "font": "sans",
+    "radius": 26,
+    "glyph": "回",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/landing-waitlist.zip",
+   "thumbnail": "thumbs/landing-waitlist.svg",
+   "screenshot": "thumbs/landing-waitlist.png"
   },
   {
    "id": "tpl-creator-newsletter",
@@ -10092,7 +10856,7 @@
    "brand": "独立周刊",
    "tagline": "每周一封，讲清一个问题",
    "description": "商业、技术与个人成长的独立写作。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -10314,7 +11078,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "newsletter",
+    "styleName": "独立周刊·报纸栏",
+    "palette": {
+     "bg": "#fbf8f2",
+     "ink": "#2b2620",
+     "accent": "#b45309",
+     "accent2": "#ead9c2"
+    },
+    "font": "serif",
+    "radius": 4,
+    "glyph": "独",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/creator-newsletter.zip",
+   "thumbnail": "thumbs/creator-newsletter.svg",
+   "screenshot": "thumbs/creator-newsletter.png"
   },
   {
    "id": "tpl-blog-tech",
@@ -10323,7 +11105,7 @@
    "brand": "码农手记",
    "tagline": "代码之外，还有生活",
    "description": "工程实践、工具与开源项目记录。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -10334,7 +11116,7 @@
    },
    "style": "杂志 Editorial",
    "layout": 4,
-   "accent": "#3fb950",
+   "accent": "#58a6ff",
    "tags": [
     "博客",
     "技术博客",
@@ -10545,7 +11327,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "terminal",
+    "styleName": "技术博客·深色代码",
+    "palette": {
+     "bg": "#0d1117",
+     "ink": "#e6edf3",
+     "accent": "#58a6ff",
+     "accent2": "#161b22"
+    },
+    "font": "mono",
+    "radius": 6,
+    "glyph": "码",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/blog-tech.zip",
+   "thumbnail": "thumbs/blog-tech.svg",
+   "screenshot": "thumbs/blog-tech.png"
   },
   {
    "id": "tpl-portfolio-developer",
@@ -10554,7 +11354,7 @@
    "brand": "林澈 · 全栈开发",
    "tagline": "把想法，做成产品",
    "description": "全栈工程师，专注 Web 应用与自动化工具。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -10775,7 +11575,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "bento-dev",
+    "styleName": "开发者Bento·网格",
+    "palette": {
+     "bg": "#f3f5f9",
+     "ink": "#17202e",
+     "accent": "#2563eb",
+     "accent2": "#dbe2f5"
+    },
+    "font": "mono",
+    "radius": 16,
+    "glyph": "林",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/portfolio-developer.zip",
+   "thumbnail": "thumbs/portfolio-developer.svg",
+   "screenshot": "thumbs/portfolio-developer.png"
   },
   {
    "id": "tpl-crypto-web3",
@@ -10784,7 +11602,7 @@
    "brand": "链衡 Chain",
    "tagline": "资产上链，规则透明",
    "description": "数字资产托管与合规审计工具。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -11007,7 +11825,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "web3",
+    "styleName": "Web3链上·青色辉光",
+    "palette": {
+     "bg": "#070d1a",
+     "ink": "#e6ebff",
+     "accent": "#22d3ee",
+     "accent2": "#12203c"
+    },
+    "font": "mono",
+    "radius": 14,
+    "glyph": "链",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/crypto-web3.zip",
+   "thumbnail": "thumbs/crypto-web3.svg",
+   "screenshot": "thumbs/crypto-web3.png"
   },
   {
    "id": "tpl-marketing-agency",
@@ -11016,7 +11852,7 @@
    "brand": "增长工坊",
    "tagline": "让好产品，被更多人看见",
    "description": "品牌、内容与投放的一体化增长服务。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -11238,7 +12074,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "brutal-warm",
+    "styleName": "增长机构·橙色野兽派",
+    "palette": {
+     "bg": "#fdf3e7",
+     "ink": "#2b1a08",
+     "accent": "#c2410c",
+     "accent2": "#ffd9a8"
+    },
+    "font": "hei",
+    "radius": 6,
+    "glyph": "增",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/marketing-agency.zip",
+   "thumbnail": "thumbs/marketing-agency.svg",
+   "screenshot": "thumbs/marketing-agency.png"
   },
   {
    "id": "tpl-gov-portal",
@@ -11247,7 +12101,7 @@
    "brand": "临江市政务服务",
    "tagline": "办事，一次办好",
    "description": "政务公开、在线办事与便民服务入口。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -11258,7 +12112,7 @@
    },
    "style": "分栏 Split",
    "layout": 0,
-   "accent": "#1d4ed8",
+   "accent": "#b91c1c",
    "tags": [
     "政务",
     "政务门户",
@@ -11469,7 +12323,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "gov",
+    "styleName": "政务门户·红蓝庄重",
+    "palette": {
+     "bg": "#f4f6fb",
+     "ink": "#14263f",
+     "accent": "#b91c1c",
+     "accent2": "#dbe4f5"
+    },
+    "font": "hei",
+    "radius": 4,
+    "glyph": "临",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/gov-portal.zip",
+   "thumbnail": "thumbs/gov-portal.svg",
+   "screenshot": "thumbs/gov-portal.png"
   },
   {
    "id": "tpl-community-forum",
@@ -11478,7 +12350,7 @@
    "brand": "邻里圈",
    "tagline": "同城邻里，互帮互助",
    "description": "二手闲置、拼单团购与社区活动。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -11701,7 +12573,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "forum",
+    "styleName": "社区论坛·信息流",
+    "palette": {
+     "bg": "#f6f9f0",
+     "ink": "#1e2b16",
+     "accent": "#65a30d",
+     "accent2": "#dcebc4"
+    },
+    "font": "sans",
+    "radius": 14,
+    "glyph": "邻",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/community-forum.zip",
+   "thumbnail": "thumbs/community-forum.svg",
+   "screenshot": "thumbs/community-forum.png"
   },
   {
    "id": "tpl-news-portal",
@@ -11710,7 +12600,7 @@
    "brand": "江城新闻",
    "tagline": "本地大事，第一时间",
    "description": "本地新闻、民生服务与专题报道。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -11932,7 +12822,25 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "newspaper",
+    "styleName": "新闻门户·报头红",
+    "palette": {
+     "bg": "#ffffff",
+     "ink": "#141414",
+     "accent": "#b91c1c",
+     "accent2": "#f3e2e2"
+    },
+    "font": "serif",
+    "radius": 0,
+    "glyph": "江",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/news-portal.zip",
+   "thumbnail": "thumbs/news-portal.svg",
+   "screenshot": "thumbs/news-portal.png"
   },
   {
    "id": "tpl-saas-pricing",
@@ -11941,7 +12849,7 @@
    "brand": "云启定价",
    "tagline": "按需付费，透明无坑",
    "description": "月付年付灵活切换，随时升降级。",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -12165,7 +13073,2271 @@
      ]
     }
    },
-   "updatedAt": "2026-12-25"
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "pricing",
+    "styleName": "定价页·对比突出",
+    "palette": {
+     "bg": "#eef4ff",
+     "ink": "#0f1e3d",
+     "accent": "#2563eb",
+     "accent2": "#c7dbff"
+    },
+    "font": "sans",
+    "radius": 20,
+    "glyph": "¥",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/saas-pricing.zip",
+   "thumbnail": "thumbs/saas-pricing.svg",
+   "screenshot": "thumbs/saas-pricing.png"
+  },
+  {
+   "id": "tpl-game-indie",
+   "slug": "game-indie",
+   "name": "独立游戏",
+   "brand": "像素原野",
+   "tagline": "种田、探险、交朋友",
+   "description": "独立农场冒险游戏，抢先体验开放中。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "游戏",
+    "tertiary": "独立游戏"
+   },
+   "style": "深色 Dark",
+   "layout": 2,
+   "accent": "#84cc16",
+   "tags": [
+    "游戏",
+    "独立游戏",
+    "行业服务站",
+    "抢先体验",
+    "联机合作",
+    "MOD 支持"
+   ],
+   "features": [
+    "抢先体验",
+    "联机合作",
+    "MOD 支持",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "game-indie/index.html",
+   "metaFile": "game-indie/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=game-indie"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "深色 Dark Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "game",
+    "styleName": "独立游戏·像素原野",
+    "palette": {
+     "bg": "#14240f",
+     "ink": "#eaf5e0",
+     "accent": "#84cc16",
+     "accent2": "#243d18"
+    },
+    "font": "mono",
+    "radius": 4,
+    "glyph": "原",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/game-indie.zip",
+   "thumbnail": "thumbs/game-indie.svg",
+   "screenshot": "thumbs/game-indie.png"
+  },
+  {
+   "id": "tpl-music-band",
+   "slug": "music-band",
+   "name": "乐队官网",
+   "brand": "夜航乐队",
+   "tagline": "新专辑《夜航》已上线",
+   "description": "巡演、周边与歌迷社区。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "音乐",
+    "tertiary": "乐队官网"
+   },
+   "style": "深色 Dark",
+   "layout": 2,
+   "accent": "#a78bfa",
+   "tags": [
+    "音乐",
+    "乐队官网",
+    "行业服务站",
+    "巡演日程",
+    "周边商城",
+    "歌迷社区"
+   ],
+   "features": [
+    "巡演日程",
+    "周边商城",
+    "歌迷社区",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "music-band/index.html",
+   "metaFile": "music-band/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=music-band"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "深色 Dark Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "music",
+    "styleName": "乐队夜航·紫色舞台",
+    "palette": {
+     "bg": "#120e1f",
+     "ink": "#f0eaff",
+     "accent": "#a78bfa",
+     "accent2": "#2a2145"
+    },
+    "font": "hei",
+    "radius": 18,
+    "glyph": "夜",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/music-band.zip",
+   "thumbnail": "thumbs/music-band.svg",
+   "screenshot": "thumbs/music-band.png"
+  },
+  {
+   "id": "tpl-auto-dealer",
+   "slug": "auto-dealer",
+   "name": "汽车经销",
+   "brand": "驰远汽车",
+   "tagline": "试驾一次，再决定",
+   "description": "新能源车型现车，置换补贴。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "汽车",
+    "tertiary": "汽车经销"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#dc2626",
+   "tags": [
+    "汽车",
+    "汽车经销",
+    "行业服务站",
+    "预约试驾",
+    "置换补贴",
+    "金融方案"
+   ],
+   "features": [
+    "预约试驾",
+    "置换补贴",
+    "金融方案",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "auto-dealer/index.html",
+   "metaFile": "auto-dealer/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=auto-dealer"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "分栏 Split Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "auto",
+    "styleName": "汽车经销·速度红",
+    "palette": {
+     "bg": "#eef2f5",
+     "ink": "#14202b",
+     "accent": "#dc2626",
+     "accent2": "#d7e2ea"
+    },
+    "font": "hei",
+    "radius": 6,
+    "glyph": "驰",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/auto-dealer.zip",
+   "thumbnail": "thumbs/auto-dealer.svg",
+   "screenshot": "thumbs/auto-dealer.png"
+  },
+  {
+   "id": "tpl-home-interior",
+   "slug": "home-interior",
+   "name": "家居设计",
+   "brand": "木白家居",
+   "tagline": "把家，装成喜欢的样子",
+   "description": "全屋定制与软装搭配服务。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "家居",
+    "tertiary": "家居设计"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#92600f",
+   "tags": [
+    "家居",
+    "家居设计",
+    "行业服务站",
+    "全屋定制",
+    "软装搭配",
+    "免费量房"
+   ],
+   "features": [
+    "全屋定制",
+    "软装搭配",
+    "免费量房",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "home-interior/index.html",
+   "metaFile": "home-interior/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=home-interior"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "Bento Grid Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "home",
+    "styleName": "家居原木·暖调陈列",
+    "palette": {
+     "bg": "#f7f3ec",
+     "ink": "#2e2a22",
+     "accent": "#92600f",
+     "accent2": "#ead9bd"
+    },
+    "font": "serif",
+    "radius": 10,
+    "glyph": "木",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/home-interior.zip",
+   "thumbnail": "thumbs/home-interior.svg",
+   "screenshot": "thumbs/home-interior.png"
+  },
+  {
+   "id": "tpl-kids-edu",
+   "slug": "kids-edu",
+   "name": "少儿教育",
+   "brand": "小芽成长",
+   "tagline": "玩中学，学中乐",
+   "description": "3-12 岁素质课程与托管。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "教育",
+    "tertiary": "少儿教育"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#f59e0b",
+   "tags": [
+    "教育",
+    "少儿教育",
+    "行业服务站",
+    "素质课程",
+    "课后托管",
+    "亲子活动"
+   ],
+   "features": [
+    "素质课程",
+    "课后托管",
+    "亲子活动",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "kids-edu/index.html",
+   "metaFile": "kids-edu/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=kids-edu"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "Bento Grid Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "kids",
+    "styleName": "少儿成长·糖果圆点",
+    "palette": {
+     "bg": "#fff7e8",
+     "ink": "#3a2c16",
+     "accent": "#f59e0b",
+     "accent2": "#fde9bd"
+    },
+    "font": "round",
+    "radius": 30,
+    "glyph": "芽",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/kids-edu.zip",
+   "thumbnail": "thumbs/kids-edu.svg",
+   "screenshot": "thumbs/kids-edu.png"
+  },
+  {
+   "id": "tpl-shop-digital",
+   "slug": "shop-digital",
+   "name": "数码商城",
+   "brand": "极客数码",
+   "tagline": "新品首发，现货直达",
+   "description": "手机、电脑与智能硬件。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "电商独立站",
+    "secondary": "电商",
+    "tertiary": "数码商城"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#0284c7",
+   "tags": [
+    "电商",
+    "数码商城",
+    "电商独立站",
+    "新品首发",
+    "以旧换新",
+    "分期免息"
+   ],
+   "features": [
+    "新品首发",
+    "以旧换新",
+    "分期免息",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "shop-digital/index.html",
+   "metaFile": "shop-digital/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=shop-digital"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：products/orders/users（SQLite 起步）",
+     "schema": "products/orders/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 10,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维",
+     "L9 业务流程（交易/审批/权限）",
+     "L10 异常处理与审计"
+    ],
+    "completeness": "10/10"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "Bento Grid Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "products",
+      "orders",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "digital",
+    "styleName": "数码商城·科技蓝",
+    "palette": {
+     "bg": "#f0f4f8",
+     "ink": "#16202e",
+     "accent": "#0284c7",
+     "accent2": "#cde9fa"
+    },
+    "font": "sans",
+    "radius": 14,
+    "glyph": "极",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/shop-digital.zip",
+   "thumbnail": "thumbs/shop-digital.svg",
+   "screenshot": "thumbs/shop-digital.png"
+  },
+  {
+   "id": "tpl-food-delivery",
+   "slug": "food-delivery",
+   "name": "外卖订餐",
+   "brand": "快饭团",
+   "tagline": "30 分钟，热饭到手",
+   "description": "附近商家在线点餐配送。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "餐厅",
+    "tertiary": "外卖订餐"
+   },
+   "style": "居中 Center",
+   "layout": 1,
+   "accent": "#c2410c",
+   "tags": [
+    "餐厅",
+    "外卖订餐",
+    "行业服务站",
+    "在线点餐",
+    "准时宝",
+    "会员红包"
+   ],
+   "features": [
+    "在线点餐",
+    "准时宝",
+    "会员红包",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "food-delivery/index.html",
+   "metaFile": "food-delivery/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=food-delivery"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "居中 Center Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "food",
+    "styleName": "外卖快送·橙色速度",
+    "palette": {
+     "bg": "#fff1e0",
+     "ink": "#2e1a03",
+     "accent": "#c2410c",
+     "accent2": "#ffd9a8"
+    },
+    "font": "round",
+    "radius": 22,
+    "glyph": "饭",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/food-delivery.zip",
+   "thumbnail": "thumbs/food-delivery.svg",
+   "screenshot": "thumbs/food-delivery.png"
+  },
+  {
+   "id": "tpl-travel-camp",
+   "slug": "travel-camp",
+   "name": "露营营地",
+   "brand": "星野营地",
+   "tagline": "睡在星空下",
+   "description": "拎包露营、篝火与观星。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "旅行酒店",
+    "tertiary": "露营营地"
+   },
+   "style": "深色 Dark",
+   "layout": 2,
+   "accent": "#34d399",
+   "tags": [
+    "旅行酒店",
+    "露营营地",
+    "行业服务站",
+    "拎包入住",
+    "篝火晚会",
+    "观星向导"
+   ],
+   "features": [
+    "拎包入住",
+    "篝火晚会",
+    "观星向导",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "travel-camp/index.html",
+   "metaFile": "travel-camp/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=travel-camp"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "深色 Dark Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "camp",
+    "styleName": "星野露营·夜空绿",
+    "palette": {
+     "bg": "#0e2018",
+     "ink": "#e6f2e9",
+     "accent": "#34d399",
+     "accent2": "#1a3527"
+    },
+    "font": "serif",
+    "radius": 24,
+    "glyph": "星",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/travel-camp.zip",
+   "thumbnail": "thumbs/travel-camp.svg",
+   "screenshot": "thumbs/travel-camp.png"
+  },
+  {
+   "id": "tpl-saas-analytics",
+   "slug": "saas-analytics",
+   "name": "数据分析 SaaS",
+   "brand": "洞察云",
+   "tagline": "产品数据，实时洞察",
+   "description": "事件分析、漏斗与留存报表。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "SaaS 官网",
+    "secondary": "SaaS",
+    "tertiary": "数据分析 SaaS"
+   },
+   "style": "居中 Center",
+   "layout": 1,
+   "accent": "#4338ca",
+   "tags": [
+    "SaaS",
+    "数据分析 SaaS",
+    "SaaS 官网",
+    "事件分析",
+    "漏斗转化",
+    "留存报表"
+   ],
+   "features": [
+    "事件分析",
+    "漏斗转化",
+    "留存报表",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "saas-analytics/index.html",
+   "metaFile": "saas-analytics/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=saas-analytics"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：tenants/users/subscriptions（SQLite 起步）",
+     "schema": "tenants/users/subscriptions",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 10,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维",
+     "L9 业务流程（交易/审批/权限）",
+     "L10 异常处理与审计"
+    ],
+    "completeness": "10/10"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "居中 Center Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "tenants",
+      "users",
+      "subscriptions"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "analytics",
+    "styleName": "数据洞察·靛蓝图表",
+    "palette": {
+     "bg": "#e8ecff",
+     "ink": "#101736",
+     "accent": "#4338ca",
+     "accent2": "#bcc7fb"
+    },
+    "font": "sans",
+    "radius": 16,
+    "glyph": "洞",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/saas-analytics.zip",
+   "thumbnail": "thumbs/saas-analytics.svg",
+   "screenshot": "thumbs/saas-analytics.png"
   }
- ]
+ ],
+ "designVersion": "2.0.0"
 }
