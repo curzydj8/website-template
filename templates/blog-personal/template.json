@@ -5,7 +5,7 @@
  "brand": "慢读手记",
  "tagline": "慢慢读，认真写",
  "description": "记录技术、阅读与日常观察的个人博客，每周更新两篇。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "杂志 Editorial",
  "layout": 4,
- "accent": "#8a5a2b",
+ "accent": "#a16207",
  "tags": [
   "博客",
   "个人博客",
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "paper",
+  "styleName": "手账纸面·楷体慢读",
+  "palette": {
+   "bg": "#fbf6ea",
+   "ink": "#3a3128",
+   "accent": "#a16207",
+   "accent2": "#f0e2c4"
+  },
+  "font": "kai",
+  "radius": 14,
+  "glyph": "慢",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/blog-personal.zip",
+ "thumbnail": "thumbs/blog-personal.svg",
+ "screenshot": "thumbs/blog-personal.png"
 }
