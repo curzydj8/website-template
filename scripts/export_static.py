@@ -34,4 +34,11 @@ for name in os.listdir(dist):
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(text)
 
+# Include the original template library in the Pages preview.
+import shutil
+src = os.path.join(ROOT, "templates")
+if os.path.isdir(src):
+    shutil.copytree(src, os.path.join(dist, "templates"), dirs_exist_ok=True)
+    print("templates copied:", len(os.listdir(src)))
+
 print("exported:", ", ".join(result["files"]))
