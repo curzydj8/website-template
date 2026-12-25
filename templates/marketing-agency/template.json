@@ -1,0 +1,54 @@
+{
+ "id": "tpl-marketing-agency",
+ "slug": "marketing-agency",
+ "name": "营销机构",
+ "brand": "增长工坊",
+ "tagline": "让好产品，被更多人看见",
+ "description": "品牌、内容与投放的一体化增长服务。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "营销官网",
+  "secondary": "企业站",
+  "tertiary": "营销机构"
+ },
+ "style": "Bento Grid",
+ "layout": 5,
+ "accent": "#c2410c",
+ "tags": [
+  "企业站",
+  "营销机构",
+  "营销官网",
+  "品牌策略",
+  "内容营销",
+  "效果投放"
+ ],
+ "features": [
+  "品牌策略",
+  "内容营销",
+  "效果投放",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 93,
+  "qualityGrade": "A",
+  "complexity": "Medium"
+ },
+ "preview": "marketing-agency/index.html",
+ "metaFile": "marketing-agency/template.json",
+ "updatedAt": "2026-12-25"
+}
