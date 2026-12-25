@@ -5,7 +5,7 @@
  "brand": "明德学校",
  "tagline": "明德至善，知行合一",
  "description": "十二年一贯制学校，招生进行中。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "academy",
+  "styleName": "学院庄重·校徽蓝",
+  "palette": {
+   "bg": "#f2f5fb",
+   "ink": "#16233f",
+   "accent": "#1e40af",
+   "accent2": "#cfdcf5"
+  },
+  "font": "serif",
+  "radius": 4,
+  "glyph": "明",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/edu-school.zip",
+ "thumbnail": "thumbs/edu-school.svg",
+ "screenshot": "thumbs/edu-school.png"
 }
