@@ -5,7 +5,7 @@
  "brand": "星尘工坊",
  "tagline": "新产品，正在路上",
  "description": "留下邮箱，上线第一时间通知你。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "居中 Center",
  "layout": 1,
- "accent": "#7c3aed",
+ "accent": "#a78bfa",
  "tags": [
   "工具页",
   "即将上线",
@@ -224,5 +224,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "aurora",
+  "styleName": "星尘预告·紫色极光",
+  "palette": {
+   "bg": "#171233",
+   "ink": "#efeaff",
+   "accent": "#a78bfa",
+   "accent2": "#2a2060"
+  },
+  "font": "sans",
+  "radius": 24,
+  "glyph": "星",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/utility-coming-soon.zip",
+ "thumbnail": "thumbs/utility-coming-soon.svg",
+ "screenshot": "thumbs/utility-coming-soon.png"
 }
