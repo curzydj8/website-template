@@ -52,12 +52,12 @@ python3 server.py        # http://127.0.0.1:8899
   打开 http://127.0.0.1:8899 ，后台 http://127.0.0.1:8899/admin ，
   编辑器 http://127.0.0.1:8899/editor 。默认账号 admin / admin123，上线前务必改密。
 
-## 开源模板库（36 个原创模板）
+## 开源模板库（51 个原创模板）
 
-`templates/` 下有 36 个原创网站模板，18 个分类每类 2 个（企业站、博客、
-电商、作品集、落地页、后台、文档、餐厅、教育、医疗、房产、活动、SaaS、
-旅行酒店、健身美容、宠物、非营利、法律金融），全部原创实现、MIT 许可。
+`templates/` 下有 51 个原创网站模板，多级分类（一级 12 大类 → 二级 21 类
+→ 三级模板），全部原创实现、MIT 许可。每模板带 `template.json` 元数据
+（分类/标签/版本/质量分级），`catalog.json` 为 schema v2 总目录。
 
-- 在线预览（可搜索筛选）：https://curzydj8.github.io/website-template/templates/
+- 在线预览（同义词搜索、多维筛选、收藏对比）：https://curzydj8.github.io/website-template/templates/
 - 每个模板为独立单文件 HTML，复制文件夹即可用；说明见 `templates/README.md`
-- 重新生成：`python3 scripts/build_templates.py`
+- 重新生成：`python3 scripts/build_templates.py`；验收：`python3 scripts/validate_templates.py`
