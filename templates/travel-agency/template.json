@@ -5,7 +5,7 @@
  "brand": "远行假期",
  "tagline": "路线有人替你踩过",
  "description": "小团定制与自由行打包服务。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "postcard",
+  "styleName": "明信片·旅行票根",
+  "palette": {
+   "bg": "#eef6fb",
+   "ink": "#16303f",
+   "accent": "#0369a1",
+   "accent2": "#fde68a"
+  },
+  "font": "round",
+  "radius": 12,
+  "glyph": "远",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/travel-agency.zip",
+ "thumbnail": "thumbs/travel-agency.svg",
+ "screenshot": "thumbs/travel-agency.png"
 }
