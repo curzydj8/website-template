@@ -28,14 +28,34 @@ for m in cat["templates"]:
     checks["print css"]="@media print" in h
     checks["cookie consent"]="cookieOk" in h
     checks["form honeypot"]='class="hp"' in h
-    checks["responsive"]='name="viewport"' in h and "@media(max-width:760px)" in h
+    checks["responsive"]='name="viewport"' in h and "@media(max-width:640px)" in h
     checks["no external refs"]=not re.search(r'(src|href)="https?://',h)
     checks["no mojibake"]="�" not in h
     checks["faq+contact"]=("常见问题" in h and 'id="contact"' in h)
+    checks["3-device breakpoints"]=("@media(max-width:1024px)" in h and "@media(max-width:640px)" in h)
+    ly=meta.get("layers",{})
+    checks["five layers"]=all(k in ly for k in ("frontend","backend","database","admin","deploy"))
+    checks["layer subdivision"]=(
+        all(k in ly.get("frontend",{}) for k in ("pages","components","styles","interaction")) and
+        all(k in ly.get("backend",{}) for k in ("api","auth","business","jobs")) and
+        all(k in ly.get("database",{}) for k in ("schema","indexes","migration","backup")) and
+        all(k in ly.get("admin",{}) for k in ("users","content","data","settings")) and
+        all(k in ly.get("deploy",{}) for k in ("build","release","monitor","logs","rollback")))
+    checks["devices meta"]=all(k in meta.get("devices",{}) for k in ("desktop","tablet","mobile"))
+    checks["five-layer section"]="五层构成" in h
     bad=[k for k,v in checks.items() if not v]
     if bad: fails.append((slug,bad))
 idx=open(os.path.join(TPL,"index.html"),encoding="utf-8").read()
-for token in ("fPrimary","fSecondary","fStyle","tpl-favs","compare","SYN"):
+for token in ("fPrimary","fSecondary","fStyle","tpl-favs","compare","SYN","preview.html?slug="):
+    if token not in idx: fails.append(("index",[f"missing {token}"]))
+for fname,tokens in (("preview.html",("1280","820","390")),("STACK.md",("前端","后端","数据库","管理后台","部署运维"))):
+    fp=os.path.join(TPL,fname)
+    if not os.path.isfile(fp): fails.append((fname,["missing file"]))
+    else:
+        txt=open(fp,encoding="utf-8").read()
+        for token in tokens:
+            if token not in txt: fails.append((fname,[f"missing {token}"]))
+for token in ():
     if token not in idx: fails.append(("index",[f"missing {token}"]))
 print(f"templates={cat['count']} primary={len(cat['taxonomy'])} fails={len(fails)}")
 for slug,bad in fails: print("FAIL",slug,bad)
