@@ -100,5 +100,131 @@
    "rollback": "版本快照一键回滚"
   }
  },
+ "contentLevels": {
+  "level": 8,
+  "baseline": 8,
+  "structure": [
+   "L1 分类定位",
+   "L2 页面结构",
+   "L3 区块组件",
+   "L4 组件变体",
+   "L5 样式主题",
+   "L6 交互状态",
+   "L7 数据与接口",
+   "L8 管理与运维"
+  ],
+  "completeness": "8/8"
+ },
+ "detail": {
+  "frontend": {
+   "pages": [
+    "首页分区",
+    "列表/推荐区",
+    "FAQ区",
+    "联系区"
+   ],
+   "components": {
+    "nav": "侧边栏导航（折叠/高亮）",
+    "hero": "侧边栏 Sidebar Hero",
+    "cards": "服务卡/商品卡（筛选）",
+    "forms": "联系表单（校验/蜜罐/成功态）",
+    "faq": "手风琴折叠",
+    "footer": "多列页脚",
+    "modal": "Cookie 提示浮层",
+    "buttons": "主按钮/幽灵按钮/工具按钮"
+   },
+   "styles": {
+    "theme": "CSS 变量配色",
+    "dark": "深色模式",
+    "responsive": "桌面/平板/手机三断点",
+    "print": "打印样式",
+    "a11y": "焦点态/跳过链接/aria-label"
+   },
+   "interaction": [
+    "分类筛选",
+    "深色切换",
+    "中英切换",
+    "表单校验",
+    "Cookie 同意"
+   ]
+  },
+  "backend": {
+   "api": [
+    "GET 列表",
+    "POST 表单",
+    "POST 登录"
+   ],
+   "auth": [
+    "密码哈希",
+    "session",
+    "CSRF",
+    "RBAC"
+   ],
+   "business": [
+    "状态流转",
+    "校验规则"
+   ],
+   "jobs": [
+    "备份",
+    "通知",
+    "导出"
+   ]
+  },
+  "database": {
+   "schema": [
+    "articles",
+    "categories"
+   ],
+   "indexes": [
+    "主键",
+    "状态+时间"
+   ],
+   "migration": [
+    "版本化脚本"
+   ],
+   "backup": [
+    "定时备份",
+    "恢复演练"
+   ]
+  },
+  "admin": {
+   "users": [
+    "账号",
+    "角色"
+   ],
+   "content": [
+    "编辑",
+    "版本回滚"
+   ],
+   "data": [
+    "看板",
+    "导出"
+   ],
+   "settings": [
+    "站点",
+    "主题",
+    "导航"
+   ]
+  },
+  "deploy": {
+   "build": [
+    "静态导出"
+   ],
+   "release": [
+    "Pages/服务器"
+   ],
+   "monitor": [
+    "健康检查"
+   ],
+   "logs": [
+    "访问",
+    "错误",
+    "审计"
+   ],
+   "rollback": [
+    "快照回滚"
+   ]
+  }
+ },
  "updatedAt": "2026-12-25"
 }
