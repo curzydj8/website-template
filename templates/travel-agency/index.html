@@ -50,10 +50,24 @@ html.dark{--bg:#101318;--ink:#eef1f6;--ac2:#232a36}
 @media(max-width:640px){.split,.side{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento div:first-child{grid-column:span 1}.grid{grid-template-columns:1fr}.hero{padding:40px 0 32px}nav{flex-direction:column;align-items:flex-start}.links{gap:12px}form{max-width:100%}.btn{display:block;text-align:center;margin:8px 0}.stats span{font-size:13px}section{padding:36px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{nav,footer,.filters,.cookie,.toolbtn{display:none!important}body{background:#fff;color:#000;font-size:12pt}}
+</style><style id="dx-redesign">
+:root{--bg:#eef6fb;--ink:#16303f;--ac:#0369a1;--ac2:#fde68a}
+body{font-family:'Yuanti SC','YouYuan','PingFang SC',sans-serif}
+.card,.visual,input,textarea,select{border-radius:12px}
+.btn{border-radius:12px}
+.dx-banner{display:flex;align-items:center;gap:18px;padding:18px 0 2px;overflow:hidden}
+.dx-glyph{flex:0 0 auto;width:64px;height:64px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;background:var(--ac);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.dx-marquee{white-space:nowrap;font-weight:800;letter-spacing:.14em;opacity:.55;font-size:13px;animation:dxslide 26s linear infinite}
+@keyframes dxslide{from{transform:translateX(0)}to{transform:translateX(-46%)}}
+.dx-style{font-size:12px;font-weight:700;letter-spacing:.18em;opacity:.65;text-transform:uppercase}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px)}
+.card{background:#fffdf6;border:2px dashed var(--ac)} .hero .visual{background:repeating-linear-gradient(45deg,#0369a1 0 18px,#f59e0b 18px 36px,#fff 36px 54px)} .tag{transform:rotate(-2deg)}
+@media(prefers-reduced-motion:reduce){.dx-marquee{animation:none}}
 </style></head>
 <body><a class="skip" href="#main">跳到正文</a><div class="wrap"><nav aria-label="主导航"><div class="logo">远行假期<i>.</i></div>
 <div class="links"><a href="#items" data-i18n="nav.items">推荐</a><a href="#contact" data-i18n="nav.contact">联系</a><a href="../index.html" data-i18n="nav.lib">模板库</a><button class="toolbtn" id="themeBtn" aria-label="切换深色模式">深色</button> <button class="toolbtn" id="langBtn" aria-label="Switch language">EN</button></div></nav>
-<main id="main"><div class="hero"><span class="tag">行业服务站 › 旅行酒店 › 旅行社</span><h1>路线有人替你踩过</h1><p>小团定制与自由行打包服务。</p><a class="btn" href="#items" data-i18n="cta.start">立即开始</a> <a class="btn ghost" href="#contact" data-i18n="cta.contact">联系我们</a><div class="stats"><span>纯玩无购物</span><span>小团 12 人</span><span>退改灵活</span></div><div class="bento"><div>小团定制</div><div>自由行打包</div><div>签证代办</div><div>路线有人替你踩过</div></div></div>
+<main id="main"><div class="dx-banner" aria-hidden="true"><div class="dx-glyph">远</div><div><div class="dx-style">明信片·旅行票根 · v2.0 原创设计</div><div class="dx-marquee">小团定制 · 自由行打包 · 签证代办 · 明信片·旅行票根 · 小团定制 · 自由行打包 · 签证代办 · 明信片·旅行票根</div></div></div><div class="hero"><span class="tag">行业服务站 › 旅行酒店 › 旅行社</span><h1>路线有人替你踩过</h1><p>小团定制与自由行打包服务。</p><a class="btn" href="#items" data-i18n="cta.start">立即开始</a> <a class="btn ghost" href="#contact" data-i18n="cta.contact">联系我们</a><div class="stats"><span>纯玩无购物</span><span>小团 12 人</span><span>退改灵活</span></div><div class="bento"><div>小团定制</div><div>自由行打包</div><div>签证代办</div><div>路线有人替你踩过</div></div></div>
 <section aria-label="核心服务"><h2><span data-i18n="sec.why" data-suffix="远行假期">为什么选择远行假期</span></h2><p class="sub">核心服务与能力</p><div class="grid"><div class="card"><h3>小团定制</h3><p class="meta">小团定制与自由行打包服务。</p></div><div class="card"><h3>自由行打包</h3><p class="meta">小团定制与自由行打包服务。</p></div><div class="card"><h3>签证代办</h3><p class="meta">小团定制与自由行打包服务。</p></div></div></section>
 <section id="items" aria-label="精选推荐"><h2 data-i18n="sec.items">精选推荐</h2><p class="sub">可按分类筛选</p><div class="filters" role="group" aria-label="筛选"><button class="on" data-f="all">全部</button><button data-f="精选">精选</button><button data-f="热门">热门</button><button data-f="新品">新品</button><button data-f="推荐">推荐</button></div><div class="grid"><div class="card" data-cat="精选"><h3>云南小团</h3><p class="meta">6 天 5 晚 · 精选</p><p class="price">¥4,999</p></div><div class="card" data-cat="热门"><h3>日本自由行</h3><p class="meta">机酒打包 · 热门</p><p class="price">¥6,899</p></div><div class="card" data-cat="新品"><h3>海岛度假</h3><p class="meta">5 天 4 晚 · 新品</p><p class="price">¥5,499</p></div><div class="card" data-cat="推荐"><h3>亲子研学</h3><p class="meta">暑期团 · 推荐</p><p class="price">¥3,999</p></div></div></section>
 <section class="faq" aria-label="常见问题"><h2 data-i18n="sec.faq">常见问题</h2><p class="sub">下单或预约前先看这里</p>
