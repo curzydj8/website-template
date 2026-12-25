@@ -1,6 +1,6 @@
 {
- "templates": 60,
- "archetypes": 51,
+ "templates": 81,
+ "archetypes": 72,
  "hubs": 12,
  "fails": [],
  "rows": [
@@ -541,6 +541,195 @@
    "style": "数据洞察·靛蓝图表",
    "contrast": 14.92,
    "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "agriculture",
+   "archetype": "field",
+   "style": "田野合作社·麦穗绿",
+   "contrast": 12.39,
+   "sizeKB": 15.1,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "auto-dealer-ev",
+   "archetype": "ev",
+   "style": "新能源体验·电光蓝",
+   "contrast": 15.78,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "catering-delivery",
+   "archetype": "spicy",
+   "style": "山城热辣·红椒橙",
+   "contrast": 15.2,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "childcare",
+   "archetype": "nursery",
+   "style": "托育暖阳·圆润橙",
+   "contrast": 12.78,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "construction",
+   "archetype": "blueprint-warm",
+   "style": "工地蓝图·安全橙",
+   "contrast": 14.07,
+   "sizeKB": 15.2,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "coworking",
+   "archetype": "office",
+   "style": "联合办公·玻璃蓝",
+   "contrast": 13.52,
+   "sizeKB": 15.1,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "elder-care",
+   "archetype": "serene",
+   "style": "康养宁静·松鹤绿",
+   "contrast": 12.74,
+   "sizeKB": 15.1,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "exhibition",
+   "archetype": "museum",
+   "style": "博物馆·展厅黑金",
+   "contrast": 15.06,
+   "sizeKB": 14.7,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "fashion-magazine",
+   "archetype": "fashion",
+   "style": "时尚志·封面玫红",
+   "contrast": 18.42,
+   "sizeKB": 14.7,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "game-studio",
+   "archetype": "studio",
+   "style": "游戏工作室·纸鸢橙",
+   "contrast": 15.5,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "home-soft",
+   "archetype": "soft-home",
+   "style": "软装自然·栖木棕",
+   "contrast": 12.98,
+   "sizeKB": 14.6,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "jobs-board",
+   "archetype": "jobs",
+   "style": "招聘平台·职通青",
+   "contrast": 12.91,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "knowledge-pay",
+   "archetype": "column",
+   "style": "知识专栏·书卷棕",
+   "contrast": 13.61,
+   "sizeKB": 14.7,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "local-life",
+   "archetype": "neighbor",
+   "style": "邻里服务·暖橙卡",
+   "contrast": 12.82,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "logistics",
+   "archetype": "freight",
+   "style": "货运专线·翼通黄",
+   "contrast": 14.51,
+   "sizeKB": 15.1,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "marketplace-used",
+   "archetype": "used",
+   "style": "二手市集·闲置绿",
+   "contrast": 13.1,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "music-artist",
+   "archetype": "artist",
+   "style": "独立音乐人·晚晴紫",
+   "contrast": 15.3,
+   "sizeKB": 14.6,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "photo-gallery",
+   "archetype": "gallery",
+   "style": "摄影图库·暗房金",
+   "contrast": 15.58,
+   "sizeKB": 14.7,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "podcast",
+   "archetype": "podcast",
+   "style": "播客声浪·深紫波",
+   "contrast": 15.43,
+   "sizeKB": 14.9,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "sports-club",
+   "archetype": "sports",
+   "style": "体育俱乐部·锐驰绿",
+   "contrast": 15.12,
+   "sizeKB": 15.0,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "video-channel",
+   "archetype": "video",
+   "style": "视频频道·幕间红",
+   "contrast": 16.7,
+   "sizeKB": 14.8,
    "ok": true,
    "bad": []
   }
