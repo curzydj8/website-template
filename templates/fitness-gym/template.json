@@ -1,0 +1,54 @@
+{
+ "id": "tpl-fitness-gym",
+ "slug": "fitness-gym",
+ "name": "健身房",
+ "brand": "力场健身",
+ "tagline": "练一次，算一次",
+ "description": "月卡灵活，私教与团课齐全。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "健身美容",
+  "tertiary": "健身房"
+ },
+ "style": "深色 Dark",
+ "layout": 2,
+ "accent": "#84cc16",
+ "tags": [
+  "健身美容",
+  "健身房",
+  "行业服务站",
+  "月卡灵活",
+  "私教课程",
+  "团课预约"
+ ],
+ "features": [
+  "月卡灵活",
+  "私教课程",
+  "团课预约",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 91,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "fitness-gym/index.html",
+ "metaFile": "fitness-gym/template.json",
+ "updatedAt": "2026-12-25"
+}
