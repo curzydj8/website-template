@@ -1,0 +1,54 @@
+{
+ "id": "tpl-saas-ai",
+ "slug": "saas-ai",
+ "name": "AI 产品",
+ "brand": "智答 AI",
+ "tagline": "客服答得快，客户更满意",
+ "description": "接入知识库的智能客服，准确率可查。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "SaaS 官网",
+  "secondary": "SaaS",
+  "tertiary": "AI 产品"
+ },
+ "style": "深色 Dark",
+ "layout": 2,
+ "accent": "#38bdf8",
+ "tags": [
+  "SaaS",
+  "AI 产品",
+  "SaaS 官网",
+  "知识库接入",
+  "准确率报表",
+  "人工转接"
+ ],
+ "features": [
+  "知识库接入",
+  "准确率报表",
+  "人工转接",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 91,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "saas-ai/index.html",
+ "metaFile": "saas-ai/template.json",
+ "updatedAt": "2026-12-25"
+}
