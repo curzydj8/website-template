@@ -8,7 +8,7 @@ from app.db import (ROOT, DB, UP, db, hashpw, seed, get_site, audit, emit, recor
 from app.domain import (COMPONENT_DEFS, validate_page, prop_diff, resolve_tokens, resolved_config,
                         deep_merge, build_graph, find_cycle, impact, references_to)
 from app.render import esc, shell, render_page, render_cached, published_posts, build_component, export_release
-from app.mailer import send_mail, send_password_reset, send_welcome, mail_status
+from app.mailer import send_mail, send_password_reset, send_welcome, mail_status, send_email_verification
 from app.openapi import SPEC as OPENAPI_SPEC
 
 seed()
@@ -49,7 +49,7 @@ class H(BaseHTTPRequestHandler):
     def user_row(self, c):
         tok = self.cookie('session')
         if not tok: return None
-        return c.execute('select u.name,u.role,u.email,u.status,u.points,u.must_change_password from sessions s join users u on u.name=s.name where s.token=? and s.expires>?',
+        return c.execute('select u.name,u.role,u.email,u.status,u.points,u.must_change_password,u.email_verified from sessions s join users u on u.name=s.name where s.token=? and s.expires>?',
                          (tok, int(time.time()))).fetchone()
     def can(self, c, perm):
         u = self.user_row(c)
@@ -121,6 +121,8 @@ class H(BaseHTTPRequestHandler):
             return self.sendj(mail_status())
         if p == '/reset-password':
             return self.sendf(os.path.join(ROOT, 'public', 'reset-password.html'))
+        if p == '/verify-email':
+            return self.sendf(os.path.join(ROOT, 'public', 'verify-email.html'))
         if p == '/api/selfcheck':
             checks = {}
             checks['db'] = bool(c.execute('select 1').fetchone())
@@ -148,7 +150,8 @@ class H(BaseHTTPRequestHandler):
                                          'permissions': PERMISSIONS['guest']})
             return self.sendj({'user': u['name'], 'role': u['role'], 'label': ROLE_LABELS.get(u['role'], u['role']),
                                'level': ROLE_LEVELS.get(u['role'], 0), 'points': u['points'] or 0,
-                               'status': u['status'], 'mustChangePassword': bool(u['must_change_password']),
+                               'status': u['status'], 'email': u['email'] or '', 'emailVerified': bool(u['email_verified']),
+                               'mustChangePassword': bool(u['must_change_password']),
                                'permissions': self.perms_of(c, u['role'])})
         if p == '/api/roles':
             return self.sendj({'levels': ROLE_LEVELS, 'labels': ROLE_LABELS, 'permissions': PERMISSIONS,
@@ -383,6 +386,12 @@ class H(BaseHTTPRequestHandler):
                 c.execute('insert into sessions values(?,?,?)', (tok, name, now + 7 * 86400))
                 audit(c, name, 'register', ip)
                 if email:
+                    vtok = secrets.token_hex(32)
+                    c.execute("insert into email_verifications values(?,?,?,?,0,datetime('now'))",
+                              (hashlib.sha256(vtok.encode()).hexdigest(), name, email, now + 86400))
+                    r = send_email_verification(email, name, vtok)
+                    c.execute("insert into mail_log(kind,recipient,mode,sent,created) values('email_verify',?,?,?,datetime('now'))",
+                              (email, r['mode'], 1 if r['sent'] else 0))
                     r = send_welcome(email, name)
                     c.execute("insert into mail_log(kind,recipient,mode,sent,created) values('welcome',?,?,?,datetime('now'))",
                               (email, r['mode'], 1 if r['sent'] else 0))
@@ -408,6 +417,40 @@ class H(BaseHTTPRequestHandler):
                 return self.sendj({'ok': True, 'user': r['name'], 'role': r['role'],
                                    'mustChangePassword': bool(r['must_change_password'])}, headers={
                     'Set-Cookie': f'session={tok}; HttpOnly; Path=/; SameSite=Lax; Max-Age=604800'})
+            if p == '/api/email/verify':
+                d = self.body(); token = str(d.get('token', ''))
+                th = hashlib.sha256(token.encode()).hexdigest()
+                row = c.execute('select name,email,expires,used from email_verifications where token_hash=?', (th,)).fetchone()
+                if not row or row['used'] or row['expires'] < int(time.time()):
+                    return self.sendj({'error': '验证链接无效或已过期，请重新发送'}, 400)
+                c.execute('update users set email_verified=1 where name=? and email=?', (row['name'], row['email']))
+                c.execute('update email_verifications set used=1 where token_hash=?', (th,))
+                audit(c, row['name'], 'email.verify', row['email']); c.commit()
+                return self.sendj({'ok': True, 'message': '邮箱验证成功'})
+            if p == '/api/email/resend':
+                ip = self.client_address[0]; now = int(time.time()); d = self.body()
+                c.execute('delete from auth_attempts where ts<?', (now - 3600,))
+                if c.execute("select count(*) from auth_attempts where ip=? and action='email_resend'", (ip,)).fetchone()[0] >= 5:
+                    return self.sendj({'error': '请求过多，1小时后再试'}, 429)
+                c.execute('insert into auth_attempts values(?,?,?)', (ip, 'email_resend', now))
+                email = str(d.get('email', '')).strip().lower()
+                row = c.execute('select name,email,email_verified,status from users where email=?', (email,)).fetchone() if email else None
+                # 防枚举: 恒返回 ok; 仅未验证且 active 才真发
+                if row and not row['email_verified'] and (row['status'] or 'active') == 'active':
+                    vtok = secrets.token_hex(32)
+                    c.execute('delete from email_verifications where name=?', (row['name'],))
+                    c.execute("insert into email_verifications values(?,?,?,?,0,datetime('now'))",
+                              (hashlib.sha256(vtok.encode()).hexdigest(), row['name'], email, now + 86400))
+                    r = send_email_verification(email, row['name'], vtok)
+                    c.execute("insert into mail_log(kind,recipient,mode,sent,created) values('email_verify',?,?,?,datetime('now'))",
+                              (email, r['mode'], 1 if r['sent'] else 0))
+                    audit(c, row['name'], 'email.resend', ip, r['mode']); c.commit()
+                    out = {'ok': True, 'message': '如果邮箱待验证，验证链接已发送（24小时内有效）'}
+                    if os.environ.get('SITE_DEV_MAIL') == '1' and not r['sent']:
+                        out['devToken'] = vtok
+                    return self.sendj(out)
+                c.commit()
+                return self.sendj({'ok': True, 'message': '如果邮箱待验证，验证链接已发送（24小时内有效）'})
             if p == '/api/password/forgot':
                 ip = self.client_address[0]; now = int(time.time()); d = self.body()
                 c.execute('delete from auth_attempts where ts<?', (now - 3600,))

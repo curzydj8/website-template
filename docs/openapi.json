@@ -444,6 +444,62 @@
     }
    }
   },
+  "/api/email/verify": {
+   "post": {
+    "summary": "邮箱验证: 凭一次性令牌激活(24小时)",
+    "tags": [
+     "账号"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "token": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/email/resend": {
+   "post": {
+    "summary": "重发邮箱验证链接(防枚举, 恒返回 ok; SMTP 可选)",
+    "tags": [
+     "账号"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "email": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/password": {
    "post": {
     "summary": "改密(验旧密码, 吊销其他会话)",

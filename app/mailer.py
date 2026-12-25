@@ -71,3 +71,11 @@ def send_password_reset(to, name, token):
 def send_welcome(to, name):
     return send_mail(to, '欢迎注册',
                      f'{name}，你好：\n\n注册成功。登录后可在「用户分级」页查看等级与升级路径。\n')
+
+
+def send_email_verification(to, name, token):
+    base = os.environ.get('SITE_BASE_URL', 'http://127.0.0.1:8899').rstrip('/')
+    link = f'{base}/verify-email?token={token}'
+    return send_mail(to, '验证你的邮箱',
+                     f'{name}，你好：\n\n24 小时内打开下面链接完成邮箱验证（链接只能用一次）：\n{link}\n\n'
+                     '如果不是你本人注册，忽略这封邮件即可。')

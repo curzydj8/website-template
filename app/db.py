@@ -86,6 +86,13 @@ def m6(c):
         mode TEXT, sent INTEGER, created TEXT);
     CREATE INDEX IF NOT EXISTS idx_resets_name ON password_resets(name,expires);""")
 
+@migration(7, 'email-verification')
+def m7(c):
+    _add(c,'users','email_verified','INTEGER DEFAULT 0')
+    c.executescript("""CREATE TABLE IF NOT EXISTS email_verifications(
+        token_hash TEXT PRIMARY KEY, name TEXT, email TEXT, expires INTEGER, used INTEGER DEFAULT 0, created TEXT);
+    CREATE INDEX IF NOT EXISTS idx_emailver_name ON email_verifications(name,expires);""")
+
 def backup_db_file(src_path, dest_path):
     """在线一致备份(sqlite3 backup API, WAL 安全)。返回 (dest_path, sha256)。
     同时写 dest_path + '.sha256' 校验文件。源不存在/为空时抛错, 不生成假备份。"""

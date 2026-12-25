@@ -1,5 +1,5 @@
 {
- "schemaVersion": "2.1",
+ "schemaVersion": "2.2",
  "count": 82,
  "license": "MIT",
  "taxonomy": {
@@ -736,7 +736,25 @@
     "browserTested": true
    },
    "downloadSha256": "60d52f981091f6a001ccc9f395a2d3e5ccdb4ed55671585aef3567f8d664e039",
-   "downloadBytes": 15410
+   "downloadBytes": 15410,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-corp-manufacturing",
@@ -1016,7 +1034,25 @@
     "browserTested": true
    },
    "downloadSha256": "452bd8e634699ad113b9383becaeee87a5005d2c9784d8fead4df6ab98a8c56a",
-   "downloadBytes": 15513
+   "downloadBytes": 15513,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-blog-personal",
@@ -1296,7 +1332,25 @@
     "browserTested": true
    },
    "downloadSha256": "3a5ccfd9055a2cf73aaf0e85dc92549d7b7aa732912a71660e9521c7893ecb35",
-   "downloadBytes": 15306
+   "downloadBytes": 15306,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-blog-magazine",
@@ -1576,7 +1630,25 @@
     "browserTested": true
    },
    "downloadSha256": "4cebcff7620ee3ddae3089f73229bc12cb2b59b6ae4c080cc00e85c7da71e467",
-   "downloadBytes": 15237
+   "downloadBytes": 15237,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-shop-fashion",
@@ -1858,7 +1930,27 @@
     "browserTested": true
    },
    "downloadSha256": "dc68f527d8d9a7563600390e37a6d311555ff738e87fed2bcebf58ae6d145095",
-   "downloadBytes": 16026
+   "downloadBytes": 16026,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "items"
+    ],
+    "optional": [
+     "about",
+     "process",
+     "reviews",
+     "guarantee",
+     "cases",
+     "security",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-shop-grocery",
@@ -2140,7 +2232,27 @@
     "browserTested": true
    },
    "downloadSha256": "e09f961b9433b7d6878cadde6fb9d2d62b4239109a143908546df2cfa16201df",
-   "downloadBytes": 15983
+   "downloadBytes": 15983,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "items"
+    ],
+    "optional": [
+     "about",
+     "process",
+     "reviews",
+     "guarantee",
+     "cases",
+     "security",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-portfolio-designer",
@@ -2419,7 +2531,25 @@
     "browserTested": true
    },
    "downloadSha256": "513165a22ace347d470d18df3f5e7cb59e00a65657afb8583c416e2aaaed61dc",
-   "downloadBytes": 15240
+   "downloadBytes": 15240,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-portfolio-photographer",
@@ -2698,7 +2828,25 @@
     "browserTested": true
    },
    "downloadSha256": "192a56433269e30566ba04e7b47cba41f74ce0481d2f84119b6489c893d2743a",
-   "downloadBytes": 15280
+   "downloadBytes": 15280,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-landing-saas",
@@ -2977,7 +3125,25 @@
     "browserTested": true
    },
    "downloadSha256": "5b211efd947a586c4297d5ffd98e2600ce98825cd306879262a4e282bf49ea01",
-   "downloadBytes": 15397
+   "downloadBytes": 15397,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-landing-app",
@@ -3256,7 +3422,25 @@
     "browserTested": true
    },
    "downloadSha256": "0d98506d54ec47e6ba44a0246946c85f1252c0a74121fde1f39414ccf81ce4d6",
-   "downloadBytes": 15205
+   "downloadBytes": 15205,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-admin-analytics",
@@ -3539,7 +3723,27 @@
     "browserTested": true
    },
    "downloadSha256": "fe7ba9558dc8c1df6add11dbfa2fa31cd734e28b751d6610673d7c21a15adc83",
-   "downloadBytes": 15933
+   "downloadBytes": 15933,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "stack"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "cases",
+     "security",
+     "faq",
+     "roles",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-admin-crm",
@@ -3822,7 +4026,27 @@
     "browserTested": true
    },
    "downloadSha256": "11aa8df276b3d0f323e92fb8462664bc9d8f1bae940b2bee378fe42142322ff9",
-   "downloadBytes": 15791
+   "downloadBytes": 15791,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "stack"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "cases",
+     "security",
+     "faq",
+     "roles",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-docs-dev",
@@ -4101,7 +4325,25 @@
     "browserTested": true
    },
    "downloadSha256": "f5131297e49600291db001dbedfa97ec3609295f975fd39736d9e7bb49439ab2",
-   "downloadBytes": 15351
+   "downloadBytes": 15351,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "faq"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-docs-help",
@@ -4380,7 +4622,25 @@
     "browserTested": true
    },
    "downloadSha256": "e72d949979ae6ce807a05e3d571322d626b429d9146b29461027bfd90c2aa25c",
-   "downloadBytes": 15300
+   "downloadBytes": 15300,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "faq"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-restaurant-bistro",
@@ -4660,7 +4920,25 @@
     "browserTested": true
    },
    "downloadSha256": "ef2e77b2596b4a62a56c7244dbadeabbcf24f1384d649c89257921d4e7c66df0",
-   "downloadBytes": 15243
+   "downloadBytes": 15243,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-restaurant-cafe",
@@ -4940,7 +5218,25 @@
     "browserTested": true
    },
    "downloadSha256": "816f6c47b2bdaaf0976a4e4d1e2e1e29362df4c34fab6982c66949a9e6db73f2",
-   "downloadBytes": 15286
+   "downloadBytes": 15286,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-edu-courses",
@@ -5220,7 +5516,25 @@
     "browserTested": true
    },
    "downloadSha256": "8c2dedf14b35d547629ebe2cbc39a37040e23996c8bb5d38ccb7cf53fa534573",
-   "downloadBytes": 15257
+   "downloadBytes": 15257,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "items",
+     "faq"
+    ],
+    "optional": [
+     "about",
+     "process",
+     "reviews",
+     "guarantee",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-edu-school",
@@ -5500,7 +5814,25 @@
     "browserTested": true
    },
    "downloadSha256": "b281f6cf40336d783be0203a96acfdec3079bca6effd24f807390575295ed055",
-   "downloadBytes": 15235
+   "downloadBytes": 15235,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "items",
+     "faq"
+    ],
+    "optional": [
+     "about",
+     "process",
+     "reviews",
+     "guarantee",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-medical-clinic",
@@ -5780,7 +6112,25 @@
     "browserTested": true
    },
    "downloadSha256": "0051e51f92d2af3434104f458974de74ffbd876c88dee05dce90c4de2f8d19c5",
-   "downloadBytes": 15333
+   "downloadBytes": 15333,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "faq",
+     "process"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "reviews",
+     "guarantee",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-medical-dental",
@@ -6060,7 +6410,25 @@
     "browserTested": true
    },
    "downloadSha256": "b42473930f2d85d46b802937b4b2fc2eb23ba79583ada248d8fde3fa7c6aa9dc",
-   "downloadBytes": 15220
+   "downloadBytes": 15220,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "faq",
+     "process"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "reviews",
+     "guarantee",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-estate-agency",
@@ -6340,7 +6708,25 @@
     "browserTested": true
    },
    "downloadSha256": "57db4000209b4c3cfc51c68cf048608eb11f6f4aa4594d4a3502ee92824a6ca9",
-   "downloadBytes": 15311
+   "downloadBytes": 15311,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "items"
+    ],
+    "optional": [
+     "about",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-estate-rental",
@@ -6620,7 +7006,25 @@
     "browserTested": true
    },
    "downloadSha256": "a02c48a64fe717c1505b1239bbeb3fc404e72722adac242271858969c13aa4de",
-   "downloadBytes": 15197
+   "downloadBytes": 15197,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "items"
+    ],
+    "optional": [
+     "about",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-event-conference",
@@ -6900,7 +7304,25 @@
     "browserTested": true
    },
    "downloadSha256": "f7cdfbcc6a4c13ee1dfb8887939dfa4f0d2fb584901a3eab47b7067e766ac747",
-   "downloadBytes": 15232
+   "downloadBytes": 15232,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-event-wedding",
@@ -7180,7 +7602,25 @@
     "browserTested": true
    },
    "downloadSha256": "21ee143de9e1fa61f1319ac6eddc23af6ec30d707b54f40effa31d5f67723e99",
-   "downloadBytes": 15147
+   "downloadBytes": 15147,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-saas-ai",
@@ -7462,7 +7902,27 @@
     "browserTested": true
    },
    "downloadSha256": "e5a115276eee334578f9721473fff52f599df726959e4b2f4621c72096a789b7",
-   "downloadBytes": 15887
+   "downloadBytes": 15887,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "faq"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "cases",
+     "security",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-saas-finance",
@@ -7744,7 +8204,27 @@
     "browserTested": true
    },
    "downloadSha256": "78b55591965ad59ca51b78f9a4b1c0e3e771b903e106954de50c23d3ae892126",
-   "downloadBytes": 15883
+   "downloadBytes": 15883,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "faq"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "cases",
+     "security",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-travel-hotel",
@@ -8024,7 +8504,25 @@
     "browserTested": true
    },
    "downloadSha256": "c50a28dbc4d129f527776c21bb50e693460b72642a91fd8c87ea91d84947737d",
-   "downloadBytes": 15221
+   "downloadBytes": 15221,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-travel-agency",
@@ -8304,7 +8802,25 @@
     "browserTested": true
    },
    "downloadSha256": "017c4ef901cbc26b3424576ecf8083b6a34c46543f70ddd06132b733802b64e5",
-   "downloadBytes": 15225
+   "downloadBytes": 15225,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-fitness-gym",
@@ -8584,7 +9100,25 @@
     "browserTested": true
    },
    "downloadSha256": "c1b5fe4159bbaaa639225aa66b2e7ab1fa0233539c384d4203f4d9a7083e2d6e",
-   "downloadBytes": 15143
+   "downloadBytes": 15143,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-beauty-salon",
@@ -8864,7 +9398,25 @@
     "browserTested": true
    },
    "downloadSha256": "7a28c3e17a3b6c545ffe35be8d176b4316f16b8a205e21728696dda0550de369",
-   "downloadBytes": 15093
+   "downloadBytes": 15093,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-pet-service",
@@ -9144,7 +9696,25 @@
     "browserTested": true
    },
    "downloadSha256": "253eea0866ba6804a50bc1fceddac967552876cb1d73496ccb8ec4c0543f7dc0",
-   "downloadBytes": 15211
+   "downloadBytes": 15211,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-nonprofit-charity",
@@ -9424,7 +9994,25 @@
     "browserTested": true
    },
    "downloadSha256": "2b7fc2ecb078f0c7809a81a01f20d8a2a8afbde5488c57fadcb23f29d812657b",
-   "downloadBytes": 15331
+   "downloadBytes": 15331,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-pet-clinic",
@@ -9704,7 +10292,25 @@
     "browserTested": true
    },
    "downloadSha256": "3905403f39500c37f5d546329e32d799a2d1cd028731afd78401428db6c7b49d",
-   "downloadBytes": 15195
+   "downloadBytes": 15195,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-nonprofit-volunteer",
@@ -9984,7 +10590,25 @@
     "browserTested": true
    },
    "downloadSha256": "9937914df75a039588b66979ea9a64ba28994c5f9f40f9c21ffe5c5aee8ffa26",
-   "downloadBytes": 15353
+   "downloadBytes": 15353,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-legal-lawfirm",
@@ -10265,7 +10889,26 @@
     "browserTested": true
    },
    "downloadSha256": "1486aa2d5b5119f8b60b9257a52141522fb65216f5d6b2be3e3f75fa49c3fa2a",
-   "downloadBytes": 15434
+   "downloadBytes": 15434,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "guarantee",
+     "faq"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "cases",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-finance-advisor",
@@ -10546,7 +11189,26 @@
     "browserTested": true
    },
    "downloadSha256": "42eb1b127e2d4aa884599b99211e5ee4e1bfc424cdf1da06450948872f41cda0",
-   "downloadBytes": 15426
+   "downloadBytes": 15426,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "guarantee",
+     "faq"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "cases",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-utility-coming-soon",
@@ -10823,7 +11485,25 @@
     "browserTested": true
    },
    "downloadSha256": "f1bac3f6d3f907a73d28a344724520575e3015edf608d8a4eeefd7b5e854b530",
-   "downloadBytes": 15422
+   "downloadBytes": 15422,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-utility-404",
@@ -11100,7 +11780,25 @@
     "browserTested": true
    },
    "downloadSha256": "725dacbd45442ea13131ec5aeb6027b74e9d8dcf8d184936d4ae79f2354098b0",
-   "downloadBytes": 15243
+   "downloadBytes": 15243,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-auth-login",
@@ -11377,7 +12075,25 @@
     "browserTested": true
    },
    "downloadSha256": "a462e34075abfdd5322384f33c57e5677369f292c0d02a3eaba3448460aff458",
-   "downloadBytes": 15336
+   "downloadBytes": 15336,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-auth-modal",
@@ -11654,7 +12370,25 @@
     "browserTested": true
    },
    "downloadSha256": "9f5545a86148ff7762ff32c5ac94a5c45fae63092035a712c88b97865bd3766b",
-   "downloadBytes": 15295
+   "downloadBytes": 15295,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-saas-status",
@@ -11931,7 +12665,25 @@
     "browserTested": true
    },
    "downloadSha256": "7b46844dc7207dc8a43df2e9a06fe7d2c4254e7a26edb0c4b9f3ac317d9d5384",
-   "downloadBytes": 15250
+   "downloadBytes": 15250,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-landing-waitlist",
@@ -12210,7 +12962,25 @@
     "browserTested": true
    },
    "downloadSha256": "8924bdc2c4305c10f62eac5216bdbf3992885d7923816ad5eeddb5e7304a1530",
-   "downloadBytes": 15277
+   "downloadBytes": 15277,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-creator-newsletter",
@@ -12490,7 +13260,25 @@
     "browserTested": true
    },
    "downloadSha256": "b5e7ec7d1d0d704b631dc213db116bb548849fd28ce769a9585c52f44cc035e0",
-   "downloadBytes": 15349
+   "downloadBytes": 15349,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-blog-tech",
@@ -12770,7 +13558,25 @@
     "browserTested": true
    },
    "downloadSha256": "69d9fd90c0d29e446c6c36c3b1cc010076dd4295198672ac47df8aea9e4d0904",
-   "downloadBytes": 15176
+   "downloadBytes": 15176,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-portfolio-developer",
@@ -13049,7 +13855,25 @@
     "browserTested": true
    },
    "downloadSha256": "bf040f7b4c937191e568f7beaf4ec59506b188905d474376a58c1d6ceb950caf",
-   "downloadBytes": 15283
+   "downloadBytes": 15283,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-crypto-web3",
@@ -13330,7 +14154,26 @@
     "browserTested": true
    },
    "downloadSha256": "6f069310dfbc519fc2a4dfeed7894d5f9f5620f86dea7416a607c7e841471fe1",
-   "downloadBytes": 15406
+   "downloadBytes": 15406,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "guarantee",
+     "faq"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "cases",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-marketing-agency",
@@ -13610,7 +14453,25 @@
     "browserTested": true
    },
    "downloadSha256": "33897a0b77663951df52cbe0054f7cb561743b9c957343ccca5f20cc25425e2c",
-   "downloadBytes": 15306
+   "downloadBytes": 15306,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-gov-portal",
@@ -13890,7 +14751,26 @@
     "browserTested": true
    },
    "downloadSha256": "6c11272a5e221db1dda3429d3fd4b26b04a29c674631194fe6fcaa5f246b94b2",
-   "downloadBytes": 15443
+   "downloadBytes": 15443,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "faq"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "cases",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-community-forum",
@@ -14171,7 +15051,26 @@
     "browserTested": true
    },
    "downloadSha256": "0901c03f81f3c768feb86ba2ff9943d9b74109ca88417fb5b2b82a0d410ab291",
-   "downloadBytes": 15481
+   "downloadBytes": 15481,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "roles"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "cases",
+     "faq",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-news-portal",
@@ -14451,7 +15350,25 @@
     "browserTested": true
    },
    "downloadSha256": "42cdb90c84dea8a15e62f688b07407ae7ef784055b37c7ce8a00cdaa77f00686",
-   "downloadBytes": 15156
+   "downloadBytes": 15156,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-saas-pricing",
@@ -14733,7 +15650,27 @@
     "browserTested": true
    },
    "downloadSha256": "2b7dfef377114961ead0dc61b517af86b033c2fa1c23916e02fb25452bd38c38",
-   "downloadBytes": 15840
+   "downloadBytes": 15840,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "faq"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "cases",
+     "security",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-game-indie",
@@ -15013,7 +15950,25 @@
     "browserTested": true
    },
    "downloadSha256": "e18779a87e8f70aa5468cd5f66ae46aa90807e486c7a3647c1afc3bc60f94477",
-   "downloadBytes": 15306
+   "downloadBytes": 15306,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-music-band",
@@ -15293,7 +16248,25 @@
     "browserTested": true
    },
    "downloadSha256": "1a35456084e0fc4eb11303424af7a6012b823fea5c07bb67b84c2f1f28645e56",
-   "downloadBytes": 15253
+   "downloadBytes": 15253,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-auto-dealer",
@@ -15573,7 +16546,25 @@
     "browserTested": true
    },
    "downloadSha256": "feda8426a615f223dbba44ab69ad7b320d112d72a5c989da5f8a9bb215b26410",
-   "downloadBytes": 15178
+   "downloadBytes": 15178,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-home-interior",
@@ -15853,7 +16844,25 @@
     "browserTested": true
    },
    "downloadSha256": "d897931fa6dd2f8cebc213aff702e480c05f6005b2b8d721186b94403d765cb1",
-   "downloadBytes": 15131
+   "downloadBytes": 15131,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-kids-edu",
@@ -16133,7 +17142,25 @@
     "browserTested": true
    },
    "downloadSha256": "f5f90f2563bf2bf5724e92b071e0c7546621439bb9638300675df270671671d3",
-   "downloadBytes": 15216
+   "downloadBytes": 15216,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "items",
+     "faq"
+    ],
+    "optional": [
+     "about",
+     "process",
+     "reviews",
+     "guarantee",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-shop-digital",
@@ -16415,7 +17442,27 @@
     "browserTested": true
    },
    "downloadSha256": "b041ecaebf762c666255abc6a22984f1951edbef59ea234e792efb5e6bc2af50",
-   "downloadBytes": 15778
+   "downloadBytes": 15778,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "items"
+    ],
+    "optional": [
+     "about",
+     "process",
+     "reviews",
+     "guarantee",
+     "cases",
+     "security",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-food-delivery",
@@ -16695,7 +17742,25 @@
     "browserTested": true
    },
    "downloadSha256": "57385940ecdafbbf5d953a23792edf6387f93285fe2f1659c8e2b04a06d17146",
-   "downloadBytes": 15177
+   "downloadBytes": 15177,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-travel-camp",
@@ -16975,7 +18040,25 @@
     "browserTested": true
    },
    "downloadSha256": "65801dd118f8b313101cc2b21ae28c0edfa03ec63e270d7ce29d37bef2cd3788",
-   "downloadBytes": 15183
+   "downloadBytes": 15183,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-saas-analytics",
@@ -17257,7 +18340,27 @@
     "browserTested": true
    },
    "downloadSha256": "b844c8cee5ebad4bbac4447df9581508089c872afbae3ee52ad24c59880bbc1d",
-   "downloadBytes": 15784
+   "downloadBytes": 15784,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "faq"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "cases",
+     "security",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-agriculture",
@@ -17537,7 +18640,25 @@
     "browserTested": true
    },
    "downloadSha256": "33fe0153937b4cc3e5a9f757f7c58808d42caf81ac0964ac742bce2fe2efbb2b",
-   "downloadBytes": 15293
+   "downloadBytes": 15293,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-auto-dealer-ev",
@@ -17817,7 +18938,25 @@
     "browserTested": true
    },
    "downloadSha256": "6b51666dc45611cbeb593e59878c1dff45ff0b53aa14c84d31158a65bebebfcc",
-   "downloadBytes": 15225
+   "downloadBytes": 15225,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-catering-delivery",
@@ -18097,7 +19236,25 @@
     "browserTested": true
    },
    "downloadSha256": "b046e78dd6f181fac5706910a5bb53514cf788ea918e4e2f21bdfbc290ea0977",
-   "downloadBytes": 15258
+   "downloadBytes": 15258,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-childcare",
@@ -18377,7 +19534,25 @@
     "browserTested": true
    },
    "downloadSha256": "5ac3891ecb48e251d070fb1db5741e962ad42ce360376bf729dc9f71021b769e",
-   "downloadBytes": 15247
+   "downloadBytes": 15247,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "items",
+     "faq"
+    ],
+    "optional": [
+     "about",
+     "process",
+     "reviews",
+     "guarantee",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-construction",
@@ -18657,7 +19832,25 @@
     "browserTested": true
    },
    "downloadSha256": "8f498f7650f1d5a72008c4ace0721c761555e431c10ffa625bfe9fd58bd516b0",
-   "downloadBytes": 15201
+   "downloadBytes": 15201,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-coworking",
@@ -18937,7 +20130,25 @@
     "browserTested": true
    },
    "downloadSha256": "d7bc49c05ec5b700d4e6420e1fe0965dfac07e9ee04b538b046b7a55f289de3f",
-   "downloadBytes": 15245
+   "downloadBytes": 15245,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-elder-care",
@@ -19217,7 +20428,25 @@
     "browserTested": true
    },
    "downloadSha256": "b91aa6d58bd87743580862aae3a3459be51bac964f62a0bdc689903dacf49c09",
-   "downloadBytes": 15203
+   "downloadBytes": 15203,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-exhibition",
@@ -19497,7 +20726,25 @@
     "browserTested": true
    },
    "downloadSha256": "fb1063bafdf0814f5dd3ad7fda71c479bc73777ccfc953fc1ceaafd0bc3ba63d",
-   "downloadBytes": 15118
+   "downloadBytes": 15118,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-fashion-magazine",
@@ -19777,7 +21024,25 @@
     "browserTested": true
    },
    "downloadSha256": "cc766c39096ed75fc5849dd698ce19bcf5f15e7778befedf9e5f6d9112c0088d",
-   "downloadBytes": 15215
+   "downloadBytes": 15215,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-game-studio",
@@ -20057,7 +21322,25 @@
     "browserTested": true
    },
    "downloadSha256": "d98e93e9d6b8354758ce69f752d2d093ecadfa7ccf01dad41e270cfe17d7b8ac",
-   "downloadBytes": 15267
+   "downloadBytes": 15267,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-home-soft",
@@ -20337,7 +21620,25 @@
     "browserTested": true
    },
    "downloadSha256": "744bc3c0d88a362f83dd9fa9e8fc77fd4aea10c78c4091d24e63a4e5ddac3c73",
-   "downloadBytes": 15052
+   "downloadBytes": 15052,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-jobs-board",
@@ -20618,7 +21919,26 @@
     "browserTested": true
    },
    "downloadSha256": "849651057a3c2d4e63c7bc6749eacd87d86e2e79b01ce71fcc93e7df6587ffd7",
-   "downloadBytes": 15319
+   "downloadBytes": 15319,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "items"
+    ],
+    "optional": [
+     "about",
+     "process",
+     "reviews",
+     "guarantee",
+     "cases",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-knowledge-pay",
@@ -20898,7 +22218,25 @@
     "browserTested": true
    },
    "downloadSha256": "1c5d3be7235bede17cf216a4c0a041cc39f8e63b39c6c71feae0f122bd988034",
-   "downloadBytes": 15243
+   "downloadBytes": 15243,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "items",
+     "faq"
+    ],
+    "optional": [
+     "about",
+     "process",
+     "reviews",
+     "guarantee",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-local-life",
@@ -21179,7 +22517,26 @@
     "browserTested": true
    },
    "downloadSha256": "6d7faf6255456cfd91a8405a81477f8783d908077ef79a5bb428bf769b8c3686",
-   "downloadBytes": 15461
+   "downloadBytes": 15461,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "roles"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "cases",
+     "faq",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-logistics",
@@ -21460,7 +22817,26 @@
     "browserTested": true
    },
    "downloadSha256": "aca3fb1201286ef4c1ff1b10bfa72bc933d8deb64cbc57799b87fbb5a150f69e",
-   "downloadBytes": 15453
+   "downloadBytes": 15453,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "cases",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-marketplace-used",
@@ -21742,7 +23118,27 @@
     "browserTested": true
    },
    "downloadSha256": "eff9f8d0a61983a8618315c397c022b908dff42d88e2bedad83307c823f489cc",
-   "downloadBytes": 15914
+   "downloadBytes": 15914,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact",
+     "items"
+    ],
+    "optional": [
+     "about",
+     "process",
+     "reviews",
+     "guarantee",
+     "cases",
+     "security",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-music-artist",
@@ -22022,7 +23418,25 @@
     "browserTested": true
    },
    "downloadSha256": "d01758968518973868bc356a57327697fd4c79fbed387ed8b3a9784919f803c4",
-   "downloadBytes": 15141
+   "downloadBytes": 15141,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-photo-gallery",
@@ -22301,7 +23715,25 @@
     "browserTested": true
    },
    "downloadSha256": "4a854da7180f50df4f427e1e6675f14de8c9dd6ec9db3321e3d5a2611658142a",
-   "downloadBytes": 15071
+   "downloadBytes": 15071,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-podcast",
@@ -22581,7 +24013,25 @@
     "browserTested": true
    },
    "downloadSha256": "77edfdce85da08d9b30e78a1847f4b0e52f05d4f75a1801172b813e23fe120cf",
-   "downloadBytes": 15181
+   "downloadBytes": 15181,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-sports-club",
@@ -22861,7 +24311,25 @@
     "browserTested": true
    },
    "downloadSha256": "42e4d138631e5329ff0faeab6d141027dd6cb606fd7dadc2052a4e5692199ee4",
-   "downloadBytes": 15169
+   "downloadBytes": 15169,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-video-channel",
@@ -23141,7 +24609,25 @@
     "browserTested": true
    },
    "downloadSha256": "61600ab63cb70b2bccc88452d944b79051b69ac0c27ecdcd23aa7846e2179ad2",
-   "downloadBytes": 15152
+   "downloadBytes": 15152,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   },
   {
    "id": "tpl-auth-roles",
@@ -23419,7 +24905,25 @@
     "browserTested": true
    },
    "downloadSha256": "3eda8497e8b174a8141c1690b53984ec0e2fbdee79f4ee9005bf2a1de39b4d21",
-   "downloadBytes": 15805
+   "downloadBytes": 15805,
+   "modules": {
+    "required": [
+     "hero",
+     "services",
+     "contact"
+    ],
+    "optional": [
+     "about",
+     "items",
+     "process",
+     "reviews",
+     "guarantee",
+     "faq",
+     "roles",
+     "stack",
+     "cookie"
+    ]
+   }
   }
  ],
  "designVersion": "2.2.0",

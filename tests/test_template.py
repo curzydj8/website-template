@@ -34,7 +34,7 @@ class TestDomain(unittest.TestCase):
         c = db(); r = impact(c, 'token:color.blue.600'); c.close()
         self.assertIn('home', r['affectedPages'])
     def test_migrations_idempotent(self):
-        c = db(); self.assertEqual(migrate(c), [1, 2, 3, 4, 5, 6]); self.assertEqual(migrate(c), [1, 2, 3, 4, 5, 6]); c.close()
+        c = db(); self.assertEqual(migrate(c), [1, 2, 3, 4, 5, 6, 7]); self.assertEqual(migrate(c), [1, 2, 3, 4, 5, 6, 7]); c.close()
 
 BASE = 'http://127.0.0.1:8897'
 def req(method, path, body=None, cookie='', csrf=None):
@@ -78,7 +78,7 @@ class TestHTTP(unittest.TestCase):
     @classmethod
     def tearDownClass(cls): cls.srv.shutdown()
     def test_health_selfcheck(self):
-        self.assertEqual(req('GET', '/api/health')[1]['migrations'], [1, 2, 3, 4, 5, 6])
+        self.assertEqual(req('GET', '/api/health')[1]['migrations'], [1, 2, 3, 4, 5, 6, 7])
         self.assertTrue(req('GET', '/api/selfcheck')[1]['ok'])
     def test_security_headers_and_privacy(self):
         _, _, h = req('GET', '/api/health')
@@ -395,8 +395,8 @@ class TestHTTP(unittest.TestCase):
                             'from app.db import db, migrate; c=db(); print(migrate(c))'],
                            cwd=root, env=env, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn('[1, 2, 3, 4, 5, 6]', r.stdout)
-        pres = [f for f in os.listdir(bkdir) if f.startswith('pre-migration-v4-to-v6-') and f.endswith('.db')]
+        self.assertIn('[1, 2, 3, 4, 5, 6, 7]', r.stdout)
+        pres = [f for f in os.listdir(bkdir) if f.startswith('pre-migration-v4-to-v7-') and f.endswith('.db')]
         self.assertEqual(len(pres), 1, os.listdir(bkdir))
         # 迁移前备份是 v4 状态且完整可读
         c = sqlite3.connect(os.path.join(bkdir, pres[0]))
@@ -495,6 +495,45 @@ class TestBatch3OpenApiSmtp(unittest.TestCase):
             self.assertEqual(code, 200, b)
         finally:
             os.environ.pop('SITE_DEV_MAIL', None)
+
+    def test_email_verification_flow(self):
+        code, b, h = req('POST', '/api/register',
+                         {'name': 'verifyuser', 'email': 'verify@x.c', 'password': 'pass-12345'})
+        self.assertIn(code, (200, 409))
+        os.environ['SITE_DEV_MAIL'] = '1'
+        try:
+            # 防枚举: 不存在邮箱 ok 无 devToken
+            code, b, _ = req('POST', '/api/email/resend', {'email': 'no@x.c'})
+            self.assertEqual(code, 200); self.assertNotIn('devToken', b)
+            code, b, _ = req('POST', '/api/email/resend', {'email': 'verify@x.c'})
+            self.assertEqual(code, 200, b)
+            if 'devToken' in b:  # 首次未验证
+                token = b['devToken']
+                code, b, _ = req('POST', '/api/email/verify', {'token': 'wrong'})
+                self.assertEqual(code, 400)
+                code, b, _ = req('POST', '/api/email/verify', {'token': token})
+                self.assertEqual(code, 200, b)
+                code, b, _ = req('POST', '/api/email/verify', {'token': token})
+                self.assertEqual(code, 400)  # 一次性
+                # 已验证后 resend 不再发
+                code, b, _ = req('POST', '/api/email/resend', {'email': 'verify@x.c'})
+                self.assertNotIn('devToken', b)
+        finally:
+            os.environ.pop('SITE_DEV_MAIL', None)
+
+    def test_trim_template_modules(self):
+        import subprocess, zipfile, tempfile, json as _json
+        out = os.path.join(tempfile.mkdtemp(), 't.zip')
+        r = subprocess.run([sys.executable, 'scripts/trim_template.py', 'saas-ai',
+                            '--without', 'roles,reviews,cookie', '--out', out],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        h = zipfile.ZipFile(out).read('index.html').decode()
+        self.assertNotIn('id="roles"', h); self.assertNotIn('href="#roles"', h)
+        self.assertIn('id="faq"', h)  # SaaS 行业必需保留
+        r = subprocess.run([sys.executable, 'scripts/trim_template.py', 'saas-ai',
+                            '--without', 'faq', '--out', out], capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)  # 必需不可关
 
     def test_mail_status_requires_editor(self):
         code, b, _ = req('GET', '/api/mail/status')
