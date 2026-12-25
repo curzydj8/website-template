@@ -1,0 +1,54 @@
+{
+ "id": "tpl-corp-manufacturing",
+ "slug": "corp-manufacturing",
+ "name": "制造企业",
+ "brand": "澄屿制造",
+ "tagline": "精密制造，交付确定性",
+ "description": "专注精密零部件与整机装配，服务新能源、医疗与工业自动化客户。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "营销官网",
+  "secondary": "企业站",
+  "tertiary": "制造企业"
+ },
+ "style": "Bento Grid",
+ "layout": 5,
+ "accent": "#0f6f8f",
+ "tags": [
+  "企业站",
+  "制造企业",
+  "营销官网",
+  "精密加工",
+  "整机装配",
+  "质量追溯"
+ ],
+ "features": [
+  "精密加工",
+  "整机装配",
+  "质量追溯",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 93,
+  "qualityGrade": "A",
+  "complexity": "Medium"
+ },
+ "preview": "corp-manufacturing/index.html",
+ "metaFile": "corp-manufacturing/template.json",
+ "updatedAt": "2026-12-25"
+}
