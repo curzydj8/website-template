@@ -114,7 +114,7 @@ ARCH_CSS = {
  "paper": "body{background-image:repeating-linear-gradient(transparent,transparent 31px,rgba(161,98,7,.14) 32px)} .hero h1{font-size:clamp(30px,4.6vw,48px)} .card{background:rgba(255,255,255,.65);box-shadow:0 2px 0 rgba(0,0,0,.06)} .tag{transform:rotate(-2deg)}",
  "cover": ".hero{text-align:left;border-bottom:8px solid var(--ink);padding-top:44px} .hero h1{font-size:clamp(42px,7vw,84px);text-transform:none;line-height:1.02} .card{border:0;border-left:5px solid var(--ac);background:transparent} .btn{border-radius:0}",
  "boutique": ".hero{text-align:center;padding:110px 0 80px} .hero h1{font-weight:400;letter-spacing:.14em} .card{background:transparent;border:0;text-align:center} .card .price{letter-spacing:.1em} .btn{border-radius:0;letter-spacing:.2em;padding:14px 38px}",
- "market": ".card{transform:rotate(-.6deg);border:2px solid var(--ac);background:#fffdf4} .card:nth-child(even){transform:rotate(.7deg)} .card .price{background:var(--ac);color:#fff;display:inline-block;padding:2px 12px;border-radius:999px} .hero h1{color:var(--ac)}",
+ "market": ".card{transform:rotate(-.6deg);border:2px solid var(--ac);background:#fffdf4} .card:nth-child(even){transform:rotate(.7deg)} .card .price{background:var(--ac);color:var(--onac,#fff);display:inline-block;padding:2px 12px;border-radius:999px} .hero h1{color:var(--ac)}",
  "brutal": ".card{border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);background:#fff} .btn{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:0;color:var(--ink);background:var(--ac2)} .hero h1{text-transform:uppercase;font-weight:900} nav{border-bottom:3px solid var(--ink)}",
  "cinema": ".hero{padding:120px 0} .hero h1{letter-spacing:.22em;font-weight:500} .card{background:#141416;border:1px solid #33302a} .visual{border-radius:2px} .btn{letter-spacing:.3em;border-radius:0}",
  "aurora": "body{background:radial-gradient(900px 500px at 15% -5%,#c7d2fe,transparent),radial-gradient(800px 480px at 90% 0,#bae6fd,transparent),var(--bg)} .card{background:rgba(255,255,255,.62);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 40px rgba(79,70,229,.14)} .hero{text-align:center} .hero p{margin-inline:auto} .center .stats,.stats{justify-content:center}",
@@ -162,7 +162,7 @@ ARCH_CSS = {
  "pricing": ".hero{text-align:center} .hero p{margin-inline:auto} .card{background:#fff;border:2px solid #dbeafe;text-align:center} .card:nth-child(2){border-color:var(--ac);transform:scale(1.045);box-shadow:0 22px 44px rgba(37,99,235,.2)} .card .price{font-size:30px} .stats{justify-content:center}",
  "field": 'body{background-image:repeating-linear-gradient(0deg,transparent,transparent 46px,rgba(85,139,47,.12) 47px)} .card{background:#fffef6;border:1.5px solid #c5d9a8} .btn{border-radius:999px}',
  "ev": 'body{background:radial-gradient(860px 480px at 85% -8%,#0c4a5e,transparent),var(--bg)} .card{background:rgba(0,180,216,.07);border:1px solid rgba(0,180,216,.4)} .hero h1{font-style:italic;font-weight:900}',
- "spicy": '.card{background:#fff;border:2px solid #ffc4a3;box-shadow:0 8px 0 rgba(216,67,21,.18)} .card .price{background:#d84315;color:#fff;display:inline-block;padding:2px 14px;border-radius:999px} .hero h1{color:var(--ac);font-weight:900}',
+ "spicy": '.card{background:#fff;border:2px solid #ffc4a3;box-shadow:0 8px 0 rgba(216,67,21,.18)} .card .price{background:#d84315;color:#2a0d02;display:inline-block;padding:2px 14px;border-radius:999px} .hero h1{color:var(--ac);font-weight:900}',
  "nursery": 'body{background-image:radial-gradient(rgba(239,108,0,.18) 6px,transparent 7px);background-size:52px 52px} .card{background:#fff;border:3px solid #ffd9a8;box-shadow:0 7px 0 rgba(239,108,0,.3)} .hero h1{font-weight:900}',
  "blueprint-warm": 'body{background-image:linear-gradient(rgba(30,36,44,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(30,36,44,.08) 1px,transparent 1px);background-size:32px 32px} .card{background:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ac)} .btn{border-radius:4px;font-weight:900}',
  "office": '.card{background:#fff;border:1px solid #c9def5;box-shadow:0 12px 30px rgba(21,101,192,.12)} .hero{text-align:center} .hero p{margin-inline:auto} .stats{justify-content:center}',
@@ -175,7 +175,7 @@ ARCH_CSS = {
  "column": '.hero{max-width:760px;margin-inline:auto;text-align:center;border:2px solid var(--ink);padding:60px 40px;margin-top:32px;background:#fffdf6} .hero p{margin-inline:auto} .card{background:transparent;border:0;border-bottom:1.5px solid var(--ink)} .stats{justify-content:center}',
  "neighbor": '.card{background:#fff;border:2px solid #f7e3bb;box-shadow:0 8px 22px rgba(239,108,0,.12)} .card .price{background:#fff3e0;display:inline-block;padding:2px 14px;border-radius:999px}',
  "freight": 'body{background-image:repeating-linear-gradient(-45deg,transparent,transparent 34px,rgba(255,179,0,.07) 35px)} .card{background:#16283e;border:1px solid rgba(255,179,0,.4)} .hero h1{font-weight:900;font-style:italic} .btn{color:#1a1200;font-weight:900}',
- "used": '.card{background:#fff;border:2px dashed var(--ac)} .card:nth-child(even){transform:rotate(.8deg)} .card:nth-child(odd){transform:rotate(-.8deg)} .card .price{background:var(--ac);color:#fff;display:inline-block;padding:2px 12px;border-radius:999px}',
+ "used": '.card{background:#fff;border:2px dashed var(--ac)} .card:nth-child(even){transform:rotate(.8deg)} .card:nth-child(odd){transform:rotate(-.8deg)} .card .price{background:var(--ac);color:var(--onac,#fff);display:inline-block;padding:2px 12px;border-radius:999px}',
  "artist": 'body{background:radial-gradient(820px 460px at 20% -8%,#4a2a5e,transparent),var(--bg)} .hero{text-align:center;padding:100px 0 70px} .hero p{margin-inline:auto} .card{background:rgba(255,255,255,.05);border:1px solid rgba(186,104,200,.45)} .stats{justify-content:center}',
  "gallery": '.hero{padding:110px 0;text-align:center} .hero h1{letter-spacing:.26em;font-weight:500} .hero p{margin-inline:auto} .card{background:#17181b;border:1px solid #33302a} .stats{justify-content:center}',
  "podcast": 'body{background:radial-gradient(840px 480px at 50% -10%,#352a6e,transparent),var(--bg)} .card{background:rgba(255,255,255,.05);border:1px solid rgba(126,87,194,.5)} .hero{text-align:center} .hero p{margin-inline:auto} .stats{justify-content:center}',
@@ -183,18 +183,53 @@ ARCH_CSS = {
  "video": 'body{background:radial-gradient(860px 480px at 80% -8%,#4d1010,transparent),var(--bg)} .card{background:#17171d;border:1px solid rgba(229,57,53,.4)} .hero h1{font-weight:900} .btn{box-shadow:0 0 24px rgba(229,57,53,.45)}',
 }
 
+
+# --- Batch2 quality: derived contrast vars (see templates/QUALITY.md) ---
+def _rgb(h): return [int(h[i:i+2], 16) for i in (1, 3, 5)]
+def _hx(c): return '#' + ''.join(f'{max(0,min(255,round(x))):02x}' for x in c)
+def _lum(c):
+    c = [x/255 for x in c]
+    c = [x/12.92 if x <= 0.03928 else ((x+0.055)/1.055)**2.4 for x in c]
+    return .2126*c[0] + .7152*c[1] + .0722*c[2]
+def _ratio(a, b):
+    la, lb = _lum(a), _lum(b)
+    return (max(la, lb)+.05)/(min(la, lb)+.05)
+def _on_accent(ac_hex):
+    """Text on accent: white if AA, else dark tint of the accent (>=4.8:1)."""
+    ac = _rgb(ac_hex)
+    if _ratio([255,255,255], ac) >= 4.6: return '#ffffff'
+    for keep in (0.16, 0.12, 0.08, 0.04, 0.0):
+        fg = [x*keep for x in ac]
+        if _ratio(fg, ac) >= 4.8: return _hx(fg)
+    return '#000000'
+def _price_color(ac_hex, bg_hex):
+    """Price text: accent hue, lightness shifted until >=3.4:1 vs bg/card."""
+    import colorsys
+    ac, bg = _rgb(ac_hex), _rgb(bg_hex)
+    light = _lum(bg) > 0.18
+    extremes = [bg, [255,255,255]] if light else [bg, [16,19,24]]
+    if all(_ratio(ac, e) >= 3.4 for e in extremes): return ac_hex
+    step = -0.02 if light else 0.02
+    c = ac[:]
+    for _ in range(60):
+        h, l, s = colorsys.rgb_to_hls(*[x/255 for x in c])
+        c = [x*255 for x in colorsys.hls_to_rgb(h, max(0.0, min(1.0, l+step)), s)]
+        if all(_ratio(c, e) >= 3.4 for e in extremes): break
+    return _hx(c)
+
 def design_css(slug, spec):
     arch, name, bg, ink, ac, ac2, font, radius, glyph = spec
     return f"""<style id="dx-redesign">
-:root{{--bg:{bg};--ink:{ink};--ac:{ac};--ac2:{ac2}}}
+:root{{--bg:{bg};--ink:{ink};--ac:{ac};--ac2:{ac2};--onac:{_on_accent(ac)};--price:{_price_color(ac, bg)}}}
+html.dark{{--price:{_price_color(ac, "#101318")}}}
 body{{font-family:{FONTS[font]}}}
 .card,.visual,input,textarea,select{{border-radius:{radius}px}}
 .btn{{border-radius:{max(radius,4)}px}}
-.dx-banner{{display:flex;align-items:center;gap:18px;padding:18px 0 2px;overflow:hidden}}
-.dx-glyph{{flex:0 0 auto;width:64px;height:64px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;background:var(--ac);border-radius:{radius}px;box-shadow:0 12px 28px rgba(0,0,0,.18)}}
-.dx-marquee{{white-space:nowrap;font-weight:800;letter-spacing:.14em;opacity:.55;font-size:13px;animation:dxslide 26s linear infinite}}
+.dx-banner{{display:flex;align-items:center;gap:18px;padding:18px 0 2px;overflow:hidden}}.dx-banner>div{{min-width:0}}
+.dx-glyph{{flex:0 0 auto;width:64px;height:64px;display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--onac,#fff);background:var(--ac);border-radius:{radius}px;box-shadow:0 12px 28px rgba(0,0,0,.18)}}
+.dx-marquee{{white-space:nowrap;font-weight:800;letter-spacing:.14em;opacity:.72;font-size:13px;animation:dxslide 26s linear infinite}}
 @keyframes dxslide{{from{{transform:translateX(0)}}to{{transform:translateX(-46%)}}}}
-.dx-style{{font-size:12px;font-weight:700;letter-spacing:.18em;opacity:.65;text-transform:uppercase}}
+.dx-style{{font-size:12px;font-weight:700;letter-spacing:.18em;opacity:.72;text-transform:uppercase}}
 .card{{transition:transform .25s ease,box-shadow .25s ease}}
 .card:hover{{transform:translateY(-5px)}}
 {ARCH_CSS[arch]}

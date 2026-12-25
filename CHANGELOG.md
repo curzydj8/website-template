@@ -1,11 +1,18 @@
 # Changelog
 
+## 2026-12-25 Batch2：质量实测 + 审计修复
+
+- 质量实测真跑（scripts/quality_audit.mjs，报告 templates/QUALITY.md）：82 模板 × 7 视口断点 574/574 通过（修 5 个侧栏模板横向溢出）；axe 全量 82/82 零 violations（修 label 不一致 410 节点、对比度 369 节点）；Lighthouse 12 大类代表 accessibility/seo/best-practices 全 100（performance 本机抖动，报告保留实测）。质量分三维（规则/实测/业务），业务分未测如实标注。
+- 审计修复：普通 admin 不能降级/重置 super_admin；审计类接口改 audit.read（editor+）、posts?all 限 content.update、cache 限 editor+、DELETE 改 content.delete；收藏取消扣回积分防刷；seed 不再每次启动强制升 super；改密验旧密码+强度+吊销其他 session（改密页加当前密码字段）。测试 19 → 25 项全绿。
+- 文档对齐代码：测试数口径、API.md 补全接口、ROADMAP/SPEC_15 过期项、STACK 七级；download/beta 明示免费直链、矩阵非服务端门控。
+
 ## 2026-12-25 Batch1：强制改密 + 备份恢复 + Docker/CI
 
 - 默认 admin 首次强制改密（迁移 v5 `must_change_password`）：未设 `ADMIN_PASSWORD` 用默认密码建号、或已有库 admin 仍为默认密码时置位；未改密不能进 `/admin`、`/editor`（302 到 `/change-password`），写操作与后台数据接口 403 `must_change_password`，只放行改密/登出/`/api/me`/`/api/csrf`；新密码 ≥8 位含字母数字且不能是默认密码。管理员建号可带 `mustChangePassword: true` 给临时密码账号同样强制。
 - SQLite 备份恢复：`scripts/backup_db.py`（在线备份 + sha256 + `--keep` 轮转）、`scripts/restore_db.py`（校验 sha256/完整性/必需表、覆盖前自动 `pre-restore` 备份、原子替换）；迁移前自动备份 `pre-migration-v<旧>-to-v<新>-*.db`，备份失败中止迁移。已用真实库完成备份→恢复演练与 v4→v5 升级演练。
 - Docker：`Dockerfile`（python:3.12-slim、非 root、`/api/health` HEALTHCHECK）+ `docker-compose.yml`（只绑本机、只读根、cap_drop ALL、数据卷）+ `.dockerignore`；server 新增 `HOST` 环境变量（容器内 0.0.0.0，本地默认 127.0.0.1 不变）。
-- CI 模板 `docs/github-actions-test-and-pages.yml` 新增备份恢复演练与 Docker build/健康检查/强制改密断言步骤（仍需手动复制到 `.github/workflows/` 启用）。测试 16 → 19 项全绿。
+- CI 已启用：`.github/workflows/test-and-pages.yml` 在仓库中并跑绿（`docs/github-actions-test-and-pages.yml` 为同内容副本），含 unittest、备份恢复演练、Docker build/健康检查/强制改密断言、validate/accept 模板验收。测试 16 → 19 项全绿（2026-12-25 Batch1 后口径，Batch2 后还会变）。
+- 交付标注与下载完整性：每模板 `delivery` 字段如实标注 backendStatus/authMode/formMode/requiresServer/browserTested；`templates/downloads/SHA256SUMS.txt` 82 个 ZIP 的 SHA-256 清单，catalog 每条含 `downloadSha256`/`downloadBytes`，accept 脚本逐包核对哈希。
 
 ## 2026-12-25 注册分级合并到各个模板 v2.2
 

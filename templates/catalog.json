@@ -735,8 +735,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "17ed48b8d105a8ca2987864cb339bb36a175fa2d56ff3793ea41415a8ea672a8",
-   "downloadBytes": 15256
+   "downloadSha256": "60d52f981091f6a001ccc9f395a2d3e5ccdb4ed55671585aef3567f8d664e039",
+   "downloadBytes": 15410
   },
   {
    "id": "tpl-corp-manufacturing",
@@ -1015,8 +1015,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "a4ed1b0b923b759c0ab73033486b7c8e494d7c75ce6b60e00395ebc9135eba1e",
-   "downloadBytes": 15362
+   "downloadSha256": "452bd8e634699ad113b9383becaeee87a5005d2c9784d8fead4df6ab98a8c56a",
+   "downloadBytes": 15513
   },
   {
    "id": "tpl-blog-personal",
@@ -1295,8 +1295,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "9941fbffb75a7f14ed5b468c68384f8630d0215c49586eb3abccd5bbc632bc40",
-   "downloadBytes": 15154
+   "downloadSha256": "3a5ccfd9055a2cf73aaf0e85dc92549d7b7aa732912a71660e9521c7893ecb35",
+   "downloadBytes": 15306
   },
   {
    "id": "tpl-blog-magazine",
@@ -1575,8 +1575,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "91230b59f695b1f6dfb7d29efce40b8ab5055afa403c5a06dce5b7ad62acdeed",
-   "downloadBytes": 15090
+   "downloadSha256": "4cebcff7620ee3ddae3089f73229bc12cb2b59b6ae4c080cc00e85c7da71e467",
+   "downloadBytes": 15237
   },
   {
    "id": "tpl-shop-fashion",
@@ -1857,8 +1857,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "9aaa7c124d48fec65f423c4db2107d8289f1316a5a9c50f0cbe83beabad16ffb",
-   "downloadBytes": 15873
+   "downloadSha256": "dc68f527d8d9a7563600390e37a6d311555ff738e87fed2bcebf58ae6d145095",
+   "downloadBytes": 16026
   },
   {
    "id": "tpl-shop-grocery",
@@ -2139,8 +2139,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "792bf512bce6e466dd7ab05ef3ef916f05ce48f1ac75c58a47dc9d97e57d984f",
-   "downloadBytes": 15838
+   "downloadSha256": "e09f961b9433b7d6878cadde6fb9d2d62b4239109a143908546df2cfa16201df",
+   "downloadBytes": 15983
   },
   {
    "id": "tpl-portfolio-designer",
@@ -2418,8 +2418,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "594f6d4182659a38736c16441c0488294c48648ff9e50ffe1e12c33fdc3cde13",
-   "downloadBytes": 15089
+   "downloadSha256": "513165a22ace347d470d18df3f5e7cb59e00a65657afb8583c416e2aaaed61dc",
+   "downloadBytes": 15240
   },
   {
    "id": "tpl-portfolio-photographer",
@@ -2697,8 +2697,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "ca57df7e3c40d486a053579608356dc163ad38a4a0e408baec5aeec52b1baa94",
-   "downloadBytes": 15129
+   "downloadSha256": "192a56433269e30566ba04e7b47cba41f74ce0481d2f84119b6489c893d2743a",
+   "downloadBytes": 15280
   },
   {
    "id": "tpl-landing-saas",
@@ -2976,8 +2976,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "e1b47b8f5ff9609ff9a93d5a7dbea32b8701b88786d956ceedbf8c72df8f328b",
-   "downloadBytes": 15243
+   "downloadSha256": "5b211efd947a586c4297d5ffd98e2600ce98825cd306879262a4e282bf49ea01",
+   "downloadBytes": 15397
   },
   {
    "id": "tpl-landing-app",
@@ -3255,8 +3255,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "7cf9c435d02f64d45351ad9ac0151133593f7a168ea76ced8d192dfc5846a123",
-   "downloadBytes": 15047
+   "downloadSha256": "0d98506d54ec47e6ba44a0246946c85f1252c0a74121fde1f39414ccf81ce4d6",
+   "downloadBytes": 15205
   },
   {
    "id": "tpl-admin-analytics",
@@ -3538,8 +3538,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "77630b83c1c482e282b6197dfe27c814cac93bd2c77b41e200f98257ed114fb9",
-   "downloadBytes": 15782
+   "downloadSha256": "fe7ba9558dc8c1df6add11dbfa2fa31cd734e28b751d6610673d7c21a15adc83",
+   "downloadBytes": 15933
   },
   {
    "id": "tpl-admin-crm",
@@ -3821,8 +3821,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "8aa437f42a2edcfcb6d67cadb55a9a16620518fdb3bd52f964ce5332ce726192",
-   "downloadBytes": 15643
+   "downloadSha256": "11aa8df276b3d0f323e92fb8462664bc9d8f1bae940b2bee378fe42142322ff9",
+   "downloadBytes": 15791
   },
   {
    "id": "tpl-docs-dev",
@@ -4100,8 +4100,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "3f0c1828ba1f9825e1998f4db5508cd4234894dae1396ecc2503ea901f43c398",
-   "downloadBytes": 15206
+   "downloadSha256": "f5131297e49600291db001dbedfa97ec3609295f975fd39736d9e7bb49439ab2",
+   "downloadBytes": 15351
   },
   {
    "id": "tpl-docs-help",
@@ -4379,8 +4379,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "3f3b6bc09212966f0d609940915acea01fa5fdb820d11bff26ac6cc2b2650b30",
-   "downloadBytes": 15149
+   "downloadSha256": "e72d949979ae6ce807a05e3d571322d626b429d9146b29461027bfd90c2aa25c",
+   "downloadBytes": 15300
   },
   {
    "id": "tpl-restaurant-bistro",
@@ -4659,8 +4659,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "59e5780a557f3e1e28bc4b58c0aed11cbce384f90b326b525aa364afacf2b0e7",
-   "downloadBytes": 15097
+   "downloadSha256": "ef2e77b2596b4a62a56c7244dbadeabbcf24f1384d649c89257921d4e7c66df0",
+   "downloadBytes": 15243
   },
   {
    "id": "tpl-restaurant-cafe",
@@ -4939,8 +4939,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "94c6543cb22f35857175624fd3066c51da6a54ca8a16f989edbddec80c80bae3",
-   "downloadBytes": 15127
+   "downloadSha256": "816f6c47b2bdaaf0976a4e4d1e2e1e29362df4c34fab6982c66949a9e6db73f2",
+   "downloadBytes": 15286
   },
   {
    "id": "tpl-edu-courses",
@@ -5219,8 +5219,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "dab8799e701def106ec2e31c8e00ca23301f72c090f79eb9cff05c8889f08778",
-   "downloadBytes": 15096
+   "downloadSha256": "8c2dedf14b35d547629ebe2cbc39a37040e23996c8bb5d38ccb7cf53fa534573",
+   "downloadBytes": 15257
   },
   {
    "id": "tpl-edu-school",
@@ -5499,8 +5499,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "f560ce46652bb92a1360b5fc7d7a0a88e44596a2579339f10d6954150f447f51",
-   "downloadBytes": 15075
+   "downloadSha256": "b281f6cf40336d783be0203a96acfdec3079bca6effd24f807390575295ed055",
+   "downloadBytes": 15235
   },
   {
    "id": "tpl-medical-clinic",
@@ -5779,8 +5779,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "69ae963882cac75ca31e79eabbb97f4b74ba338c9392bdfec4e9a1774310c8b2",
-   "downloadBytes": 15177
+   "downloadSha256": "0051e51f92d2af3434104f458974de74ffbd876c88dee05dce90c4de2f8d19c5",
+   "downloadBytes": 15333
   },
   {
    "id": "tpl-medical-dental",
@@ -6059,8 +6059,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "c35c4edccc35ddb4eeb21642e7d3a453007d06a9cae224c6ffbaf6bec7ab56a0",
-   "downloadBytes": 15067
+   "downloadSha256": "b42473930f2d85d46b802937b4b2fc2eb23ba79583ada248d8fde3fa7c6aa9dc",
+   "downloadBytes": 15220
   },
   {
    "id": "tpl-estate-agency",
@@ -6339,8 +6339,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "999d348be7ee328b81bad49f40356c2c0dff79de7f45a96af902cf4171ef7834",
-   "downloadBytes": 15164
+   "downloadSha256": "57db4000209b4c3cfc51c68cf048608eb11f6f4aa4594d4a3502ee92824a6ca9",
+   "downloadBytes": 15311
   },
   {
    "id": "tpl-estate-rental",
@@ -6619,8 +6619,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "85a9aefa031b564e84b6b32f4d14b94fb6c5322055822bb2d3e3596900215bc4",
-   "downloadBytes": 15039
+   "downloadSha256": "a02c48a64fe717c1505b1239bbeb3fc404e72722adac242271858969c13aa4de",
+   "downloadBytes": 15197
   },
   {
    "id": "tpl-event-conference",
@@ -6899,8 +6899,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "1d89e1dc3bd8016ac18427f83d755145ef7201b54643383ca5e250ffda2688bc",
-   "downloadBytes": 15084
+   "downloadSha256": "f7cdfbcc6a4c13ee1dfb8887939dfa4f0d2fb584901a3eab47b7067e766ac747",
+   "downloadBytes": 15232
   },
   {
    "id": "tpl-event-wedding",
@@ -7179,8 +7179,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "9b7ff6f0687cb90ed7c23f44e7de8f9752454aebda78404b858f806fe85d8dc6",
-   "downloadBytes": 14996
+   "downloadSha256": "21ee143de9e1fa61f1319ac6eddc23af6ec30d707b54f40effa31d5f67723e99",
+   "downloadBytes": 15147
   },
   {
    "id": "tpl-saas-ai",
@@ -7461,8 +7461,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "6d9079c8be273074967de35823042a604f9dc7d7fc346a5265ec5e31b6db70c4",
-   "downloadBytes": 15737
+   "downloadSha256": "e5a115276eee334578f9721473fff52f599df726959e4b2f4621c72096a789b7",
+   "downloadBytes": 15887
   },
   {
    "id": "tpl-saas-finance",
@@ -7743,8 +7743,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "0fd5cb2590fb42d7841928e839eea1c8a0a2049ae1c6670404e8176ddea194a5",
-   "downloadBytes": 15733
+   "downloadSha256": "78b55591965ad59ca51b78f9a4b1c0e3e771b903e106954de50c23d3ae892126",
+   "downloadBytes": 15883
   },
   {
    "id": "tpl-travel-hotel",
@@ -8023,8 +8023,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "9b48f457ef1e5561ff96c78fa891a51fc0d566e98a99068e36db0ccdcdfba90f",
-   "downloadBytes": 15069
+   "downloadSha256": "c50a28dbc4d129f527776c21bb50e693460b72642a91fd8c87ea91d84947737d",
+   "downloadBytes": 15221
   },
   {
    "id": "tpl-travel-agency",
@@ -8303,8 +8303,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "565145d5f3643981bf5c0853bd5a9889d1154a11903a3002bc83895342ab3dfd",
-   "downloadBytes": 15074
+   "downloadSha256": "017c4ef901cbc26b3424576ecf8083b6a34c46543f70ddd06132b733802b64e5",
+   "downloadBytes": 15225
   },
   {
    "id": "tpl-fitness-gym",
@@ -8583,8 +8583,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "34e54a2289c2584ba62dd28595dad5c9f98664fe25f07702caf3a5f0fc242659",
-   "downloadBytes": 14993
+   "downloadSha256": "c1b5fe4159bbaaa639225aa66b2e7ab1fa0233539c384d4203f4d9a7083e2d6e",
+   "downloadBytes": 15143
   },
   {
    "id": "tpl-beauty-salon",
@@ -8863,8 +8863,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "98aa22bf17c651f2fc7b4b293995814333b3d4a457123922f7be6f0efa312522",
-   "downloadBytes": 14948
+   "downloadSha256": "7a28c3e17a3b6c545ffe35be8d176b4316f16b8a205e21728696dda0550de369",
+   "downloadBytes": 15093
   },
   {
    "id": "tpl-pet-service",
@@ -9143,8 +9143,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "bf31cc688f0678fe15eac31198fe7e24409d93dcbc90728c30a645535b0021be",
-   "downloadBytes": 15049
+   "downloadSha256": "253eea0866ba6804a50bc1fceddac967552876cb1d73496ccb8ec4c0543f7dc0",
+   "downloadBytes": 15211
   },
   {
    "id": "tpl-nonprofit-charity",
@@ -9423,8 +9423,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "4b756eb21fbe174a3b452aecf2c6f307bc7aa5318ea18750d58dff04e2f31c94",
-   "downloadBytes": 15168
+   "downloadSha256": "2b7fc2ecb078f0c7809a81a01f20d8a2a8afbde5488c57fadcb23f29d812657b",
+   "downloadBytes": 15331
   },
   {
    "id": "tpl-pet-clinic",
@@ -9703,8 +9703,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "9b17c61c4da5ab28e79e3a212e058d1b6dcdc4207d8a17f522a67e80be50eca4",
-   "downloadBytes": 15040
+   "downloadSha256": "3905403f39500c37f5d546329e32d799a2d1cd028731afd78401428db6c7b49d",
+   "downloadBytes": 15195
   },
   {
    "id": "tpl-nonprofit-volunteer",
@@ -9983,8 +9983,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "39d834450c9511a3b8a80559c7b7913eb1ae46dc6aaa3eab2b7bdfae272fabae",
-   "downloadBytes": 15193
+   "downloadSha256": "9937914df75a039588b66979ea9a64ba28994c5f9f40f9c21ffe5c5aee8ffa26",
+   "downloadBytes": 15353
   },
   {
    "id": "tpl-legal-lawfirm",
@@ -10264,8 +10264,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "0f59a670b6f8c76eb3dc9c771158e07f2f04e43c10ded96dee304356f762564b",
-   "downloadBytes": 15277
+   "downloadSha256": "1486aa2d5b5119f8b60b9257a52141522fb65216f5d6b2be3e3f75fa49c3fa2a",
+   "downloadBytes": 15434
   },
   {
    "id": "tpl-finance-advisor",
@@ -10545,8 +10545,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "6a24c7b33bf9ae448dc06bb71f0ef0afed36016a1e186ccf90fd88b1d619d791",
-   "downloadBytes": 15271
+   "downloadSha256": "42eb1b127e2d4aa884599b99211e5ee4e1bfc424cdf1da06450948872f41cda0",
+   "downloadBytes": 15426
   },
   {
    "id": "tpl-utility-coming-soon",
@@ -10822,8 +10822,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "a8a07168ecd3247c1a60e6abf9d09940b392f8cb5f675219b92c35f7208081c5",
-   "downloadBytes": 15270
+   "downloadSha256": "f1bac3f6d3f907a73d28a344724520575e3015edf608d8a4eeefd7b5e854b530",
+   "downloadBytes": 15422
   },
   {
    "id": "tpl-utility-404",
@@ -11099,8 +11099,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "fa39f4e60f4199571493a11028d0dc10d644a3f970d4009a0f0bb5f82dadcf8e",
-   "downloadBytes": 15080
+   "downloadSha256": "725dacbd45442ea13131ec5aeb6027b74e9d8dcf8d184936d4ae79f2354098b0",
+   "downloadBytes": 15243
   },
   {
    "id": "tpl-auth-login",
@@ -11376,8 +11376,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "e4c864e759f4f21b4113fdcf29c58c5b93de70b625e6eb6b7bad7e3ae54104a7",
-   "downloadBytes": 15182
+   "downloadSha256": "a462e34075abfdd5322384f33c57e5677369f292c0d02a3eaba3448460aff458",
+   "downloadBytes": 15336
   },
   {
    "id": "tpl-auth-modal",
@@ -11653,8 +11653,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "28761b5d98140a0fde6748fdaff89d659f8deecbbf47d26db497b3d1fd0cc2ca",
-   "downloadBytes": 15149
+   "downloadSha256": "9f5545a86148ff7762ff32c5ac94a5c45fae63092035a712c88b97865bd3766b",
+   "downloadBytes": 15295
   },
   {
    "id": "tpl-saas-status",
@@ -11930,8 +11930,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "d449d39000cd9c96fb6da8fa919b6389514d07e398bd3b7d46fa865e2ebf9d91",
-   "downloadBytes": 15101
+   "downloadSha256": "7b46844dc7207dc8a43df2e9a06fe7d2c4254e7a26edb0c4b9f3ac317d9d5384",
+   "downloadBytes": 15250
   },
   {
    "id": "tpl-landing-waitlist",
@@ -12209,8 +12209,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "ddcf6127f5eaf92a204ebad444028a29b57b6ba599337da302bfb02f813c0f12",
-   "downloadBytes": 15124
+   "downloadSha256": "8924bdc2c4305c10f62eac5216bdbf3992885d7923816ad5eeddb5e7304a1530",
+   "downloadBytes": 15277
   },
   {
    "id": "tpl-creator-newsletter",
@@ -12489,8 +12489,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "1123810c2b6f3d7e72bb1bcf53173f32b06e5fd2b02f649c60e13936eb91b3bb",
-   "downloadBytes": 15204
+   "downloadSha256": "b5e7ec7d1d0d704b631dc213db116bb548849fd28ce769a9585c52f44cc035e0",
+   "downloadBytes": 15349
   },
   {
    "id": "tpl-blog-tech",
@@ -12769,8 +12769,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "29825209a2513e501d1b5a5d77929bfe6ded38b3f7b400f75a6b5f260c5ff2a1",
-   "downloadBytes": 15029
+   "downloadSha256": "69d9fd90c0d29e446c6c36c3b1cc010076dd4295198672ac47df8aea9e4d0904",
+   "downloadBytes": 15176
   },
   {
    "id": "tpl-portfolio-developer",
@@ -13048,8 +13048,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "2db075c193060a3fe26d4b4b7798abbf53e711cafa07a005e835102a40eea348",
-   "downloadBytes": 15137
+   "downloadSha256": "bf040f7b4c937191e568f7beaf4ec59506b188905d474376a58c1d6ceb950caf",
+   "downloadBytes": 15283
   },
   {
    "id": "tpl-crypto-web3",
@@ -13329,8 +13329,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "a8e5c009fe7ebe4a0935cd22560e17c464fc1c487d4eeadfddeb54762d8870d3",
-   "downloadBytes": 15253
+   "downloadSha256": "6f069310dfbc519fc2a4dfeed7894d5f9f5620f86dea7416a607c7e841471fe1",
+   "downloadBytes": 15406
   },
   {
    "id": "tpl-marketing-agency",
@@ -13609,8 +13609,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "46e9dd413f5f5dde91b4e59212a4be6e642df2b7fd6c2f8a15695995d4bf1f90",
-   "downloadBytes": 15162
+   "downloadSha256": "33897a0b77663951df52cbe0054f7cb561743b9c957343ccca5f20cc25425e2c",
+   "downloadBytes": 15306
   },
   {
    "id": "tpl-gov-portal",
@@ -13889,8 +13889,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "f78a9bc5e2ce976685f11d903bb55ab5dd89b5c0334b6de1497a4506097ec288",
-   "downloadBytes": 15291
+   "downloadSha256": "6c11272a5e221db1dda3429d3fd4b26b04a29c674631194fe6fcaa5f246b94b2",
+   "downloadBytes": 15443
   },
   {
    "id": "tpl-community-forum",
@@ -14170,8 +14170,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "16f1b45e6431631da96222de27a53049a7cc673831abe04a65a2b265cb85c995",
-   "downloadBytes": 15323
+   "downloadSha256": "0901c03f81f3c768feb86ba2ff9943d9b74109ca88417fb5b2b82a0d410ab291",
+   "downloadBytes": 15481
   },
   {
    "id": "tpl-news-portal",
@@ -14450,8 +14450,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "a909d5c47ab694f5282c99b86063895ff61e5dad39a5168d15e7c2324474b679",
-   "downloadBytes": 15004
+   "downloadSha256": "42cdb90c84dea8a15e62f688b07407ae7ef784055b37c7ce8a00cdaa77f00686",
+   "downloadBytes": 15156
   },
   {
    "id": "tpl-saas-pricing",
@@ -14732,8 +14732,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "a0bc50715cd084b4535360577c286c0d96a2a1674edb4f6ae7e34e7e03c0c503",
-   "downloadBytes": 15691
+   "downloadSha256": "2b7dfef377114961ead0dc61b517af86b033c2fa1c23916e02fb25452bd38c38",
+   "downloadBytes": 15840
   },
   {
    "id": "tpl-game-indie",
@@ -15012,8 +15012,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "d4cf155b9fd9321607779863884c1d126d361b371d65be88b925e42757ee9b12",
-   "downloadBytes": 15162
+   "downloadSha256": "e18779a87e8f70aa5468cd5f66ae46aa90807e486c7a3647c1afc3bc60f94477",
+   "downloadBytes": 15306
   },
   {
    "id": "tpl-music-band",
@@ -15292,8 +15292,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "6631813306fdf23f8d874140eb112cec7f0a11d000aaf0afbb0d6475c04a7bbc",
-   "downloadBytes": 15102
+   "downloadSha256": "1a35456084e0fc4eb11303424af7a6012b823fea5c07bb67b84c2f1f28645e56",
+   "downloadBytes": 15253
   },
   {
    "id": "tpl-auto-dealer",
@@ -15572,8 +15572,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "f6febef812b712ca8a61ecb7cfc61375d1e64e0b00e7ec2959d6257f91352a8d",
-   "downloadBytes": 15027
+   "downloadSha256": "feda8426a615f223dbba44ab69ad7b320d112d72a5c989da5f8a9bb215b26410",
+   "downloadBytes": 15178
   },
   {
    "id": "tpl-home-interior",
@@ -15852,8 +15852,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "c38e381bdc8e86da4ebbdfa39b8482723409e75e5bcdf1e1bed608f304795227",
-   "downloadBytes": 14982
+   "downloadSha256": "d897931fa6dd2f8cebc213aff702e480c05f6005b2b8d721186b94403d765cb1",
+   "downloadBytes": 15131
   },
   {
    "id": "tpl-kids-edu",
@@ -16132,8 +16132,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "2b47988f298d521f2944b199b9b066905c8cba469d2e0615931d9188d5a250c7",
-   "downloadBytes": 15053
+   "downloadSha256": "f5f90f2563bf2bf5724e92b071e0c7546621439bb9638300675df270671671d3",
+   "downloadBytes": 15216
   },
   {
    "id": "tpl-shop-digital",
@@ -16414,8 +16414,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "c2d06931b21aab98856f7b26955dc08ded1fa221fba17c852c8f189c2debeab7",
-   "downloadBytes": 15626
+   "downloadSha256": "b041ecaebf762c666255abc6a22984f1951edbef59ea234e792efb5e6bc2af50",
+   "downloadBytes": 15778
   },
   {
    "id": "tpl-food-delivery",
@@ -16694,8 +16694,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "18ee9394222a8f5fa2722c101073d74df082c096f2e6ef8685b0003d6d1afeb1",
-   "downloadBytes": 15031
+   "downloadSha256": "57385940ecdafbbf5d953a23792edf6387f93285fe2f1659c8e2b04a06d17146",
+   "downloadBytes": 15177
   },
   {
    "id": "tpl-travel-camp",
@@ -16974,8 +16974,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "8e761494cda0a347bbf08b123f9a4d1a7e31e0e8a2bf1a61f4b70a8b71ab65fd",
-   "downloadBytes": 15031
+   "downloadSha256": "65801dd118f8b313101cc2b21ae28c0edfa03ec63e270d7ce29d37bef2cd3788",
+   "downloadBytes": 15183
   },
   {
    "id": "tpl-saas-analytics",
@@ -17256,8 +17256,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "809c495bbfe8afcaa8512e4985ad5ec387f4a81b044b6741a83c7f930c6d3bb1",
-   "downloadBytes": 15630
+   "downloadSha256": "b844c8cee5ebad4bbac4447df9581508089c872afbae3ee52ad24c59880bbc1d",
+   "downloadBytes": 15784
   },
   {
    "id": "tpl-agriculture",
@@ -17536,8 +17536,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "0f48b73fea42fda2ced5c20f3aa6d52e3bd11ca7ebd9de939a3fa4f953f3dfe2",
-   "downloadBytes": 15140
+   "downloadSha256": "33fe0153937b4cc3e5a9f757f7c58808d42caf81ac0964ac742bce2fe2efbb2b",
+   "downloadBytes": 15293
   },
   {
    "id": "tpl-auto-dealer-ev",
@@ -17816,8 +17816,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "a2aff36dea70438086aff72786d852e1c499dc745d16e94f70c7e91fb9e51420",
-   "downloadBytes": 15073
+   "downloadSha256": "6b51666dc45611cbeb593e59878c1dff45ff0b53aa14c84d31158a65bebebfcc",
+   "downloadBytes": 15225
   },
   {
    "id": "tpl-catering-delivery",
@@ -18096,8 +18096,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "4c7766d6d43ffa6cbe0c74567be8fdeb4ad6b64ba03a7b36d9a1bacb8705b64c",
-   "downloadBytes": 15100
+   "downloadSha256": "b046e78dd6f181fac5706910a5bb53514cf788ea918e4e2f21bdfbc290ea0977",
+   "downloadBytes": 15258
   },
   {
    "id": "tpl-childcare",
@@ -18376,8 +18376,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "f23bd5486d544004f93ef9f67105bf77aaaa93e25da2e58e42bf20d022bae7ee",
-   "downloadBytes": 15085
+   "downloadSha256": "5ac3891ecb48e251d070fb1db5741e962ad42ce360376bf729dc9f71021b769e",
+   "downloadBytes": 15247
   },
   {
    "id": "tpl-construction",
@@ -18656,8 +18656,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "8ac2062ed0237dc51141df66edcc1f015f1f006eaf68428c0d78a285e2d66450",
-   "downloadBytes": 15047
+   "downloadSha256": "8f498f7650f1d5a72008c4ace0721c761555e431c10ffa625bfe9fd58bd516b0",
+   "downloadBytes": 15201
   },
   {
    "id": "tpl-coworking",
@@ -18936,8 +18936,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "7999439cb0998c04d6de8ffc48d194edc6f764d544895f98ec6af94a5e32d86b",
-   "downloadBytes": 15088
+   "downloadSha256": "d7bc49c05ec5b700d4e6420e1fe0965dfac07e9ee04b538b046b7a55f289de3f",
+   "downloadBytes": 15245
   },
   {
    "id": "tpl-elder-care",
@@ -19216,8 +19216,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "1ed5e3efee70c2dc499db9ed656d54085e22ab1f3d03bf052bf73ce79ecab28c",
-   "downloadBytes": 15040
+   "downloadSha256": "b91aa6d58bd87743580862aae3a3459be51bac964f62a0bdc689903dacf49c09",
+   "downloadBytes": 15203
   },
   {
    "id": "tpl-exhibition",
@@ -19496,8 +19496,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "0655a792c7d7b72686263f7f62ced4617c45827208a133f05d9d8bc022cedd20",
-   "downloadBytes": 14965
+   "downloadSha256": "fb1063bafdf0814f5dd3ad7fda71c479bc73777ccfc953fc1ceaafd0bc3ba63d",
+   "downloadBytes": 15118
   },
   {
    "id": "tpl-fashion-magazine",
@@ -19776,8 +19776,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "c4018493f52c9c744a77bb9eeb1bfc2c614ff2556a21795b62d9c836f8602249",
-   "downloadBytes": 15064
+   "downloadSha256": "cc766c39096ed75fc5849dd698ce19bcf5f15e7778befedf9e5f6d9112c0088d",
+   "downloadBytes": 15215
   },
   {
    "id": "tpl-game-studio",
@@ -20056,8 +20056,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "8971d4397542fd0cf78532eb7f3c22ed8edc85ca22f84bac8d03cf9aef5fdb6f",
-   "downloadBytes": 15116
+   "downloadSha256": "d98e93e9d6b8354758ce69f752d2d093ecadfa7ccf01dad41e270cfe17d7b8ac",
+   "downloadBytes": 15267
   },
   {
    "id": "tpl-home-soft",
@@ -20336,8 +20336,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "be66c93b1557b0b7d5424b7111dab1edf3079bc0794a6f84e765ce04e00ec96b",
-   "downloadBytes": 14905
+   "downloadSha256": "744bc3c0d88a362f83dd9fa9e8fc77fd4aea10c78c4091d24e63a4e5ddac3c73",
+   "downloadBytes": 15052
   },
   {
    "id": "tpl-jobs-board",
@@ -20617,8 +20617,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "de53dde88c8beb3dc4129980860770e49f1880248c96c9aebb6cb53b2d2b89d9",
-   "downloadBytes": 15169
+   "downloadSha256": "849651057a3c2d4e63c7bc6749eacd87d86e2e79b01ce71fcc93e7df6587ffd7",
+   "downloadBytes": 15319
   },
   {
    "id": "tpl-knowledge-pay",
@@ -20897,8 +20897,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "a3d2227852923e5a935e64d6c17311c45c8cdea0ce6800a73fcf4b8a2eeafdc9",
-   "downloadBytes": 15087
+   "downloadSha256": "1c5d3be7235bede17cf216a4c0a041cc39f8e63b39c6c71feae0f122bd988034",
+   "downloadBytes": 15243
   },
   {
    "id": "tpl-local-life",
@@ -21178,8 +21178,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "ef7dc8e847c280345f4358e345d2f3efb858b8dcf687ef64b1f0156a3c85f437",
-   "downloadBytes": 15300
+   "downloadSha256": "6d7faf6255456cfd91a8405a81477f8783d908077ef79a5bb428bf769b8c3686",
+   "downloadBytes": 15461
   },
   {
    "id": "tpl-logistics",
@@ -21459,8 +21459,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "823558b5ac389cc361c340af0933fb4a442f9a83d8baf80d951398d21744fb90",
-   "downloadBytes": 15304
+   "downloadSha256": "aca3fb1201286ef4c1ff1b10bfa72bc933d8deb64cbc57799b87fbb5a150f69e",
+   "downloadBytes": 15453
   },
   {
    "id": "tpl-marketplace-used",
@@ -21741,8 +21741,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "6ecfb38beab1896e0f5e47423284aa7093cf03a36f2dd54a516e7e7dbd1c4e59",
-   "downloadBytes": 15750
+   "downloadSha256": "eff9f8d0a61983a8618315c397c022b908dff42d88e2bedad83307c823f489cc",
+   "downloadBytes": 15914
   },
   {
    "id": "tpl-music-artist",
@@ -22021,8 +22021,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "2877e8c2eb21d01cb11096f59b8467ab4cf951f196a17a4720299ab3e8962a3d",
-   "downloadBytes": 14990
+   "downloadSha256": "d01758968518973868bc356a57327697fd4c79fbed387ed8b3a9784919f803c4",
+   "downloadBytes": 15141
   },
   {
    "id": "tpl-photo-gallery",
@@ -22300,8 +22300,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "77e36456ff6475e621624f915a15c1b9c02cf5c6c22133297341b9422c75c434",
-   "downloadBytes": 14923
+   "downloadSha256": "4a854da7180f50df4f427e1e6675f14de8c9dd6ec9db3321e3d5a2611658142a",
+   "downloadBytes": 15071
   },
   {
    "id": "tpl-podcast",
@@ -22580,8 +22580,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "a851f17114a2a2498c84af37983d59882559dd7ccced887817e921052f4aa698",
-   "downloadBytes": 15033
+   "downloadSha256": "77edfdce85da08d9b30e78a1847f4b0e52f05d4f75a1801172b813e23fe120cf",
+   "downloadBytes": 15181
   },
   {
    "id": "tpl-sports-club",
@@ -22860,8 +22860,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "00aa9747ca629d968db41ac262545146d488f76f512635e062fb1fc0a2bf2943",
-   "downloadBytes": 15016
+   "downloadSha256": "42e4d138631e5329ff0faeab6d141027dd6cb606fd7dadc2052a4e5692199ee4",
+   "downloadBytes": 15169
   },
   {
    "id": "tpl-video-channel",
@@ -23140,8 +23140,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "e03f93fba9063ece3d8426f29608169446f805fe4b173a776490f3574d0cd611",
-   "downloadBytes": 15004
+   "downloadSha256": "61600ab63cb70b2bccc88452d944b79051b69ac0c27ecdcd23aa7846e2179ad2",
+   "downloadBytes": 15152
   },
   {
    "id": "tpl-auth-roles",
@@ -23418,8 +23418,8 @@
     "requiresServer": false,
     "browserTested": true
    },
-   "downloadSha256": "3e9ca4aa1414ff9731ba17cd8f0031b6cb8ba6e791ebc5e0e5211e5da0521378",
-   "downloadBytes": 15650
+   "downloadSha256": "3eda8497e8b174a8141c1690b53984ec0e2fbdee79f4ee9005bf2a1de39b4d21",
+   "downloadBytes": 15805
   }
  ],
  "designVersion": "2.2.0",

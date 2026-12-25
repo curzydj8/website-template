@@ -30,8 +30,8 @@ python3 server.py        # http://127.0.0.1:8899
 三层设计令牌/配置继承/依赖图环检）app/render.py（错误隔离/指纹缓存/组件构建/静态发布）。
 新 API：/api/health /api/selfcheck /api/tokens /api/config/resolved /api/deps /api/changes
 /api/audit /api/events /api/users /api/backup /api/components/<name>/build /api/pages/home/draft
-写操作需登录+CSRF（前端 csrf.js 自动带）；RBAC admin/editor/viewer。
-测试：python3 -m unittest discover -s tests -v（13 项）
+写操作需登录+CSRF（前端 csrf.js 自动带）；RBAC 七级注册分级（guest/user/member/contributor/editor/admin/super_admin，viewer 为旧版兼容）。
+测试：python3 -m unittest discover -s tests -v（25 项，2026-12-25 Batch2 后口径，以 tests/test_template.py 实际方法数为准）
 
 ## 用户注册分级（七级，纯免费）
 
@@ -44,16 +44,15 @@ python3 server.py        # http://127.0.0.1:8899
   这是静态导出前台（首页/列表/详情），由 `gh-pages` 分支经 GitHub Pages 发布。
   GitHub Pages 不能运行 Python 后端，所以后台 `/admin`、编辑器 `/editor`、
   SQLite 和 REST API 不在 Pages 上运行。
-- 自动测试（需启用一次）：仓库里备好了工作流模板
-  `docs/github-actions-test-and-pages.yml`。在 GitHub 网页打开仓库，
-  Add file -> Create new file，文件名填 `.github/workflows/test-and-pages.yml`，
-  把模板内容粘贴提交。之后每次 push 到 `main` 或提交 Pull Request，
-  Actions 会运行 `python3 -m unittest discover -s tests -v`（19 项）、备份恢复演练、
-  Docker build + 健康检查 + 默认 admin 强制改密断言，并重新发布 Pages 预览；
-  在仓库 **Actions** 页看结果，绿色对勾表示全部通过，也可手动 Run workflow。
-  （当前 API 凭证只有 repo 权限、没有 workflow 权限，所以这一步需在网页手动完成，
-  或给凭证加 workflow 权限后由脚本推送。）
-- 更新静态预览（未启用 Actions 时）：本地运行
+- 自动测试（CI 已启用）：`.github/workflows/test-and-pages.yml` 已在仓库中
+  并跑绿（`docs/github-actions-test-and-pages.yml` 为同内容副本）。每次 push
+  到 `main` 或提交 Pull Request，Actions 运行
+  `python3 -m unittest discover -s tests -v`（25 项，2026-12-25 Batch2 后口径）、
+  备份恢复演练、Docker build + 健康检查 + 默认 admin 强制改密断言、
+  `scripts/validate_templates.py` 与 `scripts/accept_templates.py` 模板验收；
+  在仓库 **Actions** 页看结果，也可手动 Run workflow。注意该工作流只跑
+  测试与验收，不发布 Pages 预览。
+- 更新静态预览：本地运行
   `BASE_URL=https://curzydj8.github.io/website-template python3 scripts/export_static.py`，
   把生成的 `dist/` 内容推到 `gh-pages` 分支根目录，Pages 会自动重新发布。
 - 本地完整测试（后台/编辑器/API）：克隆仓库后运行 `python3 server.py`，
@@ -69,6 +68,10 @@ python3 server.py        # http://127.0.0.1:8899
 - 在线预览（同义词搜索、多维筛选、收藏对比）：https://curzydj8.github.io/website-template/templates/
 - 每个模板为独立单文件 HTML，复制文件夹即可用；说明见 `templates/README.md`
 - 重新生成：`python3 scripts/build_templates.py`；验收：`python3 scripts/validate_templates.py`
+- 下载权限：纯开源免费，82 个 ZIP 为**免费直链下载**，游客无需登录即可下载。
+  权限矩阵中的 `template.download`（user+）/ `template.beta`（member+）只是
+  七级分级的规格标注，**不是服务端门控**，不拦截直链下载；分级只用于
+  收藏/评分/投稿/评论等站内互动与荣誉升级（见 docs/USER_ROLES.md）。
 
 <!-- delivery-labels -->
 ## 交付能力标注（每个模板如实标注，不夸大）

@@ -1,6 +1,14 @@
 # 升级报告 v3（按 ChatGPT 审查 12 阶段路线）
-日期 2026-12-25。零第三方依赖保留（Python 标准库 + SQLite）。测试 13/13 通过
-（`python3 -m unittest discover -s tests -v`）。性能基线（本机 20 次均值）：
+日期 2026-12-25。零第三方依赖保留（Python 标准库 + SQLite）。当时测试 13/13 通过
+（`python3 -m unittest discover -s tests -v`）。
+
+> 更新注（2026-12-25 Batch2 文档同步）：本报告为 v3 升级当时快照，下表 13 项与
+> 「备份恢复手动/无 CI/三角色 RBAC」等口径已被后续轮次 supersede——现行测试
+> 25 项（Batch2 后口径，以 tests/test_template.py 实际方法数为准）；
+> RBAC 已扩为七级注册分级；评论 API、账号自助导出/删除已落地；Batch1 已落地
+> 默认 admin 强制改密、备份恢复脚本+迁移前自动备份、Docker/compose、CI 已启用
+> 并跑绿、每模板 delivery 交付标注、ZIP SHA256 校验清单。现行口径见
+> docs/ROADMAP_16_STAGES.md、docs/SPEC_15.md、docs/API.md。性能基线（本机 20 次均值）：
 `/` 11.1ms、`/api/settings` 1.7ms、`/api/impact` 1.9ms、`/api/selfcheck` 2.2ms。
 
 | 阶段 | 内容 | 完成度 | 证据/说明 |
@@ -15,8 +23,8 @@
 |7 缓存增量|渲染指纹、ETag、缓存表|🟡|输入版本指纹 render_cache，X-Cache HIT/MISS，304；⚠️ 全页级，未做到区块级增量|
 |8 组件独立构建|manifest+哈希+原子替换|🟡|components/button,hero；bundle.json os.replace 原子；⚠️ 标准库受限构建（打包校验，非 JS/CSS 编译优化），构建产物未接入前台渲染管线|
 |9 静态发布|Release Manifest、原子发布、sitemap/robots/404|✅|releases/<时间戳>/+current 链接、dist 原子替换、manifest 锁输入版本与文件哈希|
-|10 安全|CSRF、登录限流、RBAC、审计、备份|🟡|双提交 CSRF（写操作 403 实测）、5分钟10次限流、admin/editor/viewer 角色权限、audit_logs、backup zip；⚠️ 无 HTTPS（需反代）、备份恢复无一键接口（手动解压覆盖）、SVG 仅拒 script|
-|11 测试|unittest 分层、自检、性能基线|🟡|13 测试（domain 单测+HTTP 集成）；/api/selfcheck；基线见上；⚠️ 无故障注入/持续回归 CI|
+|10 安全|CSRF、登录限流、RBAC、审计、备份|🟡|双提交 CSRF（写操作 403 实测）、5分钟10次限流、admin/editor/viewer 角色权限（现七级，见更新注）、audit_logs、backup zip；⚠️ 无 HTTPS（需反代）、当时备份恢复无一键接口（现已有 backup/restore 脚本，见更新注）、SVG 仅拒 script|
+|11 测试|unittest 分层、自检、性能基线|🟡|当时 13 测试（domain 单测+HTTP 集成，现 25 项见更新注）；/api/selfcheck；基线见上；⚠️ 当时无故障注入/持续回归 CI（CI 现已启用，见更新注）|
 
 ## 四类变更分离
 A 配置（设置/令牌/配置层）→ 即时生效不编译；B 页面渲染（页面 JSON/文章）→ 只影响相关页；
@@ -32,4 +40,4 @@ C 组件构建（manifest/模板）→ bundle 哈希，不自动发布；D 静�
 
 ## 已知风险
 默认密码 admin123 上线必改；单机 SQLite 不适合高并发；http.server 非生产级服务器；
-组件构建产物未接渲染；备份恢复手动；无多站点/多语言/搜索。
+组件构建产物未接渲染；备份恢复当时手动（现已有脚本+CI 演练，见更新注）；无多站点/多语言/搜索。

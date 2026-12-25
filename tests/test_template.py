@@ -49,6 +49,17 @@ def req(method, path, body=None, cookie='', csrf=None):
         try: return e.code, json.loads(raw or b'{}'), e.headers
         except Exception: return e.code, {'raw': raw.decode('utf-8', 'ignore')}, e.headers
 
+def login_as(name, pw):
+    code, b, h = req('POST', '/api/login', {'name': name, 'password': pw})
+    assert code == 200, (name, b)
+    cookie = h.get('Set-Cookie').split(';')[0]
+    _, b, _ = req('GET', '/api/csrf', cookie=cookie)
+    return cookie + '; csrf=' + b['csrf'], b['csrf']
+
+def upsert_user(admin_cookie, admin_csrf, name, pw, role):
+    code, b, _ = req('POST', '/api/users', {'name': name, 'password': pw, 'role': role}, admin_cookie, admin_csrf)
+    assert code == 200, (name, b)
+
 class TestHTTP(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -62,7 +73,7 @@ class TestHTTP(unittest.TestCase):
         _, b, h = req('GET', '/api/csrf', cookie=cls.cookie)
         cls.csrf = b['csrf']; cls.cookie += '; csrf=' + cls.csrf
         # 未改密不能进后台: 先改密, 之后 admin cookie 才可用于写操作
-        code, b, _ = req('POST', '/api/password', {'password': 'admin-pass-2026'}, cls.cookie, cls.csrf)
+        code, b, _ = req('POST', '/api/password', {'oldPassword': 'admin123', 'password': 'admin-pass-2026'}, cls.cookie, cls.csrf)
         assert code == 200 and b['mustChangePassword'] is False, b
     @classmethod
     def tearDownClass(cls): cls.srv.shutdown()
@@ -192,6 +203,115 @@ class TestHTTP(unittest.TestCase):
         self.assertEqual(req('POST', '/api/me/delete', {'password': 'pass1234'}, uc, ucsrf)[0], 200)
         self.assertEqual(req('POST', '/api/login', {'name': 'commenter', 'password': 'pass1234'})[0], 401)
 
+
+    # ---------- 安全审计修复 ----------
+    def test_sec1_admin_cannot_demote_or_reset_super(self):
+        upsert_user(self.cookie, self.csrf, 'secadmin', 'sec-admin-123', 'admin')
+        ac, acsrf = login_as('secadmin', 'sec-admin-123')
+        # 普通 admin 降级 super_admin(admin 账号) -> 403; 换角色同样 403(upsert 同时重置密码)
+        self.assertEqual(req('POST', '/api/users', {'name': 'admin', 'password': 'hacked123', 'role': 'editor'}, ac, acsrf)[0], 403)
+        self.assertEqual(req('POST', '/api/users', {'name': 'admin', 'password': 'hacked123', 'role': 'user'}, ac, acsrf)[0], 403)
+        users = {u['name']: u for u in req('GET', '/api/users', cookie=self.cookie)[1]}
+        self.assertEqual(users['admin']['role'], 'super_admin')
+        # 密码未被重置: 原密码可登录, 攻击者密码不可
+        self.assertEqual(req('POST', '/api/login', {'name': 'admin', 'password': 'admin-pass-2026'})[0], 200)
+        self.assertEqual(req('POST', '/api/login', {'name': 'admin', 'password': 'hacked123'})[0], 401)
+        # 普通 admin 管普通用户不受影响; 授予保护保留(admin 不能授予 admin/super)
+        self.assertEqual(req('POST', '/api/users', {'name': 'secplain', 'password': 'pass1234', 'role': 'user'}, ac, acsrf)[0], 200)
+        self.assertEqual(req('POST', '/api/users', {'name': 'secplain', 'password': 'pass1234', 'role': 'admin'}, ac, acsrf)[0], 403)
+        # 另一个 super_admin 同样受保护; super 本人可降级(非最后一个, 不被最后保护误拦)
+        upsert_user(self.cookie, self.csrf, 'secsuper2', 'sec-super-123', 'super_admin')
+        self.assertEqual(req('POST', '/api/users', {'name': 'secsuper2', 'password': 'hacked123', 'role': 'editor'}, ac, acsrf)[0], 403)
+        self.assertEqual(req('POST', '/api/users', {'name': 'secsuper2', 'password': 'sec-super-123', 'role': 'editor'}, self.cookie, self.csrf)[0], 200)
+
+    def test_sec2_audit_endpoints_require_editor(self):
+        upsert_user(self.cookie, self.csrf, 'seceditor', 'sec-editor-123', 'editor')
+        upsert_user(self.cookie, self.csrf, 'secuser', 'sec-user-123', 'user')
+        ec, ecsrf = login_as('seceditor', 'sec-editor-123')
+        uc, _ = login_as('secuser', 'sec-user-123')
+        for path in ('/api/audit', '/api/events', '/api/changes', '/api/versions', '/api/pages/home/draft', '/api/cache'):
+            self.assertEqual(req('GET', path, cookie=uc)[0], 403, path)   # 普通用户无 audit.read
+            self.assertEqual(req('GET', path)[0], 401, path)              # 匿名
+            self.assertEqual(req('GET', path, cookie=ec)[0], 200, path)   # editor 有 audit.read
+        # ?all=1 含草稿限 editor+; 普通用户/匿名不带 all 只能看已发布
+        code, b, _ = req('POST', '/api/posts', {'title': 'sec草稿文', 'body': 'x', 'status': 'draft'}, ec, ecsrf)
+        self.assertEqual(code, 200)
+        self.assertEqual(req('GET', '/api/posts?all=1', cookie=uc)[0], 403)
+        self.assertEqual(req('GET', '/api/posts?all=1')[0], 401)
+        self.assertIn('sec草稿文', [p['title'] for p in req('GET', '/api/posts?all=1', cookie=ec)[1]])
+        self.assertNotIn('sec草稿文', [p['title'] for p in req('GET', '/api/posts', cookie=uc)[1]])
+        self.assertNotIn('sec草稿文', [p['title'] for p in req('GET', '/api/posts')[1]])
+
+    def test_sec2_delete_requires_admin(self):
+        upsert_user(self.cookie, self.csrf, 'secdelitor', 'sec-editor-123', 'editor')
+        upsert_user(self.cookie, self.csrf, 'secdeladmin', 'sec-admin-123', 'admin')
+        ec, ecsrf = login_as('secdelitor', 'sec-editor-123')
+        ac, acsrf = login_as('secdeladmin', 'sec-admin-123')
+        _, b, _ = req('POST', '/api/posts', {'title': 'sec待删文', 'body': 'x'}, self.cookie, self.csrf)
+        pid = b['id']
+        # 矩阵 content.delete 仅 admin+: editor 删除文章/版本一律 403, 文章仍在
+        self.assertEqual(req('DELETE', f'/api/posts/{pid}', None, ec, ecsrf)[0], 403)
+        self.assertEqual(req('DELETE', '/api/versions/999999', None, ec, ecsrf)[0], 403)
+        self.assertEqual(req('GET', f'/api/posts/{pid}')[0], 200)
+        self.assertEqual(req('DELETE', f'/api/posts/{pid}', None, ac, acsrf)[0], 200)
+        self.assertEqual(req('GET', f'/api/posts/{pid}')[0], 404)
+
+    def test_sec3_unfavorite_deducts_and_demotes(self):
+        upsert_user(self.cookie, self.csrf, 'favuser', 'fav-pass-123', 'user')
+        uc, ucsrf = login_as('favuser', 'fav-pass-123')
+        def set_points(n):
+            c = db(); c.execute('update users set points=? where name=?', (n, 'favuser')); c.commit(); c.close()
+        set_points(98)
+        code, b, _ = req('POST', '/api/favorites', {'slug': 'sec-fav'}, uc, ucsrf)
+        self.assertEqual((b['points'], b['promoted']), (100, 'member'))
+        self.assertEqual(req('GET', '/api/me', cookie=uc)[1]['role'], 'member')
+        # 取消收藏扣回 +2 且跌破 100 降回 user; 再循环一轮净收益为 0(刷不了分)
+        code, b, _ = req('POST', '/api/favorites', {'slug': 'sec-fav'}, uc, ucsrf)
+        self.assertEqual((b['favorited'], b['points'], b['demoted']), (False, 98, 'user'))
+        self.assertEqual(req('GET', '/api/me', cookie=uc)[1]['role'], 'user')
+        req('POST', '/api/favorites', {'slug': 'sec-fav'}, uc, ucsrf)
+        code, b, _ = req('POST', '/api/favorites', {'slug': 'sec-fav'}, uc, ucsrf)
+        self.assertEqual(b['points'], 98)
+        # 扣回不低于 0
+        req('POST', '/api/favorites', {'slug': 'sec-fav2'}, uc, ucsrf)  # 100 -> member
+        set_points(1)
+        code, b, _ = req('POST', '/api/favorites', {'slug': 'sec-fav2'}, uc, ucsrf)
+        self.assertEqual((b['points'], b['demoted']), (0, 'user'))
+        # 评分仍只首次加分
+        self.assertEqual(req('POST', '/api/ratings', {'slug': 'sec-fav', 'score': 5}, uc, ucsrf)[1]['points'], 5)
+        self.assertEqual(req('POST', '/api/ratings', {'slug': 'sec-fav', 'score': 4}, uc, ucsrf)[1]['points'], 5)
+
+    def test_sec4_seed_super_only_on_first_creation(self):
+        import subprocess, sqlite3
+        tmp = tempfile.mkdtemp(); dbpath = os.path.join(tmp, 'seed.db')
+        env = {k: v for k, v in os.environ.items() if k != 'ADMIN_PASSWORD'}
+        env.update(SITE_DB=dbpath, SITE_BACKUP_DIR=os.path.join(tmp, 'backups'))
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        script = ("from app.db import seed, db; seed(); c = db();"
+                  "print(tuple(c.execute(\"select role,must_change_password from users where name='admin'\").fetchone())); c.close()")
+        r = subprocess.run([sys.executable, '-c', script], cwd=root, env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("('super_admin', 1)", r.stdout)  # 首次种子创建即 super_admin
+        c = sqlite3.connect(dbpath); c.execute("update users set role='admin' where name='admin'"); c.commit(); c.close()
+        r = subprocess.run([sys.executable, '-c', script], cwd=root, env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("('admin', 1)", r.stdout)  # 已存在不强制升回, 重启不还原降级
+
+    def test_sec5_password_old_verify_and_revoke_sessions(self):
+        upsert_user(self.cookie, self.csrf, 'pwuser', 'old-pass-123', 'user')
+        s1, csrf1 = login_as('pwuser', 'old-pass-123')
+        s2, _ = login_as('pwuser', 'old-pass-123')
+        self.assertEqual(req('POST', '/api/password', {'oldPassword': 'wrong123', 'password': 'new-pass-456'}, s1, csrf1)[0], 401)
+        self.assertEqual(req('POST', '/api/password', {'password': 'new-pass-456'}, s1, csrf1)[0], 401)  # 缺旧密码
+        self.assertEqual(req('POST', '/api/password', {'oldPassword': 'old-pass-123', 'password': 'weak'}, s1, csrf1)[0], 400)
+        self.assertEqual(req('POST', '/api/password', {'oldPassword': 'old-pass-123', 'password': 'admin123'}, s1, csrf1)[0], 400)
+        code, b, _ = req('POST', '/api/password', {'oldPassword': 'old-pass-123', 'password': 'new-pass-456'}, s1, csrf1)
+        self.assertEqual(code, 200); self.assertGreaterEqual(b['revokedSessions'], 1)
+        self.assertIsNone(req('GET', '/api/me', cookie=s2)[1]['user'])       # 其他 session 已吊销
+        self.assertEqual(req('GET', '/api/me', cookie=s1)[1]['user'], 'pwuser')  # 当前 session 保留
+        self.assertEqual(req('POST', '/api/login', {'name': 'pwuser', 'password': 'old-pass-123'})[0], 401)
+        login_as('pwuser', 'new-pass-456')
+
     # ---------- Batch1: 强制改密 / 备份恢复 / 迁移前备份 ----------
     def test_batch1_must_change_password_gate(self):
         req('POST', '/api/users', {'name': 'gateuser', 'password': 'temp1234', 'role': 'editor',
@@ -215,10 +335,11 @@ class TestHTTP(unittest.TestCase):
             opener.open(r); self.fail('/admin 未改密应重定向')
         except urllib.error.HTTPError as e:
             self.assertEqual(e.code, 302); self.assertEqual(e.headers.get('Location'), '/change-password')
-        # 改成默认密码/弱密码被拒; 合规新密码放行
-        self.assertEqual(req('POST', '/api/password', {'password': 'admin123'}, gc, gcsrf)[0], 400)
-        self.assertEqual(req('POST', '/api/password', {'password': 'weak'}, gc, gcsrf)[0], 400)
-        code, b, _ = req('POST', '/api/password', {'password': 'gate-pass-123'}, gc, gcsrf)
+        # 旧密码不对 401; 改成默认密码/弱密码被拒; 合规新密码放行
+        self.assertEqual(req('POST', '/api/password', {'oldPassword': 'wrong123', 'password': 'gate-pass-123'}, gc, gcsrf)[0], 401)
+        self.assertEqual(req('POST', '/api/password', {'oldPassword': 'temp1234', 'password': 'admin123'}, gc, gcsrf)[0], 400)
+        self.assertEqual(req('POST', '/api/password', {'oldPassword': 'temp1234', 'password': 'weak'}, gc, gcsrf)[0], 400)
+        code, b, _ = req('POST', '/api/password', {'oldPassword': 'temp1234', 'password': 'gate-pass-123'}, gc, gcsrf)
         self.assertEqual((code, b['mustChangePassword']), (200, False))
         self.assertFalse(req('GET', '/api/me', cookie=gc)[1]['mustChangePassword'])
         code, _, _ = req('POST', '/api/posts', {'title': '改密后文章', 'body': 'y'}, gc, gcsrf)

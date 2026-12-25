@@ -122,7 +122,7 @@
       - 密码哈希
       - session
       - CSRF
-      - RBAC
+      - RBAC（七级 guest/user/member/contributor/editor/admin/super_admin；template.download/beta 为规格标注，ZIP 免费直链非服务端门控）
     - business
       - 状态流转
       - 校验
@@ -153,7 +153,7 @@
   - admin
     - users
       - 账号
-      - 角色
+      - 角色（七级注册分级）
       - 权限
     - content
       - 编辑

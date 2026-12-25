@@ -172,7 +172,9 @@ def seed():
         # 未设 ADMIN_PASSWORD 而用默认密码建号 -> 首次登录强制改密, 未改不能进后台
         env_pw = os.environ.get('ADMIN_PASSWORD')
         salt, h = hashpw(env_pw or DEFAULT_ADMIN_PASSWORD)
-        c.execute("insert into users(name,salt,hash,role,must_change_password) values('admin',?,?,'admin',?)",
+        # 首次种子创建即 super_admin(保留全权); 已存在的 admin 账号角色以库中为准,
+        # seed 重跑绝不强制升回 super_admin(否则超管降级 admin 后重启即被还原)
+        c.execute("insert into users(name,salt,hash,role,must_change_password) values('admin',?,?,'super_admin',?)",
                   (salt, h, 0 if env_pw else 1))
     # 已有库升级: admin 密码仍为默认 admin123 的, 同样置强制改密(改掉后自动清零, 不会反复标记)
     r = c.execute("select salt,hash,must_change_password from users where name='admin'").fetchone()
@@ -181,8 +183,6 @@ def seed():
     c.execute('delete from role_permissions')  # PERMISSIONS 为权威矩阵, 同步清理旧权限
     for role, perms in PERMISSIONS.items():
         for p in perms: c.execute('insert or ignore into role_permissions values(?,?)', (role, p))
-    # 旧版默认 admin 账号升为 super_admin(保留全权), 新建 admin 为受限管理员
-    c.execute("update users set role='super_admin' where name='admin' and role='admin'")
     if not c.execute("select 1 from settings where k='site'").fetchone():
         c.execute("insert into settings(k,v,version) values('site',?,1)", (json.dumps(DEFAULT_SITE, ensure_ascii=False),))
         c.execute("insert into pages(slug,title,schema,updated,schema_version,document_version) values('home','首页',?,datetime('now'),1,1)",

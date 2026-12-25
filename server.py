@@ -85,6 +85,16 @@ class H(BaseHTTPRequestHandler):
             c.execute("update users set role='member' where name=?", (name,)); promoted = 'member'
         audit(c, name, 'points.award', why, f'+{pts} total={row["points"]}' + (f' promoted={promoted}' if promoted else ''))
         return row['points'], promoted
+    def deduct(self, c, name, pts, why):
+        # 扣回已奖励积分(防收藏/取消收藏循环刷分): 不低于 0;
+        # member 且积分跌破门槛降回 user(人工授予的 member 无法与积分升级区分, 同样降级)
+        c.execute('update users set points=max(coalesce(points,0)-?,0) where name=?', (pts, name))
+        row = c.execute('select role,points from users where name=?', (name,)).fetchone()
+        demoted = None
+        if row['role'] == 'member' and row['points'] < MEMBER_POINTS:
+            c.execute("update users set role='user' where name=?", (name,)); demoted = 'user'
+        audit(c, name, 'points.deduct', why, f'-{pts} total={row["points"]}' + (f' demoted={demoted}' if demoted else ''))
+        return row['points'], demoted
 
     # ---------- GET ----------
     def do_GET(self):
@@ -155,7 +165,7 @@ class H(BaseHTTPRequestHandler):
                 rows = [dict(r) for r in c.execute('select * from submissions where user=? order by id desc', (u['name'],))]
             return self.sendj(rows)
         if p.startswith('/api/pages/') and p.endswith('/draft'):
-            if not self.require(c, 'content.read'): return
+            if not self.require(c, 'audit.read'): return
             slug = p.split('/')[-2]
             r = c.execute('select * from drafts where slug=?', (slug,)).fetchone()
             return self.sendj({'draft': json.loads(r['schema']) if r else None, 'updated': r['updated'] if r else None})
@@ -167,7 +177,8 @@ class H(BaseHTTPRequestHandler):
             pg['_meta'] = {'schemaVersion': r['schema_version'], 'documentVersion': r['document_version']}
             return self.sendj(pg)
         if p == '/api/posts':
-            if q.get('all') and self.user_row(c):
+            if q.get('all'):  # 含草稿的全量列表限 editor+(content.update); 普通用户/匿名只能看已发布(不带 all)
+                if not self.require(c, 'content.update'): return
                 return self.sendj([dict(r) for r in c.execute('select * from posts order by id desc')])
             return self.sendj(published_posts(c))
         if p.startswith('/api/posts/'):
@@ -179,22 +190,23 @@ class H(BaseHTTPRequestHandler):
             edges = build_graph(c)
             return self.sendj({'edges': [{'src': s, 'dst': d, 'type': t} for s, d, t in edges], 'cycle': find_cycle(edges)})
         if p == '/api/events':
-            if not self.require(c, 'content.read'): return
+            if not self.require(c, 'audit.read'): return
             return self.sendj([dict(r) for r in c.execute('select * from outbox_events order by id desc limit 100')])
         if p == '/api/audit':
-            if not self.require(c, 'content.read'): return
+            if not self.require(c, 'audit.read'): return
             return self.sendj([dict(r) for r in c.execute('select * from audit_logs order by id desc limit 100')])
         if p == '/api/changes':
-            if not self.require(c, 'content.read'): return
+            if not self.require(c, 'audit.read'): return
             return self.sendj([dict(r) for r in c.execute('select * from change_records order by id desc limit 100')])
         if p == '/api/users':
             if not self.require(c, 'user.manage'): return
             return self.sendj([dict(r) for r in c.execute(
                 'select name,email,role,status,points,created_at,last_login_at from users order by name')])
         if p == '/api/versions':
-            if not self.require(c, 'content.read'): return
+            if not self.require(c, 'audit.read'): return
             return self.sendj([dict(r) for r in c.execute('select id,note,created from versions order by id desc')])
-        if p == '/api/cache':
+        if p == '/api/cache':  # 运维信息, public/ 无调用方, 限 editor+(audit.read)
+            if not self.require(c, 'audit.read'): return
             return self.sendj([dict(r) for r in c.execute('select key,fingerprint,created from render_cache')])
         if p == '/':
             html_out, fp, hit = render_cached(c, 'home')
@@ -395,14 +407,20 @@ class H(BaseHTTPRequestHandler):
                 return self.sendj({'ok': True}, headers={'Set-Cookie': 'session=; HttpOnly; Path=/; Max-Age=0'})
             if p == '/api/password':
                 d = self.body(); pw = str(d.get('password', ''))
+                old = str(d.get('oldPassword') or d.get('currentPassword') or d.get('old_password') or '')
+                row = c.execute('select salt,hash from users where name=?', (u['name'],)).fetchone()
+                if not row or not old or hashpw(old, row['salt'])[1] != row['hash']:
+                    return self.sendj({'error': '旧密码不正确'}, 401)
                 if pw == DEFAULT_ADMIN_PASSWORD:
                     return self.sendj({'error': '不能使用默认密码，请设置新密码'}, 400)
                 if len(pw) < 8 or not re.search(r'[A-Za-z]', pw) or not re.search(r'\d', pw):
-                    return self.sendj({'error': '密码需至少8位且含字母和数字'}, 400)
+                    return self.sendj({'error': '密码需至少8位且含字母和数字'}, 400)  # 与注册同规则
                 salt, h = hashpw(pw)
                 c.execute('update users set salt=?,hash=?,must_change_password=0 where name=?', (salt, h, u['name']))
-                audit(c, u['name'], 'password.change', u['name']); c.commit()
-                return self.sendj({'ok': True, 'mustChangePassword': False})
+                # 吊销其他 session(保留当前), 防被盗 session 在改密后继续有效
+                cur = c.execute('delete from sessions where name=? and token!=?', (u['name'], self.cookie('session') or ''))
+                audit(c, u['name'], 'password.change', u['name'], f'revokedSessions={cur.rowcount}'); c.commit()
+                return self.sendj({'ok': True, 'mustChangePassword': False, 'revokedSessions': cur.rowcount})
             if p == '/api/users':
                 if not self.can(c, 'user.manage'): return self.sendj({'error': 'forbidden'}, 403)
                 d = self.body()
@@ -413,6 +431,9 @@ class H(BaseHTTPRequestHandler):
                 if d['name'] == u['name'] and d['role'] != u['role']:
                     return self.sendj({'error': '不能修改自己的角色'}, 400)
                 existing = c.execute('select role from users where name=?', (d['name'],)).fetchone()
+                if existing and existing['role'] == 'super_admin' and u['role'] != 'super_admin':
+                    # upsert 同时改角色与重置密码: 普通 admin 对现有 super_admin 一律拒绝(防降级+防重置密码接管)
+                    return self.sendj({'error': '只有超级管理员可修改超级管理员账号'}, 403)
                 if existing and existing['role'] == 'super_admin' and d['role'] != 'super_admin':
                     n = c.execute("select count(*) from users where role='super_admin'").fetchone()[0]
                     if n <= 1: return self.sendj({'error': '不能降级最后一个超级管理员'}, 400)
@@ -459,8 +480,9 @@ class H(BaseHTTPRequestHandler):
                 d = self.body(); slug = str(d.get('slug', ''))[:80]
                 if not slug: return self.sendj({'error': 'slug required'}, 400)
                 if c.execute('select 1 from favorites where user=? and slug=?', (u['name'], slug)).fetchone():
-                    c.execute('delete from favorites where user=? and slug=?', (u['name'], slug)); c.commit()
-                    return self.sendj({'ok': True, 'favorited': False})
+                    c.execute('delete from favorites where user=? and slug=?', (u['name'], slug))
+                    pts, dem = self.deduct(c, u['name'], POINTS['favorite'], f'unfavorite:{slug}'); c.commit()
+                    return self.sendj({'ok': True, 'favorited': False, 'points': pts, 'demoted': dem})
                 c.execute("insert into favorites values(?,?,datetime('now'))", (u['name'], slug))
                 pts, prom = self.award(c, u['name'], POINTS['favorite'], f'favorite:{slug}'); c.commit()
                 return self.sendj({'ok': True, 'favorited': True, 'points': pts, 'promoted': prom})
@@ -601,7 +623,7 @@ class H(BaseHTTPRequestHandler):
     def do_DELETE(self):
         p = urlparse(self.path).path; c = db()
         try:
-            u = self.guard_write(c, 'content.update')
+            u = self.guard_write(c, 'content.delete')  # 与权限矩阵一致: 删除仅 admin+
             if not u: return
             if p.startswith('/api/posts/'):
                 c.execute('delete from posts where id=?', (p.split('/')[-1],))
