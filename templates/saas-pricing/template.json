@@ -5,7 +5,7 @@
  "brand": "云启定价",
  "tagline": "按需付费，透明无坑",
  "description": "月付年付灵活切换，随时升降级。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -229,5 +229,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "pricing",
+  "styleName": "定价页·对比突出",
+  "palette": {
+   "bg": "#eef4ff",
+   "ink": "#0f1e3d",
+   "accent": "#2563eb",
+   "accent2": "#c7dbff"
+  },
+  "font": "sans",
+  "radius": 20,
+  "glyph": "¥",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/saas-pricing.zip",
+ "thumbnail": "thumbs/saas-pricing.svg",
+ "screenshot": "thumbs/saas-pricing.png"
 }
