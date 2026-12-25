@@ -1,0 +1,54 @@
+{
+ "id": "tpl-estate-agency",
+ "slug": "estate-agency",
+ "name": "房产中介",
+ "brand": "安屿地产",
+ "tagline": "找房，先看清再决定",
+ "description": "真房源、实拍图与成交价透明查询。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "房产",
+  "tertiary": "房产中介"
+ },
+ "style": "Bento Grid",
+ "layout": 5,
+ "accent": "#96660f",
+ "tags": [
+  "房产",
+  "房产中介",
+  "行业服务站",
+  "真房源核验",
+  "成交价查询",
+  "带看预约"
+ ],
+ "features": [
+  "真房源核验",
+  "成交价查询",
+  "带看预约",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 93,
+  "qualityGrade": "A",
+  "complexity": "Medium"
+ },
+ "preview": "estate-agency/index.html",
+ "metaFile": "estate-agency/template.json",
+ "updatedAt": "2026-12-25"
+}
