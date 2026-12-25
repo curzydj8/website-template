@@ -1,0 +1,54 @@
+{
+ "id": "tpl-portfolio-designer",
+ "slug": "portfolio-designer",
+ "name": "设计师作品集",
+ "brand": "方圆工作室",
+ "tagline": "品牌与界面，一次做对",
+ "description": "独立设计工作室，专注品牌识别与数字产品界面。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "个人作品集",
+  "secondary": "作品集",
+  "tertiary": "设计师作品集"
+ },
+ "style": "深色 Dark",
+ "layout": 2,
+ "accent": "#d8ff3e",
+ "tags": [
+  "作品集",
+  "设计师作品集",
+  "个人作品集",
+  "品牌识别",
+  "界面设计",
+  "设计系统"
+ ],
+ "features": [
+  "品牌识别",
+  "界面设计",
+  "设计系统",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 91,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "portfolio-designer/index.html",
+ "metaFile": "portfolio-designer/template.json",
+ "updatedAt": "2026-12-25"
+}
