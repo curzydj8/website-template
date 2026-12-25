@@ -65,6 +65,14 @@ class TestHTTP(unittest.TestCase):
     def test_health_selfcheck(self):
         self.assertEqual(req('GET', '/api/health')[1]['migrations'], [1, 2, 3, 4])
         self.assertTrue(req('GET', '/api/selfcheck')[1]['ok'])
+    def test_security_headers_and_privacy(self):
+        _, _, h = req('GET', '/api/health')
+        self.assertIn("default-src 'self'", h.get('Content-Security-Policy'))
+        self.assertEqual(h.get('X-Content-Type-Options'), 'nosniff')
+        self.assertEqual(h.get('X-Frame-Options'), 'DENY')
+        import urllib.request as u
+        html = u.urlopen(BASE + '/privacy').read().decode()
+        self.assertIn('隐私说明', html)
     def test_csrf_required(self):
         code, _, _ = req('PUT', '/api/settings', {}, cookie=self.cookie)  # no csrf header
         self.assertEqual(code, 403)

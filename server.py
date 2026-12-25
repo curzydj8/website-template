@@ -14,6 +14,16 @@ MAXUP = 5 * 1024 * 1024; IMGEXT = {'.png', '.jpg', '.jpeg', '.gif', '.webp', '.s
 
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
+    def send_response(self, code, message=None):
+        super().send_response(code, message)
+        # 安全响应头(规范 P13/安全): CSP 允许内联脚本样式(零依赖单文件定位), 其余收紧
+        self.send_header('Content-Security-Policy',
+            "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+            "img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('X-Frame-Options', 'DENY')
+        self.send_header('Referrer-Policy', 'same-origin')
+        self.send_header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
     # ---------- helpers ----------
     def sendj(self, o, code=200, headers=None):
         d = json.dumps(o, ensure_ascii=False).encode()
@@ -187,6 +197,7 @@ class H(BaseHTTPRequestHandler):
             return self.sendhtml('User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n')
         if p == '/login': return self.sendf(os.path.join(ROOT, 'public', 'login.html'))
         if p == '/roles': return self.sendf(os.path.join(ROOT, 'public', 'roles.html'))
+        if p == '/privacy': return self.sendf(os.path.join(ROOT, 'public', 'privacy.html'))
         if p in ('/admin', '/editor'):
             u = self.user_row(c)
             if not u:

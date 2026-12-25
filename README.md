@@ -34,7 +34,7 @@ python3 server.py        # http://127.0.0.1:8899
 ## 用户注册分级（七级，纯免费）
 
 游客 → 注册用户 → 活跃会员（积分≥100 自动）→ 贡献者（投稿审核通过）→ 编辑 → 管理员 → 超级管理员。
-演示页 `/roles`，规格 [docs/USER_ROLES.md](docs/USER_ROLES.md)；16 阶段路线图对照 [docs/ROADMAP_16_STAGES.md](docs/ROADMAP_16_STAGES.md)。
+演示页 `/roles`，规格 [docs/USER_ROLES.md](docs/USER_ROLES.md)；16 阶段路线图对照 [docs/ROADMAP_16_STAGES.md](docs/ROADMAP_16_STAGES.md)；15 方面规范 [docs/SPEC_15.md](docs/SPEC_15.md)；API [docs/API.md](docs/API.md)；PRD [docs/PRD.md](docs/PRD.md)；隐私页 `/privacy`。
 
 ## 在 GitHub 上测试
 

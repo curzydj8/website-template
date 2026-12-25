@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 15 方面规范对照补齐
+
+- 全站安全响应头（CSP/nosniff/X-Frame/Referrer/Permissions-Policy）、/privacy 隐私页。
+- docs/SPEC_15.md 逐项对照、docs/API.md、docs/PRD.md。
+
 ## 2026-12-25 用户注册分级 + 16 阶段路线图
 
 - 七级注册分级（guest/user/member/contributor/editor/admin/super_admin）：注册 API、积分升级、投稿审核、停用踢 session、后台用户管理、/roles 演示页；规格 docs/USER_ROLES.md（三家 API 咨询综合：Astra/AMD/Gemini）。
