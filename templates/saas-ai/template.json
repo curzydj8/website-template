@@ -5,7 +5,7 @@
  "brand": "智答 AI",
  "tagline": "客服答得快，客户更满意",
  "description": "接入知识库的智能客服，准确率可查。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -229,5 +229,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "ai-chat",
+  "styleName": "AI对话·深色气泡",
+  "palette": {
+   "bg": "#0b1020",
+   "ink": "#e8ecff",
+   "accent": "#38bdf8",
+   "accent2": "#1b2447"
+  },
+  "font": "sans",
+  "radius": 22,
+  "glyph": "智",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/saas-ai.zip",
+ "thumbnail": "thumbs/saas-ai.svg",
+ "screenshot": "thumbs/saas-ai.png"
 }
