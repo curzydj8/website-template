@@ -5,7 +5,7 @@
  "brand": "花间集",
  "tagline": "把状态，养回来",
  "description": "皮肤管理、美甲与造型预约。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "杂志 Editorial",
  "layout": 4,
- "accent": "#c2417a",
+ "accent": "#db2777",
  "tags": [
   "健身美容",
   "美容沙龙",
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "beauty",
+  "styleName": "美妆柔粉·花瓣",
+  "palette": {
+   "bg": "#fdf4f6",
+   "ink": "#3d2430",
+   "accent": "#db2777",
+   "accent2": "#f7d7e4"
+  },
+  "font": "serif",
+  "radius": 34,
+  "glyph": "花",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/beauty-salon.zip",
+ "thumbnail": "thumbs/beauty-salon.svg",
+ "screenshot": "thumbs/beauty-salon.png"
 }
