@@ -1,0 +1,54 @@
+{
+ "id": "tpl-restaurant-cafe",
+ "slug": "restaurant-cafe",
+ "name": "咖啡馆",
+ "brand": "山外咖啡",
+ "tagline": "一杯好咖啡，半日慢时光",
+ "description": "自家烘焙豆，手冲与意式，宠物友好。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "餐厅",
+  "tertiary": "咖啡馆"
+ },
+ "style": "Bento Grid",
+ "layout": 5,
+ "accent": "#7c4a21",
+ "tags": [
+  "餐厅",
+  "咖啡馆",
+  "行业服务站",
+  "自家烘焙",
+  "手冲吧台",
+  "豆子订阅"
+ ],
+ "features": [
+  "自家烘焙",
+  "手冲吧台",
+  "豆子订阅",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 93,
+  "qualityGrade": "A",
+  "complexity": "Medium"
+ },
+ "preview": "restaurant-cafe/index.html",
+ "metaFile": "restaurant-cafe/template.json",
+ "updatedAt": "2026-12-25"
+}
