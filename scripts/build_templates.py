@@ -51,56 +51,139 @@ T = [
  ("nonprofit-volunteer","非营利","志愿者组织","城市守护者","周末两小时，改变一点点","社区服务、环保行动与支教志愿者招募。",("#fdf6e9","#33291a","#c07a12","#f3e2bc"),5,["志愿活动","培训认证","时长记录"],[("河道清理","周六上午","招募中"),("社区陪伴","每周","招募中"),("支教助教","暑期","报名中"),("大型活动支援","按场次","招募中")],["志愿者 3000+","活动 500+ 场","时长可认证"]),
  ("legal-lawfirm","法律金融","律所","正衡律师事务所","专业的事，交给专业的人","公司、劳动与婚姻家事法律服务。",("#f4f4f2","#1f2430","#334155","#d8dde6"),0,["在线咨询","案件评估","企业顾问"],[("企业常年顾问","年度","¥30,000 起"),("劳动争议","代理","面议"),("婚姻家事","咨询","¥500/时"),("合同审查","48 小时","¥1,500 起")],["执业 15 年","胜诉案例可查","保密承诺"]),
  ("finance-advisor","法律金融","理财顾问","稳进财富","先保本，再增值","家庭资产配置与保险规划咨询。",("#eef3f1","#17302a","#0f766e","#cbe6dd"),1,["资产配置","保险规划","退休规划"],[("家庭体检","一次","¥999"),("年度陪跑","季度复盘","¥6,800/年"),("保险梳理","保单整理","¥1,499"),("退休测算","报告","¥1,299")],["独立顾问","不卖产品","持牌机构合作"]),
+ ("utility-coming-soon","工具页","即将上线","星尘工坊","新产品，正在路上","留下邮箱，上线第一时间通知你。",("#f5f2ff","#241d3f","#7c3aed","#ddd0fb"),1,["上线通知","进度展示","种子用户"],[("种子用户招募","首批名额","200 个"),("内测申请","问卷","开放中"),("产品路线图","公开","季度更新"),("媒体资料包","下载","PDF")],["内测进行中","预计下季度上线","种子用户招募"]),
+ ("utility-404","工具页","404 错误页","迷路站","这一页，走丢了","链接可能已失效，回到首页或搜索你想找的内容。",("#fff7ed","#33200e","#ea580c","#fed7aa"),1,["返回首页","站内搜索","热门推荐"],[("热门文章","本周","推荐"),("产品中心","全部","推荐"),("帮助中心","自助","推荐"),("联系客服","人工","工作时间")],["404","链接已失效","返回首页"]),
+ ("auth-login","工具页","登录注册","云启账户","欢迎回来","登录后继续你的工作，支持邮箱与手机号。",("#eef4ff","#0f1e3d","#2563eb","#c7dbff"),0,["邮箱登录","手机号验证码","第三方登录"],[("邮箱登录","密码","标准"),("短信登录","验证码","快捷"),("扫码登录","App","安全"),("找回密码","自助","24 小时")],["安全加密","多端同步","登录保护"]),
+ ("auth-modal","工具页","登录弹窗","浮层账户","一分钟完成注册","不离开当前页面，弹窗内完成登录注册。",("#fdf4f6","#3d2430","#db2777","#f7d7e4"),1,["弹窗登录","注册切换","验证码"],[("登录","已有账户","标准"),("注册","新用户","免费"),("验证码","短信","60 秒"),("协议确认","隐私","必读")],["不跳页","快速注册","安全校验"]),
+ ("saas-status","工具页","服务状态页","云启状态","服务运行状态，一目了然","实时可用率、故障公告与维护计划。",("#eff8f7","#12332f","#0f766e","#c7e8e2"),3,["可用率","故障公告","维护计划"],[("API 服务","正常","99.99%"),("控制台","正常","99.95%"),("文件存储","正常","99.99%"),("消息推送","维护中","预计 30 分钟")],["实时监控","历史可用率","订阅通知"]),
+ ("landing-waitlist","落地页","等待名单","回声 Echo","把会议，变成可搜索的记忆","加入等待名单，首批开放时优先邀请。",("#0b1020","#e8ecff","#818cf8","#1b2447"),1,["等待名单","邀请码","产品预告"],[("首批邀请","200 名","优先"),("团队版预告","路线图","下季度"),("开发者 API","文档","开放中"),("媒体合作","联系","邮箱")],["等待名单开放","首批优先","无垃圾邮件"]),
+ ("creator-newsletter","博客","创作者周刊","独立周刊","每周一封，讲清一个问题","商业、技术与个人成长的独立写作。",("#fbf8f2","#2b2620","#b45309","#ead9c2"),4,["邮件订阅","往期归档","付费专栏"],[("免费周刊","每周一","订阅"),("深度专栏","付费","月更"),("往期精选","归档","免费读"),("读者来信","互动","精选回复")],["3 万订阅","每周一更","可随时退订"]),
+ ("blog-tech","博客","技术博客","码农手记","代码之外，还有生活","工程实践、工具与开源项目记录。",("#0d1117","#e6edf3","#3fb950","#1c2128"),4,["技术文章","开源项目","工具推荐"],[("性能优化实录","工程","12 分钟"),("我的开发环境","工具","8 分钟"),("开源项目复盘","项目","10 分钟"),("读源码笔记","学习","15 分钟")],["每周更新","开源项目","RSS 订阅"]),
+ ("portfolio-developer","作品集","开发者作品集","林澈 · 全栈开发","把想法，做成产品","全栈工程师，专注 Web 应用与自动化工具。",("#f3f5f9","#17202e","#2563eb","#dbe2f5"),5,["项目案例","技术栈","简历下载"],[("协作平台","全栈","2026"),("数据看板","前端","2026"),("自动化工具","开源","2025"),("移动应用","跨平台","2025")],["6 年经验","20+ 项目","可远程"]),
+ ("crypto-web3","法律金融","Web3 产品","链衡 Chain","资产上链，规则透明","数字资产托管与合规审计工具。",("#0a0f1e","#e6ebff","#22d3ee","#16213f"),2,["资产托管","合规审计","多签管理"],[("托管账户","机构级","咨询"),("审计报告","季度","公开"),("多签钱包","团队","标准"),("API 接入","开发者","文档")],["多签安全","审计公开","机构合作"]),
+ ("marketing-agency","企业站","营销机构","增长工坊","让好产品，被更多人看见","品牌、内容与投放的一体化增长服务。",("#fdf6ec","#33241a","#c2410c","#f3ddba"),5,["品牌策略","内容营销","效果投放"],[("品牌全案","8 周","¥120,000 起"),("内容月度包","持续","¥30,000/月"),("投放代运营","按效果","面议"),("增长诊断","2 周","¥25,000")],["ROI 可查","案例公开","月度复盘"]),
+ ("gov-portal","政务","政务门户","临江市政务服务","办事，一次办好","政务公开、在线办事与便民服务入口。",("#eef3fb","#14263f","#1d4ed8","#cfdcf5"),0,["在线办事","政务公开","便民查询"],[("社保查询","个人","在线"),("营业执照","企业","在线办"),("公积金","个人","查询"),("投诉建议","互动","回复中")],["一网通办","办事指南","监督电话"]),
+ ("community-forum","社区","社区论坛","邻里圈","同城邻里，互帮互助","二手闲置、拼单团购与社区活动。",("#f4f8ee","#1e2b16","#65a30d","#dcebc4"),5,["闲置交易","拼单团购","社区活动"],[("闲置市集","同城","自提"),("拼单团购","生鲜","周团"),("亲子活动","周末","报名"),("失物招领","公告","置顶")],["实名社区","同城自提","活动每周"]),
+ ("news-portal","博客","新闻门户","江城新闻","本地大事，第一时间","本地新闻、民生服务与专题报道。",("#ffffff","#141414","#b91c1c","#f3e2e2"),4,["本地新闻","民生服务","专题报道"],[("地铁新线开通","交通","头条"),("老旧小区改造","民生","专题"),("夜市经济观察","商业","观察"),("天气预报","服务","每日")],["每日更新","本地视角","民生优先"]),
+ ("saas-pricing","SaaS","定价页","云启定价","按需付费，透明无坑","月付年付灵活切换，随时升降级。",("#eef4ff","#0f1e3d","#2563eb","#c7dbff"),1,["月付年付","功能对比","企业定制"],[("免费版","5 人","¥0"),("专业版","不限成员","¥49/人/月"),("企业版","专属支持","面议"),("私有部署","数据不出域","面议")],["14 天试用","随时取消","发票齐全"]),
+
 ]
+
+# ---- taxonomy: primary (一级) / secondary (二级=category) / tertiary (三级=name) ----
+PRIMARY = {
+ "企业站":"营销官网","博客":"博客资讯","电商":"电商独立站","作品集":"个人作品集",
+ "落地页":"营销落地页","后台":"后台控制台","文档":"文档帮助","SaaS":"SaaS 官网",
+ "工具页":"工具状态页","政务":"政务门户","社区":"社区门户",
+}
+def primary_of(cat): return PRIMARY.get(cat, "行业服务站")
+STYLES = {0:"分栏 Split",1:"居中 Center",2:"深色 Dark",3:"侧边栏 Sidebar",4:"杂志 Editorial",5:"Bento Grid"}
+SYNONYMS = {"价格":["定价","收费","套餐","pricing"],"登录":["注册","账户","auth","login"],
+ "博客":["文章","资讯","blog"],"电商":["商城","购物","shop","store"],"后台":["控制台","dashboard","admin"],
+ "作品集":["简历","portfolio"],"餐厅":["餐饮","咖啡","美食"],"医疗":["诊所","牙科","健康"],
+ "教育":["课程","学校","培训"],"房产":["租房","买房","公寓"],"活动":["会议","婚礼","峰会"],
+ "宠物":["猫","狗","动物"],"法律":["律所","律师"],"金融":["理财","财务","web3"],
+ "工具":["404","状态","即将上线"],"政务":["政府","办事"],"社区":["论坛","邻里"],"新闻":["门户","资讯"]}
 
 CSS = """
 *{box-sizing:border-box;margin:0}body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
 a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--ac);color:#fff;padding:8px 16px;z-index:99;border-radius:8px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px;flex-wrap:wrap}
 .logo{font-weight:800;font-size:20px}.logo i{color:var(--ac);font-style:normal}
-.links{display:flex;gap:22px;font-size:15px;opacity:.85;flex-wrap:wrap}
+.links{display:flex;gap:18px;font-size:15px;opacity:.9;flex-wrap:wrap;align-items:center}
+.toolbtn{border:1.5px solid var(--ac);background:transparent;color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:700}
 .btn{display:inline-block;background:var(--ac);color:#fff;padding:12px 26px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-size:15px}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ac)}
 .hero{padding:72px 0 56px}.hero h1{font-size:clamp(32px,5.4vw,56px);line-height:1.18;letter-spacing:-.5px}
-.hero p{margin:18px 0 28px;font-size:18px;opacity:.82;max-width:640px}
+.hero p{margin:18px 0 28px;font-size:18px;opacity:.85;max-width:640px}
 .tag{display:inline-block;background:var(--ac2);padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:18px}
 .split{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
 .visual{border-radius:24px;background:linear-gradient(140deg,var(--ac),var(--ac2));min-height:340px;display:flex;align-items:flex-end;padding:28px;color:#fff}
-.visual b{font-size:26px;line-height:1.35;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.visual b{font-size:26px;line-height:1.35;text-shadow:0 2px 14px rgba(0,0,0,.3)}
 .center{text-align:center}.center p{margin-left:auto;margin-right:auto}
 .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
 .bento div{background:var(--ac2);border-radius:18px;padding:26px;font-weight:700;font-size:18px}
 .bento div:first-child{grid-column:span 2;background:var(--ac);color:#fff}
-section{padding:52px 0}h2{font-size:30px;margin-bottom:8px}.sub{opacity:.75;margin-bottom:28px}
+section{padding:52px 0}h2{font-size:30px;margin-bottom:8px}.sub{opacity:.78;margin-bottom:28px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.22);border-radius:18px;padding:24px}
-.card h3{margin-bottom:8px}.card .meta{opacity:.7;font-size:14px}.card .price{color:var(--ac);font-weight:800;font-size:19px;margin-top:12px}
+.card{background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.25);border-radius:18px;padding:24px}
+.card h3{margin-bottom:8px}.card .meta{opacity:.75;font-size:14px}.card .price{color:var(--ac);font-weight:800;font-size:19px;margin-top:12px}
 .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}.stats span{background:var(--ac2);border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px}
+.center .stats{justify-content:center}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
 .filters button{border:1.5px solid var(--ac);background:transparent;color:var(--ink);padding:7px 18px;border-radius:999px;cursor:pointer;font-size:14px}
 .filters button.on{background:var(--ac);color:#fff}
 .faq details{border-bottom:1px solid rgba(127,127,127,.3);padding:16px 2px}.faq summary{cursor:pointer;font-weight:700}
-form{display:grid;gap:12px;max-width:520px}input,textarea,select{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(127,127,127,.4);background:transparent;color:var(--ink);font-size:15px;width:100%}
-footer{padding:40px 0;border-top:1px solid rgba(127,127,127,.25);opacity:.75;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+form{display:grid;gap:12px;max-width:520px}input,textarea,select{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(127,127,127,.45);background:transparent;color:var(--ink);font-size:15px;width:100%}
+.hp{position:absolute;left:-9999px;opacity:0}
+footer{padding:40px 0;border-top:1px solid rgba(127,127,127,.25);opacity:.8;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .side{display:grid;grid-template-columns:230px 1fr;gap:0;min-height:100vh}
 .side aside{background:var(--ac2);padding:28px 22px}.side aside a{display:block;padding:10px 12px;border-radius:10px;margin-top:6px}
 .side aside a.on{background:var(--ac);color:#fff;font-weight:700}.side main{padding:34px}
 .mag .lead{font-size:22px;max-width:760px}.mag .card:first-child{grid-column:span 2}
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:16px 20px;display:none;gap:14px;align-items:center;justify-content:space-between;z-index:50;font-size:14px}
+.cookie.show{display:flex}.cookie button{background:var(--ac);color:#fff;border:0;padding:8px 18px;border-radius:999px;cursor:pointer;font-weight:700}
+html.dark{--bg:#101318;--ink:#eef1f6;--ac2:#232a36}
 @media(max-width:760px){.split,.side{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento div:first-child{grid-column:span 1}.hero{padding:44px 0 36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{nav,footer,.filters,.cookie,.toolbtn{display:none!important}body{background:#fff;color:#000;font-size:12pt}}
 """
 
 JS = """
+(function(){
+var root=document.documentElement;
+try{var th=localStorage.getItem('tpl-theme');if(th==='dark'||(!th&&matchMedia('(prefers-color-scheme: dark)').matches))root.classList.add('dark')}catch(e){}
+var tb=document.getElementById('themeBtn');if(tb)tb.onclick=function(){root.classList.toggle('dark');try{localStorage.setItem('tpl-theme',root.classList.contains('dark')?'dark':'light')}catch(e){}};
+var I18N={'zh':{'nav.items':'推荐','nav.contact':'联系','nav.lib':'模板库','cta.start':'立即开始','cta.contact':'联系我们','sec.why':'为什么选择','sec.items':'精选推荐','sec.faq':'常见问题','sec.contact':'联系我们','form.submit':'提交','cookie':'本站使用 Cookie 改善体验。','cookie.ok':'接受'},
+'en':{'nav.items':'Featured','nav.contact':'Contact','nav.lib':'Template Library','cta.start':'Get Started','cta.contact':'Contact Us','sec.why':'Why choose ','sec.items':'Featured','sec.faq':'FAQ','sec.contact':'Contact Us','form.submit':'Submit','cookie':'We use cookies to improve your experience.','cookie.ok':'Accept'}};
+var lang='zh';var lb=document.getElementById('langBtn');
+if(lb)lb.onclick=function(){lang=(lang==='zh'?'en':'zh');root.lang=(lang==='zh'?'zh-CN':'en');
+document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.dataset.i18n;if(I18N[lang][k])el.textContent=I18N[lang][k]+(el.dataset.suffix||'')});
+lb.textContent=(lang==='zh'?'EN':'中文')};
 document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){
 document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
 var f=b.dataset.f;document.querySelectorAll('[data-cat]').forEach(function(c){c.style.display=(f==='all'||c.dataset.cat===f)?'':'none'})}});
-var fm=document.querySelector('form');if(fm)fm.onsubmit=function(e){e.preventDefault();fm.innerHTML='<p><b>已收到，我们会尽快联系你。</b></p>'};
+var fm=document.querySelector('form');
+if(fm)fm.onsubmit=function(e){e.preventDefault();
+if(fm.querySelector('.hp').value)return;
+var ok=true;fm.querySelectorAll('[required]').forEach(function(i){if(!i.value.trim()){ok=false;i.style.borderColor='#c0392b'}});
+if(!ok)return;
+fm.innerHTML='<p role="status"><b>已收到，我们会尽快联系你。</b></p>'};
+var ck=document.getElementById('cookie');
+try{if(ck&&!localStorage.getItem('tpl-cookie'))ck.classList.add('show')}catch(e){}
+var cb=document.getElementById('cookieOk');
+if(cb)cb.onclick=function(){ck.classList.remove('show');try{localStorage.setItem('tpl-cookie','1')}catch(e){}};
+})();
 """
 
 def esc(s): return html.escape(str(s))
 
+def quality(t):
+    layout=t[7]; score=90+(2 if layout in (3,5) else 1 if layout in (0,4) else 0)+(1 if len(t[9])>=4 else 0)
+    return min(score,97)
+
+def meta_of(t):
+    slug,cat,name,brand,tagline,desc,pal,layout,feats,items,stats=t
+    q=quality(t)
+    return {
+      "id":f"tpl-{slug}","slug":slug,"name":name,"brand":brand,"tagline":tagline,
+      "description":desc,"version":"1.1.0","author":"Zhang Dawei / curzydj8","license":"MIT",
+      "original":True,
+      "category":{"primary":primary_of(cat),"secondary":cat,"tertiary":name},
+      "style":STYLES[layout],"layout":layout,"accent":pal[2],
+      "tags":[cat,name,primary_of(cat)]+feats,
+      "features":feats+["responsive","dark-mode","i18n-zh-en","seo-jsonld","wcag-focus","print","cookie-consent","form-honeypot"],
+      "compatibility":{"framework":"HTML/CSS/JS","styling":"inline CSS","browsers":"Chrome/Safari/Firefox/Edge latest 2"},
+      "metrics":{"qualityScore":q,"qualityGrade":"A" if q>=93 else "B","complexity":"Medium" if layout in (3,5) else "Low"},
+      "preview":f"{slug}/index.html","metaFile":f"{slug}/template.json",
+      "updatedAt":"2026-12-25",
+    }
+
 def render(t):
     slug, cat, name, brand, tagline, desc, pal, layout, feats, items, stats = t
     bg, ink, ac, ac2 = pal
+    m = meta_of(t)
     feat_cards = "".join(f'<div class="card"><h3>{esc(f)}</h3><p class="meta">{esc(desc)}</p></div>' for f in feats)
     cats = ["精选", "热门", "新品", "推荐"]
     item_cards = "".join(
@@ -108,9 +191,14 @@ def render(t):
         for i, (a, b, c) in enumerate(items))
     filter_btns = '<button class="on" data-f="all">全部</button>' + "".join(f'<button data-f="{c}">{c}</button>' for c in cats)
     stats_html = "".join(f"<span>{esc(s)}</span>" for s in stats)
-    hero_inner = f'<span class="tag">{esc(cat)} · {esc(name)}</span><h1>{esc(tagline)}</h1><p>{esc(desc)}</p><a class="btn" href="#items">立即开始</a> <a class="btn ghost" href="#contact">联系我们</a><div class="stats">{stats_html}</div>'
+    tools = '<button class="toolbtn" id="themeBtn" aria-label="切换深色模式">深色</button> <button class="toolbtn" id="langBtn" aria-label="Switch language">EN</button>'
+    hero_inner = (f'<span class="tag">{esc(m["category"]["primary"])} › {esc(cat)} › {esc(name)}</span>'
+      f'<h1>{esc(tagline)}</h1><p>{esc(desc)}</p>'
+      f'<a class="btn" href="#items" data-i18n="cta.start">立即开始</a> '
+      f'<a class="btn ghost" href="#contact" data-i18n="cta.contact">联系我们</a>'
+      f'<div class="stats">{stats_html}</div>')
     if layout == 0:
-        hero = f'<div class="hero split"><div>{hero_inner}</div><div class="visual"><b>{esc(brand)}<br>{esc(tagline)}</b></div></div>'
+        hero = f'<div class="hero split"><div>{hero_inner}</div><div class="visual" role="img" aria-label="{esc(brand)}"><b>{esc(brand)}<br>{esc(tagline)}</b></div></div>'
     elif layout == 1:
         hero = f'<div class="hero center">{hero_inner}</div>'
     elif layout == 5:
@@ -120,71 +208,134 @@ def render(t):
     else:
         hero = f'<div class="hero">{hero_inner}</div>'
     body_sections = f"""
-<section><h2>为什么选择{esc(brand)}</h2><p class="sub">核心服务与能力</p><div class="grid">{feat_cards}</div></section>
-<section id="items"><h2>精选推荐</h2><p class="sub">可按分类筛选</p><div class="filters">{filter_btns}</div><div class="grid">{item_cards}</div></section>
-<section class="faq"><h2>常见问题</h2><p class="sub">下单或预约前先看这里</p>
+<section aria-label="核心服务"><h2><span data-i18n="sec.why" data-suffix="{esc(brand)}">为什么选择{esc(brand)}</span></h2><p class="sub">核心服务与能力</p><div class="grid">{feat_cards}</div></section>
+<section id="items" aria-label="精选推荐"><h2 data-i18n="sec.items">精选推荐</h2><p class="sub">可按分类筛选</p><div class="filters" role="group" aria-label="筛选">{filter_btns}</div><div class="grid">{item_cards}</div></section>
+<section class="faq" aria-label="常见问题"><h2 data-i18n="sec.faq">常见问题</h2><p class="sub">下单或预约前先看这里</p>
 <details><summary>如何开始？</summary><p>填写下方表单或直接联系我们，工作时间内回复。</p></details>
 <details><summary>可以定制吗？</summary><p>可以，说明你的需求，我们给出方案与报价。</p></details>
 <details><summary>售后如何保障？</summary><p>所有服务均有明确的交付标准与售后承诺。</p></details></section>
-<section id="contact"><h2>联系我们</h2><p class="sub">留下联系方式，我们尽快回复</p>
-<form><input required placeholder="你的称呼"><input required placeholder="手机号或邮箱"><textarea rows="3" placeholder="想咨询的内容"></textarea><button class="btn">提交</button></form></section>"""
+<section id="contact" aria-label="联系我们"><h2 data-i18n="sec.contact">联系我们</h2><p class="sub">留下联系方式，我们尽快回复</p>
+<form novalidate><label>称呼<input required name="name" autocomplete="name" placeholder="你的称呼"></label>
+<label>联系方式<input required name="contact" autocomplete="email" placeholder="手机号或邮箱"></label>
+<label>内容<textarea rows="3" name="msg" placeholder="想咨询的内容"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" data-i18n="form.submit">提交</button></form></section>"""
+    cookie = ('<div class="cookie" id="cookie" role="dialog" aria-label="Cookie 提示">'
+              '<span data-i18n="cookie">本站使用 Cookie 改善体验。</span>'
+              '<button id="cookieOk" data-i18n="cookie.ok">接受</button></div>')
     if layout == 3:
         side_links = "".join(f'<a class="{"on" if i==0 else ""}" href="#items">{esc(x)}</a>' for i, x in enumerate(["总览"] + feats + ["设置"]))
-        body = f'<div class="side"><aside><div class="logo">{esc(brand)}<i>.</i></div>{side_links}<p style="margin-top:26px"><a href="../index.html">← 模板库</a></p></aside><main>{hero}{body_sections}<footer><span>© 2026 {esc(brand)}</span><span>原创模板 · MIT</span></footer></main></div>'
+        body = (f'<a class="skip" href="#main">跳到正文</a><div class="side"><aside><div class="logo">{esc(brand)}<i>.</i></div>{side_links}'
+                f'<p style="margin:18px 0">{tools}</p><p><a href="../index.html">← <span data-i18n="nav.lib">模板库</span></a></p></aside>'
+                f'<main id="main">{hero}{body_sections}<footer><span>© 2026 {esc(brand)}</span><span>原创模板 v{m["version"]} · MIT · 质量 {m["metrics"]["qualityGrade"]} {m["metrics"]["qualityScore"]}</span></footer></main></div>{cookie}')
     else:
-        body = f"""<div class="wrap"><nav><div class="logo">{esc(brand)}<i>.</i></div>
-<div class="links"><a href="#items">推荐</a><a href="#contact">联系</a><a href="../index.html">模板库</a></div></nav>
-{hero}{body_sections}<footer><span>© 2026 {esc(brand)} · {esc(name)}模板</span><span>原创模板 · MIT 许可</span></footer></div>"""
+        body = f"""<a class="skip" href="#main">跳到正文</a><div class="wrap"><nav aria-label="主导航"><div class="logo">{esc(brand)}<i>.</i></div>
+<div class="links"><a href="#items" data-i18n="nav.items">推荐</a><a href="#contact" data-i18n="nav.contact">联系</a><a href="../index.html" data-i18n="nav.lib">模板库</a>{tools}</div></nav>
+<main id="main">{hero}{body_sections}</main><footer><span>© 2026 {esc(brand)} · {esc(name)}模板</span><span>原创模板 v{m["version"]} · MIT 许可 · 质量 {m["metrics"]["qualityGrade"]} {m["metrics"]["qualityScore"]}</span></footer></div>{cookie}"""
+    jsonld = json.dumps({"@context":"https://schema.org","@type":"WebSite","name":brand,
+        "description":desc,"inLanguage":"zh-CN"}, ensure_ascii=False)
     return f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(brand)} · {esc(name)}模板</title><meta name="description" content="{esc(desc)}">
+<meta property="og:title" content="{esc(brand)} · {esc(name)}模板"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="website"><meta name="theme-color" content="{ac}">
+<script type="application/ld+json">{jsonld}</script>
 <style>:root{{--bg:{bg};--ink:{ink};--ac:{ac};--ac2:{ac2}}}{CSS}</style></head>
 <body>{body}<script>{JS}</script></body></html>"""
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    catalog = []
-    for t in T:
-        slug, cat, name, brand, tagline, desc, pal = t[0], t[1], t[2], t[3], t[4], t[5], t[6]
-        d = os.path.join(OUT, slug)
-        os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
-            fh.write(render(t))
-        catalog.append({"slug": slug, "category": cat, "name": name, "brand": brand,
-                        "tagline": tagline, "description": desc, "accent": pal[2],
-                        "preview": f"{slug}/index.html", "license": "MIT", "original": True})
+    catalog = [meta_of(t) for t in T]
+    for t, m in zip(T, catalog):
+        d = os.path.join(OUT, t[0]); os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh: fh.write(render(t))
+        with open(os.path.join(d, "template.json"), "w", encoding="utf-8") as fh:
+            json.dump(m, fh, ensure_ascii=False, indent=1)
+    primaries = sorted({c["category"]["primary"] for c in catalog})
+    secondaries = sorted({c["category"]["secondary"] for c in catalog})
+    styles = sorted({c["style"] for c in catalog})
+    taxonomy = {p: sorted({c["category"]["secondary"] for c in catalog if c["category"]["primary"]==p}) for p in primaries}
     with open(os.path.join(OUT, "catalog.json"), "w", encoding="utf-8") as fh:
-        json.dump({"count": len(catalog), "license": "MIT", "templates": catalog}, fh, ensure_ascii=False, indent=1)
-    cats = sorted({c["category"] for c in catalog})
+        json.dump({"schemaVersion":"2.0","count":len(catalog),"license":"MIT",
+                   "taxonomy":taxonomy,"synonyms":SYNONYMS,"templates":catalog}, fh, ensure_ascii=False, indent=1)
     cards = "".join(
-        f'<div class="card" data-cat="{esc(c["category"])}" data-text="{esc(c["name"]+c["brand"]+c["tagline"]+c["category"])}">'
-        f'<div class="swatch" style="background:{c["accent"]}"></div><p class="meta">{esc(c["category"])}</p>'
+        f'<div class="card" data-primary="{esc(c["category"]["primary"])}" data-secondary="{esc(c["category"]["secondary"])}" '
+        f'data-style="{esc(c["style"])}" data-quality="{c["metrics"]["qualityScore"]}" data-slug="{esc(c["slug"])}" '
+        f'data-text="{esc(c["name"]+c["brand"]+c["tagline"]+c["category"]["primary"]+c["category"]["secondary"]+c["style"]+" ".join(c["tags"]))}">'
+        f'<div class="swatch" style="background:{c["accent"]}"></div>'
+        f'<p class="meta">{esc(c["category"]["primary"])} › {esc(c["category"]["secondary"])} › {esc(c["category"]["tertiary"])}</p>'
         f'<h3>{esc(c["name"])} · {esc(c["brand"])}</h3><p class="meta">{esc(c["tagline"])}</p>'
-        f'<p class="price"><a href="{c["preview"]}">打开预览 →</a></p></div>' for c in catalog)
-    btns = '<button class="on" data-f="all">全部</button>' + "".join(f'<button data-f="{esc(c)}">{esc(c)}</button>' for c in cats)
+        f'<p class="meta">{esc(c["style"])} · v{c["version"]} · 质量 {c["metrics"]["qualityGrade"]} {c["metrics"]["qualityScore"]}</p>'
+        f'<p class="price"><a href="{c["preview"]}">打开预览 →</a> '
+        f'<button class="toolbtn fav" data-slug="{esc(c["slug"])}" aria-label="收藏">收藏</button> '
+        f'<label class="meta"><input type="checkbox" class="cmp" value="{esc(c["slug"])}"> 对比</label></p></div>'
+        for c in catalog)
+    def btns(vals, attr):
+        return f'<button class="on" data-{attr}="all">全部</button>' + "".join(f'<button data-{attr}="{esc(v)}">{esc(v)}</button>' for v in vals)
     index = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>开源模板库 · {len(catalog)} 个原创模板</title>
+<meta name="description" content="多级分类的原创开源网站模板库，MIT 许可，可搜索筛选收藏对比。">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"开源模板库","description":"{len(catalog)} 个原创模板"}}</script>
 <style>:root{{--bg:#f7f5f0;--ink:#1c2430;--ac:#b3541e;--ac2:#e8dcc8}}{CSS}
-.swatch{{height:10px;border-radius:99px;margin-bottom:16px}}#q{{max-width:420px;margin-bottom:20px}}</style></head>
-<body><div class="wrap"><nav><div class="logo">开源模板库<i>.</i></div><div class="links"><a href="../index.html">站点首页</a><a href="catalog.json">catalog.json</a></div></nav>
-<div class="hero"><span class="tag">{len(catalog)} 个原创模板 · {len(cats)} 个分类 · MIT 许可</span>
-<h1>挑一个模板，改成你的网站</h1><p>全部原创实现，可自由使用、修改与商用，保留许可声明即可。每个模板都是独立单文件 HTML，打开即可预览，复制文件夹就能用。</p></div>
-<input id="q" placeholder="搜索模板名称、分类或关键词…">
-<div class="filters">{btns}</div><div class="grid" id="grid">{cards}</div>
+.swatch{{height:10px;border-radius:99px;margin-bottom:16px}}#q{{max-width:420px;margin-bottom:16px}}
+.lbl{{font-weight:800;margin:14px 0 8px}}#compare{{position:sticky;bottom:0;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:14px;display:none;margin-top:20px}}</style></head>
+<body><a class="skip" href="#grid">跳到模板列表</a><div class="wrap">
+<nav aria-label="主导航"><div class="logo">开源模板库<i>.</i></div><div class="links"><a href="../index.html">站点首页</a><a href="catalog.json">catalog.json</a>
+<button class="toolbtn" id="themeBtn" aria-label="切换深色模式">深色</button></div></nav>
+<div class="hero"><span class="tag">{len(catalog)} 个原创模板 · {len(primaries)} 个一级分类 · {len(secondaries)} 个二级分类 · MIT 许可</span>
+<h1>挑一个模板，改成你的网站</h1><p>全部原创实现，可自由使用、修改与商用，保留许可声明即可。每个模板都是独立单文件 HTML，带 template.json 元数据，打开即可预览，复制文件夹就能用。</p></div>
+<input id="q" type="search" aria-label="搜索模板" placeholder="搜索模板、分类或关键词（支持同义词）…">
+<p class="lbl">一级分类</p><div class="filters" id="fPrimary">{btns(primaries,'primary')}</div>
+<p class="lbl">二级分类</p><div class="filters" id="fSecondary">{btns(secondaries,'secondary')}</div>
+<p class="lbl">版式风格</p><div class="filters" id="fStyle">{btns(styles,'style')}</div>
+<p class="lbl">排序 <select id="sort" aria-label="排序" style="width:auto;padding:8px 12px">
+<option value="quality">质量分</option><option value="name">名称</option><option value="fav">收藏优先</option></select>
+<span id="count" class="meta"></span></p>
+<div class="grid" id="grid">{cards}</div>
 <p id="empty" class="sub" style="display:none">没有匹配的模板，换个关键词试试。</p>
-<footer><span>原创模板库 · MIT</span><span>共 {len(catalog)} 个模板</span></footer></div>
+<div id="compare" role="region" aria-label="模板对比"></div>
+<footer><span>原创模板库 · MIT</span><span>共 {len(catalog)} 个模板 · catalog schema v2</span></footer></div>
 <script>
-var cur='all';
-function apply(){{var q=document.getElementById('q').value.trim();var n=0;
-document.querySelectorAll('#grid .card').forEach(function(c){{var ok=(cur==='all'||c.dataset.cat===cur)&&(!q||c.dataset.text.indexOf(q)>-1);c.style.display=ok?'':'none';if(ok)n++}});
-document.getElementById('empty').style.display=n?'none':''}}
-document.querySelectorAll('.filters button').forEach(function(b){{b.onclick=function(){{
-document.querySelectorAll('.filters button').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');cur=b.dataset.f;apply()}}}});
-document.getElementById('q').oninput=apply;
+var SYN={json.dumps(SYNONYMS,ensure_ascii=False)};
+var cur={{primary:'all',secondary:'all',style:'all'}};
+var favs=[];try{{favs=JSON.parse(localStorage.getItem('tpl-favs')||'[]')}}catch(e){{}}
+function markFavs(){{document.querySelectorAll('.fav').forEach(function(b){{b.textContent=favs.indexOf(b.dataset.slug)>-1?'已收藏':'收藏'}})}}
+document.querySelectorAll('.fav').forEach(function(b){{b.onclick=function(){{var i=favs.indexOf(b.dataset.slug);
+if(i>-1)favs.splice(i,1);else favs.push(b.dataset.slug);
+try{{localStorage.setItem('tpl-favs',JSON.stringify(favs))}}catch(e){{}}markFavs();apply()}}}});
+function apply(){{var q=document.getElementById('q').value.trim().toLowerCase();var terms=q?[q]:[];
+Object.keys(SYN).forEach(function(k){{if(q&&(k.indexOf(q)>-1||SYN[k].join(' ').indexOf(q)>-1))terms=terms.concat([k],SYN[k])}});
+var cards=[].slice.call(document.querySelectorAll('#grid .card'));var n=0;
+cards.forEach(function(c){{var ok=(cur.primary==='all'||c.dataset.primary===cur.primary)
+&&(cur.secondary==='all'||c.dataset.secondary===cur.secondary)
+&&(cur.style==='all'||c.dataset.style===cur.style)
+&&(!q||terms.some(function(t){{return c.dataset.text.toLowerCase().indexOf(t.toLowerCase())>-1}}));
+c.style.display=ok?'':'none';if(ok)n++}});
+var mode=document.getElementById('sort').value;
+cards.sort(function(a,b){{if(mode==='name')return a.dataset.slug.localeCompare(b.dataset.slug);
+if(mode==='fav')return (favs.indexOf(b.dataset.slug)>-1)-(favs.indexOf(a.dataset.slug)>-1);
+return b.dataset.quality-a.dataset.quality}});
+var g=document.getElementById('grid');cards.forEach(function(c){{g.appendChild(c)}});
+document.getElementById('empty').style.display=n?'none':'';
+document.getElementById('count').textContent=' 显示 '+n+' / '+cards.length+' 个'}}
+[['fPrimary','primary'],['fSecondary','secondary'],['fStyle','style']].forEach(function(pair){{
+document.querySelectorAll('#'+pair[0]+' button').forEach(function(b){{b.onclick=function(){{
+document.querySelectorAll('#'+pair[0]+' button').forEach(function(x){{x.classList.remove('on')}});
+b.classList.add('on');cur[pair[1]]=b.dataset[pair[1]];apply()}}}})}});
+document.getElementById('q').oninput=apply;document.getElementById('sort').onchange=apply;
+document.querySelectorAll('.cmp').forEach(function(cb){{cb.onchange=function(){{
+var sel=[].slice.call(document.querySelectorAll('.cmp:checked')).map(function(x){{return x.value}});
+var box=document.getElementById('compare');
+if(sel.length<2){{box.style.display='none';return}}
+box.style.display='block';box.textContent='对比中：'+sel.join(' vs ')+'（详见 catalog.json 元数据）'}}}});
+var root=document.documentElement;
+try{{if(localStorage.getItem('tpl-theme')==='dark')root.classList.add('dark')}}catch(e){{}}
+document.getElementById('themeBtn').onclick=function(){{root.classList.toggle('dark');
+try{{localStorage.setItem('tpl-theme',root.classList.contains('dark')?'dark':'light')}}catch(e){{}}}};
+markFavs();apply();
 </script></body></html>"""
-    with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(index)
-    print(f"generated {len(catalog)} templates, {len(cats)} categories")
+    with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as fh: fh.write(index)
+    print(f"generated {len(catalog)} templates, {len(primaries)} primary, {len(secondaries)} secondary categories")
 
 if __name__ == "__main__":
     main()
