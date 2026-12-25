@@ -1,0 +1,54 @@
+{
+ "id": "tpl-docs-help",
+ "slug": "docs-help",
+ "name": "帮助中心",
+ "brand": "帮助中心",
+ "tagline": "问题答案，先搜这里",
+ "description": "账户、订单与售后的自助服务中心。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "文档帮助",
+  "secondary": "文档",
+  "tertiary": "帮助中心"
+ },
+ "style": "居中 Center",
+ "layout": 1,
+ "accent": "#0369a1",
+ "tags": [
+  "文档",
+  "帮助中心",
+  "文档帮助",
+  "自助查询",
+  "工单提交",
+  "服务状态"
+ ],
+ "features": [
+  "自助查询",
+  "工单提交",
+  "服务状态",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 91,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "docs-help/index.html",
+ "metaFile": "docs-help/template.json",
+ "updatedAt": "2026-12-25"
+}
