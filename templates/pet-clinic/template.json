@@ -1,0 +1,54 @@
+{
+ "id": "tpl-pet-clinic",
+ "slug": "pet-clinic",
+ "name": "宠物医院",
+ "brand": "安宠动物医院",
+ "tagline": "毛孩子的健康管家",
+ "description": "疫苗、绝育与内科诊疗，24 小时急诊。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "宠物",
+  "tertiary": "宠物医院"
+ },
+ "style": "分栏 Split",
+ "layout": 0,
+ "accent": "#2e7d5b",
+ "tags": [
+  "宠物",
+  "宠物医院",
+  "行业服务站",
+  "疫苗免疫",
+  "绝育手术",
+  "24 小时急诊"
+ ],
+ "features": [
+  "疫苗免疫",
+  "绝育手术",
+  "24 小时急诊",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 92,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "pet-clinic/index.html",
+ "metaFile": "pet-clinic/template.json",
+ "updatedAt": "2026-12-25"
+}
