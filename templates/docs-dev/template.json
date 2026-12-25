@@ -5,7 +5,7 @@
  "brand": "DevDocs 示例",
  "tagline": "五分钟接入，稳定上线",
  "description": "API 参考、快速开始与最佳实践文档站。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "侧边栏 Sidebar",
  "layout": 3,
- "accent": "#0e7490",
+ "accent": "#3fb950",
  "tags": [
   "文档",
   "开发文档",
@@ -226,5 +226,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "terminal",
+  "styleName": "开发者终端·代码风",
+  "palette": {
+   "bg": "#0d1117",
+   "ink": "#e6edf3",
+   "accent": "#3fb950",
+   "accent2": "#161b22"
+  },
+  "font": "mono",
+  "radius": 6,
+  "glyph": "</>",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/docs-dev.zip",
+ "thumbnail": "thumbs/docs-dev.svg",
+ "screenshot": "thumbs/docs-dev.png"
 }
