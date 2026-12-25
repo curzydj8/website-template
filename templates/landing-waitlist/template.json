@@ -1,0 +1,54 @@
+{
+ "id": "tpl-landing-waitlist",
+ "slug": "landing-waitlist",
+ "name": "等待名单",
+ "brand": "回声 Echo",
+ "tagline": "把会议，变成可搜索的记忆",
+ "description": "加入等待名单，首批开放时优先邀请。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "营销落地页",
+  "secondary": "落地页",
+  "tertiary": "等待名单"
+ },
+ "style": "居中 Center",
+ "layout": 1,
+ "accent": "#818cf8",
+ "tags": [
+  "落地页",
+  "等待名单",
+  "营销落地页",
+  "等待名单",
+  "邀请码",
+  "产品预告"
+ ],
+ "features": [
+  "等待名单",
+  "邀请码",
+  "产品预告",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 91,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "landing-waitlist/index.html",
+ "metaFile": "landing-waitlist/template.json",
+ "updatedAt": "2026-12-25"
+}
