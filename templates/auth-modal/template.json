@@ -5,7 +5,7 @@
  "brand": "浮层账户",
  "tagline": "一分钟完成注册",
  "description": "不离开当前页面，弹窗内完成登录注册。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -224,5 +224,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "glass-pink",
+  "styleName": "浮层玻璃·粉色",
+  "palette": {
+   "bg": "#fdf2f7",
+   "ink": "#3d2430",
+   "accent": "#db2777",
+   "accent2": "#fbcfe8"
+  },
+  "font": "round",
+  "radius": 28,
+  "glyph": "浮",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/auth-modal.zip",
+ "thumbnail": "thumbs/auth-modal.svg",
+ "screenshot": "thumbs/auth-modal.png"
 }
