@@ -50,5 +50,55 @@
  },
  "preview": "docs-dev/index.html",
  "metaFile": "docs-dev/template.json",
+ "devices": {
+  "desktop": ">1024px",
+  "tablet": "641-1024px",
+  "mobile": "<=640px",
+  "previewSwitcher": "../preview.html?slug=docs-dev"
+ },
+ "layers": {
+  "type": "fullstack",
+  "frontend": {
+   "status": "included",
+   "detail": "本模板单文件页面（三端响应式）",
+   "pages": "首页/列表/详情/联系（单页分区）",
+   "components": "导航/Hero/卡片/FAQ/表单/页脚",
+   "styles": "CSS 变量主题、深色模式、打印样式",
+   "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+  },
+  "backend": {
+   "status": "included-spec",
+   "detail": "REST API 规格见 templates/STACK.md",
+   "api": "/api/items /api/inquiries /api/auth",
+   "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+   "business": "内容/订单/咨询处理与状态流转",
+   "jobs": "定时备份、通知发送、数据导出"
+  },
+  "database": {
+   "status": "included-spec",
+   "detail": "SQLite/PostgreSQL：articles/categories",
+   "schema": "articles/categories",
+   "indexes": "主键+状态/创建时间索引",
+   "migration": "版本化迁移脚本",
+   "backup": "定时 .backup/逻辑导出"
+  },
+  "admin": {
+   "status": "included-spec",
+   "detail": "管理后台规格见 STACK.md",
+   "users": "账号/角色/权限",
+   "content": "内容与页面编辑、版本回滚",
+   "data": "统计看板/导出",
+   "settings": "站点/主题/导航设置"
+  },
+  "deploy": {
+   "status": "included-spec",
+   "detail": "Docker + 反代部署说明（见 STACK.md）",
+   "build": "静态导出或镜像构建",
+   "release": "GitHub Pages/服务器发布",
+   "monitor": "/api/health 健康检查",
+   "logs": "访问/错误/审计日志",
+   "rollback": "版本快照一键回滚"
+  }
+ },
  "updatedAt": "2026-12-25"
 }
