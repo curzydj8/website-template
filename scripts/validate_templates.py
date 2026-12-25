@@ -43,12 +43,15 @@ for m in cat["templates"]:
         all(k in ly.get("deploy",{}) for k in ("build","release","monitor","logs","rollback")))
     checks["devices meta"]=all(k in meta.get("devices",{}) for k in ("desktop","tablet","mobile"))
     checks["five-layer section"]="五层构成" in h
+    cl=meta.get("contentLevels",{})
+    checks["content levels"]=isinstance(cl.get("level"),int) and len(cl.get("structure",[]))==cl["level"] and cl.get("baseline")==8
+    checks["detail finest"]=bool(meta.get("detail",{}).get("frontend",{}).get("components",{}).get("nav"))
     bad=[k for k,v in checks.items() if not v]
     if bad: fails.append((slug,bad))
 idx=open(os.path.join(TPL,"index.html"),encoding="utf-8").read()
 for token in ("fPrimary","fSecondary","fStyle","tpl-favs","compare","SYN","preview.html?slug="):
     if token not in idx: fails.append(("index",[f"missing {token}"]))
-for fname,tokens in (("preview.html",("1280","820","390")),("STACK.md",("前端","后端","数据库","管理后台","部署运维"))):
+for fname,tokens in (("preview.html",("1280","820","390")),("STACK.md",("前端","后端","数据库","管理后台","部署运维")),("TAXONOMY.md",("分类树","内容层级","组件"))):
     fp=os.path.join(TPL,fname)
     if not os.path.isfile(fp): fails.append((fname,["missing file"]))
     else:
