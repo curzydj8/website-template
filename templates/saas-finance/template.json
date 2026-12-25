@@ -1,0 +1,54 @@
+{
+ "id": "tpl-saas-finance",
+ "slug": "saas-finance",
+ "name": "财务 SaaS",
+ "brand": "账清云",
+ "tagline": "小微企业的账，一目了然",
+ "description": "记账、开票与报表自动生成。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "SaaS 官网",
+  "secondary": "SaaS",
+  "tertiary": "财务 SaaS"
+ },
+ "style": "居中 Center",
+ "layout": 1,
+ "accent": "#15803d",
+ "tags": [
+  "SaaS",
+  "财务 SaaS",
+  "SaaS 官网",
+  "自动记账",
+  "电子开票",
+  "税务提醒"
+ ],
+ "features": [
+  "自动记账",
+  "电子开票",
+  "税务提醒",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 91,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "saas-finance/index.html",
+ "metaFile": "saas-finance/template.json",
+ "updatedAt": "2026-12-25"
+}
