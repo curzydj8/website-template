@@ -8,3 +8,7 @@ backups/
 uploads/*
 !uploads/.gitkeep
 .dist.tmp/
+*.db
+*.db-wal
+*.db-shm
+.env

@@ -1,0 +1,6 @@
+# 样板运行时生成的 sqlite 数据库，不要提交
+*/data.db
+*/data.db-journal
+*/data.db-wal
+*/data.db-shm
+__pycache__/

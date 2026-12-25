@@ -5,6 +5,9 @@
 ```bash
 cd website-template
 python3 server.py        # http://127.0.0.1:8899
+# API 文档: /api/docs (OpenAPI 3.1: /api/openapi.json)
+# 3 套可运行全栈样板(企业官网/内容社区/作品资源库): 见 samples/README.md
+# SMTP 可选: 配 SMTP_HOST 等环境变量后找回密码真发邮件, 见 docs/API.md
 ```
 - 前台 `/`，列表 `/list`，详情 `/post/<id>`
 - 后台 `/admin`：改设置保存即时生效（CSS 变量注入，无需编译）

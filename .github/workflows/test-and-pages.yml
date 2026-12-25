@@ -44,6 +44,8 @@ jobs:
           CODE=$(curl -s -o /tmp/out -w '%{http_code}' -b /tmp/cj http://127.0.0.1:8899/api/users)
           test "$CODE" = "403" && grep -q must_change_password /tmp/out
           docker rm -f wt-ci
+      - name: OpenAPI spec in sync
+        run: python3 scripts/dump_openapi.py --check
       - name: Validate templates
         run: python3 scripts/validate_templates.py
       - name: Acceptance templates

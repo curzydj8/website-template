@@ -77,6 +77,15 @@ def m4(c):
 def m5(c):
     _add(c,'users','must_change_password','INTEGER DEFAULT 0')
 
+@migration(6, 'password-reset-smtp-optional')
+def m6(c):
+    # 找回密码: 只存令牌哈希, 一次性+30分钟过期; mail_log 只记发送结果不记正文/令牌
+    c.executescript("""CREATE TABLE IF NOT EXISTS password_resets(
+        token_hash TEXT PRIMARY KEY, name TEXT, expires INTEGER, used INTEGER DEFAULT 0, created TEXT);
+    CREATE TABLE IF NOT EXISTS mail_log(id INTEGER PRIMARY KEY, kind TEXT, recipient TEXT,
+        mode TEXT, sent INTEGER, created TEXT);
+    CREATE INDEX IF NOT EXISTS idx_resets_name ON password_resets(name,expires);""")
+
 def backup_db_file(src_path, dest_path):
     """在线一致备份(sqlite3 backup API, WAL 安全)。返回 (dest_path, sha256)。
     同时写 dest_path + '.sha256' 校验文件。源不存在/为空时抛错, 不生成假备份。"""

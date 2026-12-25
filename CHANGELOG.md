@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 Batch3：全栈 3 样板 + OpenAPI + SMTP 可选
+
+- 3 套可运行全栈样板 `samples/`（共享 `common.py` 小框架，零第三方依赖）：企业官网 corp-site（服务/案例/线索表单入库/管理员处理线索，:8901）、内容社区 community（注册/发帖/评论/点赞/越权删除 403/管理员隐藏，:8902）、作品资源库 resource-library（目录搜索筛选/收藏/评分/下载计数/投稿审核上架，:8903）。`tests/test_samples.py` 子进程真启动实测核心流程。
+- OpenAPI 3.1：`app/openapi.py` 规格 51 个路径，`GET /api/openapi.json` + `GET /api/docs` 接口列表页（无外部依赖），`docs/openapi.json` 导出并由 CI `scripts/dump_openapi.py --check` 校验同步。
+- SMTP 可选模块 `app/mailer.py`（环境变量配置，未配不影响任何功能）：找回密码全链路（`POST /api/password/forgot` 防枚举+限速、一次性令牌只存哈希 30 分钟、`POST /api/password/reset` 重置后旧会话全失效、`/reset-password` 页面，迁移 v6）、注册欢迎信、`GET /api/mail/status`（editor+，不含密钥）、发送结果记 `mail_log`。本地无 SMTP 时 `SITE_DEV_MAIL=1` 终端可见（生产勿开）。
+- 测试 25 → 36 项（主线 30 + 样板 6）全绿；ROADMAP/SPEC_15/API.md/README 同步。
+
 ## 2026-12-25 Batch2：质量实测 + 审计修复
 
 - 质量实测真跑（scripts/quality_audit.mjs，报告 templates/QUALITY.md）：82 模板 × 7 视口断点 574/574 通过（修 5 个侧栏模板横向溢出）；axe 全量 82/82 零 violations（修 label 不一致 410 节点、对比度 369 节点）；Lighthouse 12 大类代表 accessibility/seo/best-practices 全 100（performance 本机抖动，报告保留实测）。质量分三维（规则/实测/业务），业务分未测如实标注。

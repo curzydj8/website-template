@@ -34,7 +34,7 @@ class TestDomain(unittest.TestCase):
         c = db(); r = impact(c, 'token:color.blue.600'); c.close()
         self.assertIn('home', r['affectedPages'])
     def test_migrations_idempotent(self):
-        c = db(); self.assertEqual(migrate(c), [1, 2, 3, 4, 5]); self.assertEqual(migrate(c), [1, 2, 3, 4, 5]); c.close()
+        c = db(); self.assertEqual(migrate(c), [1, 2, 3, 4, 5, 6]); self.assertEqual(migrate(c), [1, 2, 3, 4, 5, 6]); c.close()
 
 BASE = 'http://127.0.0.1:8897'
 def req(method, path, body=None, cookie='', csrf=None):
@@ -78,7 +78,7 @@ class TestHTTP(unittest.TestCase):
     @classmethod
     def tearDownClass(cls): cls.srv.shutdown()
     def test_health_selfcheck(self):
-        self.assertEqual(req('GET', '/api/health')[1]['migrations'], [1, 2, 3, 4, 5])
+        self.assertEqual(req('GET', '/api/health')[1]['migrations'], [1, 2, 3, 4, 5, 6])
         self.assertTrue(req('GET', '/api/selfcheck')[1]['ok'])
     def test_security_headers_and_privacy(self):
         _, _, h = req('GET', '/api/health')
@@ -386,7 +386,8 @@ class TestHTTP(unittest.TestCase):
         old = os.path.join(tmp, 'old.db'); shutil.copy(LIVE_DB, old)
         # 把库退回 v4 状态: 删 v5 记录 + 删 must_change_password 列
         c = sqlite3.connect(old)
-        c.execute('delete from schema_migrations where version=5')
+        c.execute('delete from schema_migrations where version>=5')
+        c.execute('DROP TABLE IF EXISTS password_resets'); c.execute('DROP TABLE IF EXISTS mail_log')
         c.execute('ALTER TABLE users DROP COLUMN must_change_password'); c.commit(); c.close()
         env = {**os.environ, 'SITE_DB': old, 'SITE_BACKUP_DIR': bkdir}
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -394,14 +395,111 @@ class TestHTTP(unittest.TestCase):
                             'from app.db import db, migrate; c=db(); print(migrate(c))'],
                            cwd=root, env=env, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn('[1, 2, 3, 4, 5]', r.stdout)
-        pres = [f for f in os.listdir(bkdir) if f.startswith('pre-migration-v4-to-v5-') and f.endswith('.db')]
+        self.assertIn('[1, 2, 3, 4, 5, 6]', r.stdout)
+        pres = [f for f in os.listdir(bkdir) if f.startswith('pre-migration-v4-to-v6-') and f.endswith('.db')]
         self.assertEqual(len(pres), 1, os.listdir(bkdir))
         # 迁移前备份是 v4 状态且完整可读
         c = sqlite3.connect(os.path.join(bkdir, pres[0]))
         self.assertEqual(c.execute('PRAGMA integrity_check').fetchone()[0], 'ok')
         self.assertEqual([x[0] for x in c.execute('select version from schema_migrations order by version')],
                          [1, 2, 3, 4]); c.close()
+
+class TestBatch3OpenApiSmtp(unittest.TestCase):
+    """Batch3: OpenAPI 规格 + SMTP 可选 + 找回密码。HTTP 复用 TestHTTP 的服务(8897)。"""
+    @classmethod
+    def setUpClass(cls):
+        # TestHTTP 已起服务; 若单独跑本类则自己起
+        import socket
+        sk = socket.socket(); sk.settimeout(0.3)
+        try:
+            sk.connect(('127.0.0.1', 8897)); return  # 已有服务在跑(TestHTTP)
+        except OSError:
+            pass
+        finally:
+            sk.close()
+        import server
+        from http.server import ThreadingHTTPServer
+        cls.srv = ThreadingHTTPServer(('127.0.0.1', 8897), server.H)
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start(); time.sleep(0.3)
+    @classmethod
+    def tearDownClass(cls):
+        if getattr(cls, 'srv', None): cls.srv.shutdown(); cls.srv.server_close(); cls.srv = None
+
+    def test_openapi_spec_and_docs(self):
+        code, spec, _ = req('GET', '/api/openapi.json')
+        self.assertEqual(code, 200); self.assertEqual(spec['openapi'], '3.1.0')
+        for path in ('/api/login', '/api/password/forgot', '/api/password/reset', '/api/mail/status'):
+            self.assertIn(path, spec['paths'])
+        # docs/openapi.json 与规格同步
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        on_disk = json.load(open(os.path.join(root, 'docs', 'openapi.json')))
+        self.assertEqual(on_disk, spec)
+        # /api/docs 页面可达且含接口
+        r = urllib.request.Request(BASE + '/api/docs')
+        with urllib.request.urlopen(r) as resp:
+            html = resp.read().decode()
+        self.assertIn('/api/password/forgot', html)
+
+    def test_mailer_unconfigured_and_console(self):
+        from unittest.mock import patch
+        from app import mailer
+        with patch.dict(os.environ, {}, clear=False):
+            for k in ('SMTP_HOST', 'SITE_DEV_MAIL'):
+                os.environ.pop(k, None)
+            self.assertEqual(mailer.send_mail('a@b.c', 's', 'b')['mode'], 'unconfigured')
+            os.environ['SITE_DEV_MAIL'] = '1'
+            self.assertEqual(mailer.send_mail('a@b.c', 's', 'b')['mode'], 'console')
+            os.environ.pop('SITE_DEV_MAIL', None)
+            self.assertFalse(mailer.mail_status()['configured'])
+
+    def test_mailer_smtp_path_mocked(self):
+        from unittest.mock import patch, MagicMock
+        from app import mailer
+        fake = MagicMock()
+        fake.__enter__ = MagicMock(return_value=fake); fake.__exit__ = MagicMock(return_value=False)
+        env = {'SMTP_HOST': 'smtp.example.com', 'SMTP_PORT': '587', 'SMTP_USER': 'u@x.c',
+               'SMTP_PASS': 'secret-not-real', 'SMTP_FROM': 'u@x.c', 'SMTP_TLS': 'starttls'}
+        with patch.dict(os.environ, env), patch('app.mailer.smtplib.SMTP', return_value=fake) as smtp:
+            r = mailer.send_password_reset('user@x.c', 'user', 'tok123')
+        self.assertTrue(r['sent']); smtp.assert_called_once()
+        fake.starttls.assert_called_once(); fake.login.assert_called_once(); fake.send_message.assert_called_once()
+        msg = fake.send_message.call_args[0][0]
+        self.assertIn('reset-password?token=tok123', msg.get_content())
+
+    def test_password_forgot_reset_flow(self):
+        # 注册带邮箱用户(dev 邮件模式下拿 devToken 走全链路)
+        code, b, h = req('POST', '/api/register',
+                         {'name': 'resetuser', 'email': 'reset@x.c', 'password': 'old-pass-123'})
+        self.assertIn(code, (200, 409))
+        # 防枚举: 不存在的账号也 ok 且无 devToken
+        with_dev = dict(os.environ); os.environ['SITE_DEV_MAIL'] = '1'
+        try:
+            code, b, _ = req('POST', '/api/password/forgot', {'name': 'no-such-user', 'email': 'no@x.c'})
+            self.assertEqual(code, 200); self.assertTrue(b['ok']); self.assertNotIn('devToken', b)
+            code, b, _ = req('POST', '/api/password/forgot', {'name': 'resetuser', 'email': 'reset@x.c'})
+            self.assertEqual(code, 200); token = b['devToken']
+            # 错令牌拒绝
+            code, b, _ = req('POST', '/api/password/reset', {'token': 'wrong', 'password': 'new-pass-456'})
+            self.assertEqual(code, 400)
+            # 弱密码拒绝
+            code, b, _ = req('POST', '/api/password/reset', {'token': token, 'password': 'weak'})
+            self.assertEqual(code, 400)
+            # 正确重置 -> 旧密码失效, 新密码可登录, 令牌不可复用
+            code, b, _ = req('POST', '/api/password/reset', {'token': token, 'password': 'new-pass-456'})
+            self.assertEqual(code, 200, b)
+            code, b, _ = req('POST', '/api/password/reset', {'token': token, 'password': 'again-789x'})
+            self.assertEqual(code, 400)
+            code, b, _ = req('POST', '/api/login', {'name': 'resetuser', 'password': 'old-pass-123'})
+            self.assertEqual(code, 401)
+            code, b, _ = req('POST', '/api/login', {'name': 'resetuser', 'password': 'new-pass-456'})
+            self.assertEqual(code, 200, b)
+        finally:
+            os.environ.pop('SITE_DEV_MAIL', None)
+
+    def test_mail_status_requires_editor(self):
+        code, b, _ = req('GET', '/api/mail/status')
+        self.assertEqual(code, 401)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

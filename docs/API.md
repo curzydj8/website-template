@@ -59,6 +59,18 @@
 | GET/POST | `/api/users` | `user.manage`（admin+；授 admin/super_admin 需 super_admin；不能改自己角色；不能降级最后一个 super_admin；建号可带 `mustChangePassword: true`） |
 | POST | `/api/users/<name>/status` | `user.manage`；active/suspended/banned，非 active 踢 session；不能停用自己；非 super_admin 不能操作 super_admin |
 | DELETE | `/api/versions/<id>`、`/api/tokens/<name>`、`/api/uploads/<name>` | `content.update`；令牌/媒体仍被引用时 409 |
+| POST | `/api/password/forgot` | 找回密码：防枚举恒返回 ok；账号邮箱匹配才发一次性重置链接（30 分钟，令牌只存哈希）；5 次/小时/IP 限速；SMTP 可选（见下） |
+| POST | `/api/password/reset` | 凭令牌设新密码（强密码规则）；成功后旧会话全失效，令牌不可复用 |
+| GET | `/api/openapi.json`、`/api/docs` | OpenAPI 3.1 机器规格 / 无外部依赖的接口列表页（Batch3） |
+| GET | `/api/mail/status` | `audit.read`（editor+）；SMTP 是否配置与模式，不含账号密码 |
 | GET | `/admin`、`/editor` | editor 及以上（低等级 403；未登录跳 `/login`；强制改密跳 `/change-password`） |
 
 错误语义：400 参数/校验、401 未登录/密码不正确、403 越权/CSRF/停用/强制改密、404 不存在、409 版本冲突/重复/仍被引用、413 文件过大、429 限速。
+
+## SMTP（可选，Batch3）
+
+不配置也能跑全部功能；配置后注册欢迎信与找回密码链接真发邮件。环境变量：
+`SMTP_HOST`、`SMTP_PORT`（默认 587）、`SMTP_USER`、`SMTP_PASS`、`SMTP_FROM`、
+`SMTP_TLS=starttls|ssl|none`（默认 starttls）、`SITE_BASE_URL`（邮件链接站点地址）。
+本地调试无 SMTP 时设 `SITE_DEV_MAIL=1`：邮件打印到终端，找回接口额外返回 `devToken`（生产勿开）。
+发送结果记 `mail_log`（只记类型/收件人/模式/成败，不记正文与令牌）。

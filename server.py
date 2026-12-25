@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """完整网站模板 v3 — 零第三方依赖。分层: app.db(迁移/种子) app.domain(组件/令牌/依赖图) app.render(渲染/缓存/构建/发布) 本文件=HTTP层。"""
-import json, os, re, secrets, time, mimetypes, zipfile, io
+import json, os, re, secrets, time, mimetypes, zipfile, io, hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs, unquote
 from app.db import (ROOT, DB, UP, db, hashpw, seed, get_site, audit, emit, record_change, migrate,
@@ -8,6 +8,8 @@ from app.db import (ROOT, DB, UP, db, hashpw, seed, get_site, audit, emit, recor
 from app.domain import (COMPONENT_DEFS, validate_page, prop_diff, resolve_tokens, resolved_config,
                         deep_merge, build_graph, find_cycle, impact, references_to)
 from app.render import esc, shell, render_page, render_cached, published_posts, build_component, export_release
+from app.mailer import send_mail, send_password_reset, send_welcome, mail_status
+from app.openapi import SPEC as OPENAPI_SPEC
 
 seed()
 MAXUP = 5 * 1024 * 1024; IMGEXT = {'.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg'}
@@ -104,6 +106,21 @@ class H(BaseHTTPRequestHandler):
     def _get(self, p, q, c):
         if p == '/api/health':
             return self.sendj({'ok': True, 'migrations': migrate(c), 'time': time.strftime('%Y-%m-%d %H:%M:%S')})
+        if p == '/api/openapi.json':
+            return self.sendj(OPENAPI_SPEC)
+        if p == '/api/docs':
+            rows = ''.join(f'<tr><td>{m.upper()}</td><td><code>{esc(path)}</code></td>'
+                           f'<td>{esc(op.get("summary",""))}</td><td>{esc(op.get("description",""))}</td></tr>'
+                           for path, ops in OPENAPI_SPEC['paths'].items() for m, op in ops.items())
+            return self.sendhtml(shell(c, resolved_config(c),
+                '<h1>API 文档</h1><p>OpenAPI 3.1 规格: <a href="/api/openapi.json">/api/openapi.json</a>; '
+                '写接口需登录 session + X-CSRF-Token(先 GET /api/csrf)。</p>'
+                f'<table border="1" cellspacing="0" cellpadding="6">{rows}</table>', title='API 文档'))
+        if p == '/api/mail/status':
+            if not self.require(c, 'audit.read'): return
+            return self.sendj(mail_status())
+        if p == '/reset-password':
+            return self.sendf(os.path.join(ROOT, 'public', 'reset-password.html'))
         if p == '/api/selfcheck':
             checks = {}
             checks['db'] = bool(c.execute('select 1').fetchone())
@@ -364,7 +381,12 @@ class H(BaseHTTPRequestHandler):
                           (name, salt, h, email))
                 tok = secrets.token_hex(32)
                 c.execute('insert into sessions values(?,?,?)', (tok, name, now + 7 * 86400))
-                audit(c, name, 'register', ip); c.commit()
+                audit(c, name, 'register', ip)
+                if email:
+                    r = send_welcome(email, name)
+                    c.execute("insert into mail_log(kind,recipient,mode,sent,created) values('welcome',?,?,?,datetime('now'))",
+                              (email, r['mode'], 1 if r['sent'] else 0))
+                c.commit()
                 return self.sendj({'ok': True, 'user': name, 'role': 'user', 'label': ROLE_LABELS['user']}, headers={
                     'Set-Cookie': f'session={tok}; HttpOnly; Path=/; SameSite=Lax; Max-Age=604800'})
             if p == '/api/login':
@@ -386,6 +408,48 @@ class H(BaseHTTPRequestHandler):
                 return self.sendj({'ok': True, 'user': r['name'], 'role': r['role'],
                                    'mustChangePassword': bool(r['must_change_password'])}, headers={
                     'Set-Cookie': f'session={tok}; HttpOnly; Path=/; SameSite=Lax; Max-Age=604800'})
+            if p == '/api/password/forgot':
+                ip = self.client_address[0]; now = int(time.time()); d = self.body()
+                c.execute('delete from auth_attempts where ts<?', (now - 3600,))
+                if c.execute("select count(*) from auth_attempts where ip=? and action='forgot'", (ip,)).fetchone()[0] >= 5:
+                    return self.sendj({'error': '请求过多，1小时后再试'}, 429)
+                c.execute('insert into auth_attempts values(?,?,?)', (ip, 'forgot', now))
+                name = str(d.get('name', '')).strip(); email = str(d.get('email', '')).strip().lower()
+                row = c.execute('select name,email,status from users where name=?', (name,)).fetchone() if name else \
+                    c.execute('select name,email,status from users where email=?', (email,)).fetchone()
+                # 防账号枚举: 无论账号/邮箱是否存在都返回同样 ok; 仅匹配且 active 才真发
+                if row and row['email'] and (not email or email == row['email']) and (row['status'] or 'active') == 'active':
+                    token = secrets.token_urlsafe(32)
+                    c.execute('delete from password_resets where name=?', (row['name'],))
+                    c.execute("insert into password_resets values(?,?,?,0,datetime('now'))",
+                              (hashlib.sha256(token.encode()).hexdigest(), row['name'], now + 1800))
+                    r = send_password_reset(row['email'], row['name'], token)
+                    c.execute("insert into mail_log(kind,recipient,mode,sent,created) values('password_reset',?,?,?,datetime('now'))",
+                              (row['email'], r['mode'], 1 if r['sent'] else 0))
+                    audit(c, row['name'], 'password.forgot', ip, r['mode'])
+                    c.commit()
+                    out = {'ok': True, 'message': '如果账号与邮箱匹配，重置链接已发送（30分钟内有效）'}
+                    if os.environ.get('SITE_DEV_MAIL') == '1' and not r['sent']:
+                        out['devToken'] = token  # 仅开发模式: 无 SMTP 时终端/接口可见, 生产勿开
+                    return self.sendj(out)
+                c.commit()
+                return self.sendj({'ok': True, 'message': '如果账号与邮箱匹配，重置链接已发送（30分钟内有效）'})
+            if p == '/api/password/reset':
+                d = self.body(); token = str(d.get('token', '')); pw = str(d.get('password', ''))
+                if len(pw) < 8 or not re.search(r'[A-Za-z]', pw) or not re.search(r'\d', pw):
+                    return self.sendj({'error': '密码需至少8位且含字母和数字'}, 400)
+                if pw == DEFAULT_ADMIN_PASSWORD:
+                    return self.sendj({'error': '不能使用默认密码'}, 400)
+                th = hashlib.sha256(token.encode()).hexdigest()
+                row = c.execute('select name,expires,used from password_resets where token_hash=?', (th,)).fetchone()
+                if not row or row['used'] or row['expires'] < int(time.time()):
+                    return self.sendj({'error': '重置链接无效或已过期，请重新申请'}, 400)
+                salt, h = hashpw(pw)
+                c.execute('update users set salt=?,hash=?,must_change_password=0 where name=?', (salt, h, row['name']))
+                c.execute('update password_resets set used=1 where token_hash=?', (th,))
+                c.execute('delete from sessions where name=?', (row['name'],))  # 重置后旧会话全失效
+                audit(c, row['name'], 'password.reset', row['name']); c.commit()
+                return self.sendj({'ok': True, 'message': '密码已重置，请重新登录'})
             if p == '/api/deps/check':
                 d = self.body(); edges = [(e['src'], e['dst'], e.get('type', 'ref')) for e in d.get('edges', [])]
                 return self.sendj({'cycle': find_cycle(edges)})

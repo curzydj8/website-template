@@ -43,7 +43,7 @@ def collect(root, excludes):
             full = os.path.join(cur, n)
             rel = os.path.relpath(full, root).replace(os.sep, "/")
             if any(rel == e or rel.startswith(e + "/") for e in excludes): continue
-            if rel.endswith(".pyc") or n == ".DS_Store": continue
+            if rel.endswith((".pyc", ".db", ".db-wal", ".db-shm", ".sqlite", ".sqlite3")) or n in (".DS_Store", ".env"): continue
             files[rel] = full
     return files
 

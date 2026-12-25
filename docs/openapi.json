@@ -1,0 +1,1680 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "website-template API",
+  "version": "2.3.0",
+  "description": "零第三方依赖 Python 后端。写接口需 session cookie + X-CSRF-Token(先 GET /api/csrf);七级注册分级权限由服务端逐接口校验; SMTP 为可选模块(见 /api/mail/status)。"
+ },
+ "servers": [
+  {
+   "url": "/",
+   "description": "本站"
+  }
+ ],
+ "tags": [
+  {
+   "name": "系统"
+  },
+  {
+   "name": "账号"
+  },
+  {
+   "name": "用户管理"
+  },
+  {
+   "name": "配置"
+  },
+  {
+   "name": "内容"
+  },
+  {
+   "name": "互动"
+  },
+  {
+   "name": "运维"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "sessionCookie": {
+    "type": "apiKey",
+    "in": "cookie",
+    "name": "session",
+    "description": "登录/注册后下发; 写接口另需 X-CSRF-Token 头与 csrf cookie 一致"
+   }
+  }
+ },
+ "paths": {
+  "/api/health": {
+   "get": {
+    "summary": "健康检查(含迁移版本)",
+    "tags": [
+     "系统"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    }
+   }
+  },
+  "/api/selfcheck": {
+   "get": {
+    "summary": "自检: 数据库/页面schema/令牌/依赖环",
+    "tags": [
+     "系统"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    }
+   }
+  },
+  "/api/openapi.json": {
+   "get": {
+    "summary": "本 OpenAPI 规格",
+    "tags": [
+     "系统"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    }
+   }
+  },
+  "/api/settings": {
+   "get": {
+    "summary": "站点配置",
+    "tags": [
+     "配置"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    }
+   },
+   "put": {
+    "summary": "更新站点配置(乐观锁 _version)",
+    "tags": [
+     "配置"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 config.update",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "_version": {
+          "type": "integer"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/config/resolved": {
+   "get": {
+    "summary": "分层配置解析结果",
+    "tags": [
+     "配置"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   }
+  },
+  "/api/config/{scope}": {
+   "put": {
+    "summary": "写配置层(system/website/page:slug)",
+    "tags": [
+     "配置"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 config.update",
+    "parameters": [
+     {
+      "name": "scope",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   }
+  },
+  "/api/tokens": {
+   "get": {
+    "summary": "设计令牌三层解析",
+    "tags": [
+     "配置"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    }
+   }
+  },
+  "/api/tokens/{name}": {
+   "put": {
+    "summary": "改令牌(成环回滚)",
+    "tags": [
+     "配置"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 token.update",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "value": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "删令牌(被引用 409)",
+    "tags": [
+     "配置"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 content.delete",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   }
+  },
+  "/api/components": {
+   "get": {
+    "summary": "组件定义与构建状态",
+    "tags": [
+     "配置"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    }
+   }
+  },
+  "/api/components/{name}/build": {
+   "post": {
+    "summary": "构建组件",
+    "tags": [
+     "配置"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 page.update",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   }
+  },
+  "/api/register": {
+   "post": {
+    "summary": "注册(蜜罐+限速, 强密码)",
+    "tags": [
+     "账号"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "email": {
+          "type": "string"
+         },
+         "password": {
+          "type": "string"
+         },
+         "website": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/login": {
+   "post": {
+    "summary": "登录(限速, 返回 mustChangePassword)",
+    "tags": [
+     "账号"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "password": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/logout": {
+   "post": {
+    "summary": "登出",
+    "tags": [
+     "账号"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录"
+   }
+  },
+  "/api/csrf": {
+   "get": {
+    "summary": "领取 CSRF 令牌(cookie+返回值)",
+    "tags": [
+     "账号"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录"
+   }
+  },
+  "/api/me": {
+   "get": {
+    "summary": "当前用户/等级/权限(未登录为 guest)",
+    "tags": [
+     "账号"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    }
+   }
+  },
+  "/api/roles": {
+   "get": {
+    "summary": "七级注册分级与权限矩阵",
+    "tags": [
+     "账号"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    }
+   }
+  },
+  "/api/password": {
+   "post": {
+    "summary": "改密(验旧密码, 吊销其他会话)",
+    "tags": [
+     "账号"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "oldPassword": {
+          "type": "string"
+         },
+         "password": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/password/forgot": {
+   "post": {
+    "summary": "找回密码: 发一次性重置链接(防枚举, 恒返回 ok; SMTP 可选)",
+    "tags": [
+     "账号"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "email": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/password/reset": {
+   "post": {
+    "summary": "凭重置令牌设新密码(30分钟/一次性)",
+    "tags": [
+     "账号"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "token": {
+          "type": "string"
+         },
+         "password": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/mail/status": {
+   "get": {
+    "summary": "SMTP 配置状态(不含密钥)",
+    "tags": [
+     "系统"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 audit.read"
+   }
+  },
+  "/api/me/export": {
+   "get": {
+    "summary": "导出我的数据(不含密码哈希)",
+    "tags": [
+     "账号"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录"
+   }
+  },
+  "/api/me/delete": {
+   "post": {
+    "summary": "自助删除账号(验密码; 最后一个超管不可删)",
+    "tags": [
+     "账号"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "password": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/users": {
+   "get": {
+    "summary": "用户列表",
+    "tags": [
+     "用户管理"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 user.manage"
+   },
+   "post": {
+    "summary": "建/改用户与角色(admin 授予限超管)",
+    "tags": [
+     "用户管理"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 user.manage",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "password": {
+          "type": "string"
+         },
+         "role": {
+          "type": "string"
+         },
+         "mustChangePassword": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/users/{name}/status": {
+   "post": {
+    "summary": "停用/启用用户(停用踢会话)",
+    "tags": [
+     "用户管理"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 user.manage",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "status": {
+          "type": "string",
+          "enum": [
+           "active",
+           "suspended",
+           "banned"
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/pages/{slug}": {
+   "get": {
+    "summary": "页面 schema",
+    "tags": [
+     "内容"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   },
+   "put": {
+    "summary": "保存页面(校验+乐观锁)",
+    "tags": [
+     "内容"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 page.update",
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   }
+  },
+  "/api/pages/{slug}/draft": {
+   "get": {
+    "summary": "读草稿",
+    "tags": [
+     "内容"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 audit.read",
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   },
+   "put": {
+    "summary": "存草稿",
+    "tags": [
+     "内容"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 page.update",
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   }
+  },
+  "/api/posts": {
+   "get": {
+    "summary": "已发布文章(?all=1 全量限 editor+)",
+    "tags": [
+     "内容"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "parameters": [
+     {
+      "name": "all",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   },
+   "post": {
+    "summary": "新建文章",
+    "tags": [
+     "内容"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 content.update",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "title": {
+          "type": "string"
+         },
+         "body": {
+          "type": "string"
+         },
+         "cover": {
+          "type": "string"
+         },
+         "status": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/posts/{id}": {
+   "get": {
+    "summary": "文章详情",
+    "tags": [
+     "内容"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   },
+   "put": {
+    "summary": "改文章(乐观锁 version)",
+    "tags": [
+     "内容"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 content.update",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   },
+   "delete": {
+    "summary": "删文章(admin+)",
+    "tags": [
+     "内容"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 content.delete",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   }
+  },
+  "/api/posts/{id}/transition": {
+   "post": {
+    "summary": "文章状态流转 draft/published/archived",
+    "tags": [
+     "内容"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 content.update",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "status": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/comments": {
+   "get": {
+    "summary": "评论列表(visible)",
+    "tags": [
+     "互动"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   },
+   "post": {
+    "summary": "发评论(蜜罐+限速)",
+    "tags": [
+     "互动"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 comment.create",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "slug": {
+          "type": "string"
+         },
+         "body": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/comments/{id}/moderate": {
+   "post": {
+    "summary": "评论审核 visible/hidden",
+    "tags": [
+     "互动"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 comment.moderate",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "status": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/favorites": {
+   "post": {
+    "summary": "收藏/取消(积分+2/扣回防刷)",
+    "tags": [
+     "互动"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 template.favorite",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "slug": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/ratings": {
+   "post": {
+    "summary": "评分 1-5(首次+5分)",
+    "tags": [
+     "互动"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 template.rating",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "slug": {
+          "type": "string"
+         },
+         "score": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/submissions": {
+   "get": {
+    "summary": "投稿列表(审核者看全部, 其余看自己)",
+    "tags": [
+     "互动"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 submission.create"
+   },
+   "post": {
+    "summary": "投稿",
+    "tags": [
+     "互动"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 submission.create",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "title": {
+          "type": "string"
+         },
+         "slug": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/submissions/{id}/review": {
+   "post": {
+    "summary": "审核投稿(通过+50分并升 contributor)",
+    "tags": [
+     "互动"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 submission.review",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "approve": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/upload": {
+   "post": {
+    "summary": "上传图片(multipart, 5MB, 魔数校验)",
+    "tags": [
+     "内容"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 media.upload"
+   }
+  },
+  "/api/uploads/{name}": {
+   "delete": {
+    "summary": "删上传文件(被引用 409)",
+    "tags": [
+     "内容"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 content.delete",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   }
+  },
+  "/api/impact": {
+   "get": {
+    "summary": "依赖影响分析",
+    "tags": [
+     "系统"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "parameters": [
+     {
+      "name": "node",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   }
+  },
+  "/api/deps": {
+   "get": {
+    "summary": "依赖图与环检测",
+    "tags": [
+     "系统"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    }
+   }
+  },
+  "/api/deps/check": {
+   "post": {
+    "summary": "检查给定边是否成环",
+    "tags": [
+     "系统"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "edges": {
+          "type": "array"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/events": {
+   "get": {
+    "summary": "Outbox 事件",
+    "tags": [
+     "运维"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 audit.read"
+   }
+  },
+  "/api/events/dispatch": {
+   "post": {
+    "summary": "派发 Outbox 事件",
+    "tags": [
+     "运维"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 content.update"
+   }
+  },
+  "/api/audit": {
+   "get": {
+    "summary": "审计日志",
+    "tags": [
+     "运维"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 audit.read"
+   }
+  },
+  "/api/changes": {
+   "get": {
+    "summary": "变更记录",
+    "tags": [
+     "运维"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 audit.read"
+   }
+  },
+  "/api/versions": {
+   "get": {
+    "summary": "发布版本列表",
+    "tags": [
+     "运维"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 audit.read"
+   }
+  },
+  "/api/versions/{id}/rollback": {
+   "post": {
+    "summary": "回滚到版本快照",
+    "tags": [
+     "运维"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 release.publish",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   }
+  },
+  "/api/versions/{id}": {
+   "delete": {
+    "summary": "删版本(admin+)",
+    "tags": [
+     "运维"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 content.delete",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": ""
+     }
+    ]
+   }
+  },
+  "/api/publish": {
+   "post": {
+    "summary": "发布快照",
+    "tags": [
+     "运维"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 release.publish",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "note": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/export": {
+   "post": {
+    "summary": "静态导出 release",
+    "tags": [
+     "运维"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 release.publish",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "baseUrl": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/backup": {
+   "post": {
+    "summary": "整站备份 zip(DB+uploads)",
+    "tags": [
+     "运维"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 release.publish"
+   }
+  },
+  "/api/cache": {
+   "get": {
+    "summary": "渲染缓存清单",
+    "tags": [
+     "运维"
+    ],
+    "responses": {
+     "200": {
+      "description": "成功"
+     }
+    },
+    "security": [
+     {
+      "sessionCookie": []
+     }
+    ],
+    "description": "需登录且具备权限 audit.read"
+   }
+  }
+ }
+}
