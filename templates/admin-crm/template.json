@@ -1,0 +1,54 @@
+{
+ "id": "tpl-admin-crm",
+ "slug": "admin-crm",
+ "name": "CRM 后台",
+ "brand": "客达 CRM",
+ "tagline": "客户跟进，不再漏单",
+ "description": "线索、商机与回访提醒的一体化客户管理。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "后台控制台",
+  "secondary": "后台",
+  "tertiary": "CRM 后台"
+ },
+ "style": "侧边栏 Sidebar",
+ "layout": 3,
+ "accent": "#3f7d2c",
+ "tags": [
+  "后台",
+  "CRM 后台",
+  "后台控制台",
+  "线索管理",
+  "商机阶段",
+  "回访提醒"
+ ],
+ "features": [
+  "线索管理",
+  "商机阶段",
+  "回访提醒",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 93,
+  "qualityGrade": "A",
+  "complexity": "Medium"
+ },
+ "preview": "admin-crm/index.html",
+ "metaFile": "admin-crm/template.json",
+ "updatedAt": "2026-12-25"
+}
