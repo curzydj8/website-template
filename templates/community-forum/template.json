@@ -1,0 +1,54 @@
+{
+ "id": "tpl-community-forum",
+ "slug": "community-forum",
+ "name": "社区论坛",
+ "brand": "邻里圈",
+ "tagline": "同城邻里，互帮互助",
+ "description": "二手闲置、拼单团购与社区活动。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "社区门户",
+  "secondary": "社区",
+  "tertiary": "社区论坛"
+ },
+ "style": "Bento Grid",
+ "layout": 5,
+ "accent": "#65a30d",
+ "tags": [
+  "社区",
+  "社区论坛",
+  "社区门户",
+  "闲置交易",
+  "拼单团购",
+  "社区活动"
+ ],
+ "features": [
+  "闲置交易",
+  "拼单团购",
+  "社区活动",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 93,
+  "qualityGrade": "A",
+  "complexity": "Medium"
+ },
+ "preview": "community-forum/index.html",
+ "metaFile": "community-forum/template.json",
+ "updatedAt": "2026-12-25"
+}
