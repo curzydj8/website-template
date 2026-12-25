@@ -465,7 +465,7 @@
    "brand": "衡策咨询",
    "tagline": "把复杂问题，拆成可执行的下一步",
    "description": "为成长型企业提供战略、运营与数字化咨询，陪跑到结果落地。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -496,7 +496,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -530,7 +531,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -545,7 +546,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -705,7 +706,28 @@
    },
    "download": "downloads/corp-consulting.zip",
    "thumbnail": "thumbs/corp-consulting.svg",
-   "screenshot": "thumbs/corp-consulting.png"
+   "screenshot": "thumbs/corp-consulting.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公司与服务介绍",
+     "user": "留言咨询、下载资料、订阅",
+     "member": "内测方案与行业报告",
+     "contributor": "提交合作案例、编辑自己的资料",
+     "editor": "内容审核、线索管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-corp-manufacturing",
@@ -714,7 +736,7 @@
    "brand": "澄屿制造",
    "tagline": "精密制造，交付确定性",
    "description": "专注精密零部件与整机装配，服务新能源、医疗与工业自动化客户。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -745,7 +767,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -779,7 +802,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -794,7 +817,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -954,7 +977,28 @@
    },
    "download": "downloads/corp-manufacturing.zip",
    "thumbnail": "thumbs/corp-manufacturing.svg",
-   "screenshot": "thumbs/corp-manufacturing.png"
+   "screenshot": "thumbs/corp-manufacturing.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公司与服务介绍",
+     "user": "留言咨询、下载资料、订阅",
+     "member": "内测方案与行业报告",
+     "contributor": "提交合作案例、编辑自己的资料",
+     "editor": "内容审核、线索管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-blog-personal",
@@ -963,7 +1007,7 @@
    "brand": "慢读手记",
    "tagline": "慢慢读，认真写",
    "description": "记录技术、阅读与日常观察的个人博客，每周更新两篇。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -994,7 +1038,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -1028,7 +1073,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -1043,7 +1088,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -1203,7 +1248,28 @@
    },
    "download": "downloads/blog-personal.zip",
    "thumbnail": "thumbs/blog-personal.svg",
-   "screenshot": "thumbs/blog-personal.png"
+   "screenshot": "thumbs/blog-personal.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "阅读公开文章",
+     "user": "收藏、评分、评论、订阅",
+     "member": "抢先读内测专栏、投稿",
+     "contributor": "发表文章、编辑自己的稿件",
+     "editor": "审稿、排版发布、评论管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-blog-magazine",
@@ -1212,7 +1278,7 @@
    "brand": "棱镜周刊",
    "tagline": "一周大事，一次看清",
    "description": "科技、商业与文化的深度报道与数据图解。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -1243,7 +1309,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -1277,7 +1344,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -1292,7 +1359,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -1452,7 +1519,28 @@
    },
    "download": "downloads/blog-magazine.zip",
    "thumbnail": "thumbs/blog-magazine.svg",
-   "screenshot": "thumbs/blog-magazine.png"
+   "screenshot": "thumbs/blog-magazine.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "阅读公开文章",
+     "user": "收藏、评分、评论、订阅",
+     "member": "抢先读内测专栏、投稿",
+     "contributor": "发表文章、编辑自己的稿件",
+     "editor": "审稿、排版发布、评论管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-shop-fashion",
@@ -1461,7 +1549,7 @@
    "brand": "集盒选物",
    "tagline": "日常之物，认真挑选",
    "description": "小批量设计师服饰与生活用品，每周上新。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -1492,7 +1580,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -1526,7 +1615,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -1541,7 +1630,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -1703,7 +1792,28 @@
    },
    "download": "downloads/shop-fashion.zip",
    "thumbnail": "thumbs/shop-fashion.svg",
-   "screenshot": "thumbs/shop-fashion.png"
+   "screenshot": "thumbs/shop-fashion.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览商品与活动",
+     "user": "下单、收藏、评价、查订单",
+     "member": "内测新品与专属优惠券",
+     "contributor": "晒单投稿、编辑自己的评价",
+     "editor": "商品/订单/评价审核与上下架"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-shop-grocery",
@@ -1712,7 +1822,7 @@
    "brand": "青禾市集",
    "tagline": "今早摘的，今晚到家",
    "description": "同城生鲜直达，产地直采，坏果包赔。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -1743,7 +1853,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -1777,7 +1888,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -1792,7 +1903,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -1954,7 +2065,28 @@
    },
    "download": "downloads/shop-grocery.zip",
    "thumbnail": "thumbs/shop-grocery.svg",
-   "screenshot": "thumbs/shop-grocery.png"
+   "screenshot": "thumbs/shop-grocery.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览商品与活动",
+     "user": "下单、收藏、评价、查订单",
+     "member": "内测新品与专属优惠券",
+     "contributor": "晒单投稿、编辑自己的评价",
+     "editor": "商品/订单/评价审核与上下架"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-portfolio-designer",
@@ -1963,7 +2095,7 @@
    "brand": "方圆工作室",
    "tagline": "品牌与界面，一次做对",
    "description": "独立设计工作室，专注品牌识别与数字产品界面。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -1994,7 +2126,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -2028,7 +2161,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -2043,7 +2176,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -2202,7 +2335,28 @@
    },
    "download": "downloads/portfolio-designer.zip",
    "thumbnail": "thumbs/portfolio-designer.svg",
-   "screenshot": "thumbs/portfolio-designer.png"
+   "screenshot": "thumbs/portfolio-designer.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开作品",
+     "user": "收藏、留言、预约合作",
+     "member": "内测作品与源文件",
+     "contributor": "提交作品、编辑自己的作品集",
+     "editor": "作品审核、评论管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-portfolio-photographer",
@@ -2211,7 +2365,7 @@
    "brand": "光影集",
    "tagline": "用光，留住瞬间",
    "description": "人像、婚礼与商业摄影，档期开放预约。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -2242,7 +2396,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -2276,7 +2431,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -2291,7 +2446,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -2450,7 +2605,28 @@
    },
    "download": "downloads/portfolio-photographer.zip",
    "thumbnail": "thumbs/portfolio-photographer.svg",
-   "screenshot": "thumbs/portfolio-photographer.png"
+   "screenshot": "thumbs/portfolio-photographer.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开作品",
+     "user": "收藏、留言、预约合作",
+     "member": "内测作品与源文件",
+     "contributor": "提交作品、编辑自己的作品集",
+     "editor": "作品审核、评论管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-landing-saas",
@@ -2459,7 +2635,7 @@
    "brand": "云启 Cloudrise",
    "tagline": "团队协作，快人一步",
    "description": "任务、文档与会议纪要在一个工作台，免费开始。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -2490,7 +2666,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -2524,7 +2701,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -2539,7 +2716,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -2698,7 +2875,28 @@
    },
    "download": "downloads/landing-saas.zip",
    "thumbnail": "thumbs/landing-saas.svg",
-   "screenshot": "thumbs/landing-saas.png"
+   "screenshot": "thumbs/landing-saas.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览产品介绍",
+     "user": "注册试用、领取资料",
+     "member": "内测资格与优先体验",
+     "contributor": "提交使用反馈、编辑自己的案例",
+     "editor": "页面内容与线索审核"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-landing-app",
@@ -2707,7 +2905,7 @@
    "brand": "步履",
    "tagline": "每天走一万步，奖励自己",
    "description": "步数挑战与好友排行，把运动变成游戏。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -2738,7 +2936,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -2772,7 +2971,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -2787,7 +2986,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -2946,7 +3145,28 @@
    },
    "download": "downloads/landing-app.zip",
    "thumbnail": "thumbs/landing-app.svg",
-   "screenshot": "thumbs/landing-app.png"
+   "screenshot": "thumbs/landing-app.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览产品介绍",
+     "user": "注册试用、领取资料",
+     "member": "内测资格与优先体验",
+     "contributor": "提交使用反馈、编辑自己的案例",
+     "editor": "页面内容与线索审核"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-admin-analytics",
@@ -2955,7 +3175,7 @@
    "brand": "数衡控制台",
    "tagline": "业务数据，一屏看清",
    "description": "销售、用户与库存的实时指标与异常提醒。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -2986,7 +3206,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -3020,7 +3241,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -3035,7 +3256,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -3198,7 +3419,28 @@
    },
    "download": "downloads/admin-analytics.zip",
    "thumbnail": "thumbs/admin-analytics.svg",
-   "screenshot": "thumbs/admin-analytics.png"
+   "screenshot": "thumbs/admin-analytics.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "看演示数据",
+     "user": "查看授权范围内的报表",
+     "member": "内测模块与批量导出",
+     "contributor": "提交报表模板、编辑自己的配置",
+     "editor": "数据审核、配置发布、审计查看"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-admin-crm",
@@ -3207,7 +3449,7 @@
    "brand": "客达 CRM",
    "tagline": "客户跟进，不再漏单",
    "description": "线索、商机与回访提醒的一体化客户管理。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -3238,7 +3480,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -3272,7 +3515,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -3287,7 +3530,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -3450,7 +3693,28 @@
    },
    "download": "downloads/admin-crm.zip",
    "thumbnail": "thumbs/admin-crm.svg",
-   "screenshot": "thumbs/admin-crm.png"
+   "screenshot": "thumbs/admin-crm.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "看演示数据",
+     "user": "查看授权范围内的报表",
+     "member": "内测模块与批量导出",
+     "contributor": "提交报表模板、编辑自己的配置",
+     "editor": "数据审核、配置发布、审计查看"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-docs-dev",
@@ -3459,7 +3723,7 @@
    "brand": "DevDocs 示例",
    "tagline": "五分钟接入，稳定上线",
    "description": "API 参考、快速开始与最佳实践文档站。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -3490,7 +3754,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -3524,7 +3789,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -3539,7 +3804,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -3698,7 +3963,28 @@
    },
    "download": "downloads/docs-dev.zip",
    "thumbnail": "thumbs/docs-dev.svg",
-   "screenshot": "thumbs/docs-dev.png"
+   "screenshot": "thumbs/docs-dev.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "阅读公开文档",
+     "user": "收藏、反馈、订阅更新",
+     "member": "内测文档与离线包",
+     "contributor": "提交文档修订、编辑自己的条目",
+     "editor": "文档审核、版本发布"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-docs-help",
@@ -3707,7 +3993,7 @@
    "brand": "帮助中心",
    "tagline": "问题答案，先搜这里",
    "description": "账户、订单与售后的自助服务中心。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -3738,7 +4024,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -3772,7 +4059,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -3787,7 +4074,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -3946,7 +4233,28 @@
    },
    "download": "downloads/docs-help.zip",
    "thumbnail": "thumbs/docs-help.svg",
-   "screenshot": "thumbs/docs-help.png"
+   "screenshot": "thumbs/docs-help.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "阅读公开文档",
+     "user": "收藏、反馈、订阅更新",
+     "member": "内测文档与离线包",
+     "contributor": "提交文档修订、编辑自己的条目",
+     "editor": "文档审核、版本发布"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-restaurant-bistro",
@@ -3955,7 +4263,7 @@
    "brand": "江南小馆",
    "tagline": "家常味道，认真做菜",
    "description": "社区小馆，每日鲜市，当季菜单。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -3986,7 +4294,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -4020,7 +4329,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -4035,7 +4344,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -4195,7 +4504,28 @@
    },
    "download": "downloads/restaurant-bistro.zip",
    "thumbnail": "thumbs/restaurant-bistro.svg",
-   "screenshot": "thumbs/restaurant-bistro.png"
+   "screenshot": "thumbs/restaurant-bistro.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "看菜单与门店信息",
+     "user": "订座、点餐、收藏、评价",
+     "member": "内测新菜与会员日活动",
+     "contributor": "晒单投稿、编辑自己的评价",
+     "editor": "菜单/订单/评价审核"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-restaurant-cafe",
@@ -4204,7 +4534,7 @@
    "brand": "山外咖啡",
    "tagline": "一杯好咖啡，半日慢时光",
    "description": "自家烘焙豆，手冲与意式，宠物友好。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -4235,7 +4565,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -4269,7 +4600,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -4284,7 +4615,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -4444,7 +4775,28 @@
    },
    "download": "downloads/restaurant-cafe.zip",
    "thumbnail": "thumbs/restaurant-cafe.svg",
-   "screenshot": "thumbs/restaurant-cafe.png"
+   "screenshot": "thumbs/restaurant-cafe.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "看菜单与门店信息",
+     "user": "订座、点餐、收藏、评价",
+     "member": "内测新菜与会员日活动",
+     "contributor": "晒单投稿、编辑自己的评价",
+     "editor": "菜单/订单/评价审核"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-edu-courses",
@@ -4453,7 +4805,7 @@
    "brand": "青禾课堂",
    "tagline": "把难的，讲简单",
    "description": "编程、设计与职场技能的系统课程。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -4484,7 +4836,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -4518,7 +4871,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -4533,7 +4886,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -4693,7 +5046,28 @@
    },
    "download": "downloads/edu-courses.zip",
    "thumbnail": "thumbs/edu-courses.svg",
-   "screenshot": "thumbs/edu-courses.png"
+   "screenshot": "thumbs/edu-courses.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览课程与招生信息",
+     "user": "报名、收藏课程、留言咨询",
+     "member": "内测课程与学习资料包",
+     "contributor": "分享学习笔记、编辑自己的投稿",
+     "editor": "课程审核、学员与内容管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-edu-school",
@@ -4702,7 +5076,7 @@
    "brand": "明德学校",
    "tagline": "明德至善，知行合一",
    "description": "十二年一贯制学校，招生进行中。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -4733,7 +5107,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -4767,7 +5142,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -4782,7 +5157,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -4942,7 +5317,28 @@
    },
    "download": "downloads/edu-school.zip",
    "thumbnail": "thumbs/edu-school.svg",
-   "screenshot": "thumbs/edu-school.png"
+   "screenshot": "thumbs/edu-school.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览课程与招生信息",
+     "user": "报名、收藏课程、留言咨询",
+     "member": "内测课程与学习资料包",
+     "contributor": "分享学习笔记、编辑自己的投稿",
+     "editor": "课程审核、学员与内容管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-medical-clinic",
@@ -4951,7 +5347,7 @@
    "brand": "白塔诊所",
    "tagline": "小病不出社区",
    "description": "全科、儿科与慢病管理，预约就诊。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -4982,7 +5378,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -5016,7 +5413,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -5031,7 +5428,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -5191,7 +5588,28 @@
    },
    "download": "downloads/medical-clinic.zip",
    "thumbnail": "thumbs/medical-clinic.svg",
-   "screenshot": "thumbs/medical-clinic.png"
+   "screenshot": "thumbs/medical-clinic.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "查看科室与医生介绍",
+     "user": "在线预约、收藏、查报告入口",
+     "member": "复诊提醒与健康档案",
+     "contributor": "提交健康问答、编辑自己的记录",
+     "editor": "排班/公告审核、咨询管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-medical-dental",
@@ -5200,7 +5618,7 @@
    "brand": "皓齿口腔",
    "tagline": "让笑容更自信",
    "description": "种植、正畸与美学修复，数字化诊疗。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -5231,7 +5649,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -5265,7 +5684,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -5280,7 +5699,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -5440,7 +5859,28 @@
    },
    "download": "downloads/medical-dental.zip",
    "thumbnail": "thumbs/medical-dental.svg",
-   "screenshot": "thumbs/medical-dental.png"
+   "screenshot": "thumbs/medical-dental.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "查看科室与医生介绍",
+     "user": "在线预约、收藏、查报告入口",
+     "member": "复诊提醒与健康档案",
+     "contributor": "提交健康问答、编辑自己的记录",
+     "editor": "排班/公告审核、咨询管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-estate-agency",
@@ -5449,7 +5889,7 @@
    "brand": "安屿地产",
    "tagline": "找房，先看清再决定",
    "description": "真房源、实拍图与成交价透明查询。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -5480,7 +5920,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -5514,7 +5955,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -5529,7 +5970,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -5689,7 +6130,28 @@
    },
    "download": "downloads/estate-agency.zip",
    "thumbnail": "thumbs/estate-agency.svg",
-   "screenshot": "thumbs/estate-agency.png"
+   "screenshot": "thumbs/estate-agency.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览房源",
+     "user": "收藏、预约看房、价格提醒",
+     "member": "内测房源与成交数据",
+     "contributor": "发布房源线索、编辑自己的房源",
+     "editor": "房源审核、上下架管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-estate-rental",
@@ -5698,7 +6160,7 @@
    "brand": "栖迟公寓",
    "tagline": "拎包入住，长住优惠",
    "description": "青年长租公寓，月付押一，管家服务。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -5729,7 +6191,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -5763,7 +6226,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -5778,7 +6241,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -5938,7 +6401,28 @@
    },
    "download": "downloads/estate-rental.zip",
    "thumbnail": "thumbs/estate-rental.svg",
-   "screenshot": "thumbs/estate-rental.png"
+   "screenshot": "thumbs/estate-rental.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览房源",
+     "user": "收藏、预约看房、价格提醒",
+     "member": "内测房源与成交数据",
+     "contributor": "发布房源线索、编辑自己的房源",
+     "editor": "房源审核、上下架管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-event-conference",
@@ -5947,7 +6431,7 @@
    "brand": "未来峰会 2027",
    "tagline": "与行业同行，面对面",
    "description": "两天议程、40 位讲者与展区交流。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -5978,7 +6462,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -6012,7 +6497,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -6027,7 +6512,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -6187,7 +6672,28 @@
    },
    "download": "downloads/event-conference.zip",
    "thumbnail": "thumbs/event-conference.svg",
-   "screenshot": "thumbs/event-conference.png"
+   "screenshot": "thumbs/event-conference.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览活动信息",
+     "user": "报名、收藏、查票务",
+     "member": "内测活动与优先购票",
+     "contributor": "提交活动方案、编辑自己的活动",
+     "editor": "活动审核、票务管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-event-wedding",
@@ -6196,7 +6702,7 @@
    "brand": "拾光婚礼",
    "tagline": "把日子，过成纪念",
    "description": "婚礼策划、摄影与场地一站式服务。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -6227,7 +6733,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -6261,7 +6768,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -6276,7 +6783,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -6436,7 +6943,28 @@
    },
    "download": "downloads/event-wedding.zip",
    "thumbnail": "thumbs/event-wedding.svg",
-   "screenshot": "thumbs/event-wedding.png"
+   "screenshot": "thumbs/event-wedding.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览活动信息",
+     "user": "报名、收藏、查票务",
+     "member": "内测活动与优先购票",
+     "contributor": "提交活动方案、编辑自己的活动",
+     "editor": "活动审核、票务管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-saas-ai",
@@ -6445,7 +6973,7 @@
    "brand": "智答 AI",
    "tagline": "客服答得快，客户更满意",
    "description": "接入知识库的智能客服，准确率可查。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -6476,7 +7004,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -6510,7 +7039,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -6525,7 +7054,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -6687,7 +7216,28 @@
    },
    "download": "downloads/saas-ai.zip",
    "thumbnail": "thumbs/saas-ai.svg",
-   "screenshot": "thumbs/saas-ai.png"
+   "screenshot": "thumbs/saas-ai.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "看产品介绍与定价",
+     "user": "开通试用、收藏方案、提工单",
+     "member": "内测功能与高级报表",
+     "contributor": "提交模板/插件、编辑自己的作品",
+     "editor": "功能开关、内容与工单审核"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-saas-finance",
@@ -6696,7 +7246,7 @@
    "brand": "账清云",
    "tagline": "小微企业的账，一目了然",
    "description": "记账、开票与报表自动生成。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -6727,7 +7277,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -6761,7 +7312,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -6776,7 +7327,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -6938,7 +7489,28 @@
    },
    "download": "downloads/saas-finance.zip",
    "thumbnail": "thumbs/saas-finance.svg",
-   "screenshot": "thumbs/saas-finance.png"
+   "screenshot": "thumbs/saas-finance.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "看产品介绍与定价",
+     "user": "开通试用、收藏方案、提工单",
+     "member": "内测功能与高级报表",
+     "contributor": "提交模板/插件、编辑自己的作品",
+     "editor": "功能开关、内容与工单审核"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-travel-hotel",
@@ -6947,7 +7519,7 @@
    "brand": "山外民宿",
    "tagline": "住进山里，睡个好觉",
    "description": "山间民宿，温泉、徒步与在地早餐。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -6978,7 +7550,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -7012,7 +7585,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -7027,7 +7600,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -7187,7 +7760,28 @@
    },
    "download": "downloads/travel-hotel.zip",
    "thumbnail": "thumbs/travel-hotel.svg",
-   "screenshot": "thumbs/travel-hotel.png"
+   "screenshot": "thumbs/travel-hotel.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览线路与房型",
+     "user": "预订、收藏、查订单",
+     "member": "内测线路与专属房价",
+     "contributor": "游记投稿、编辑自己的行程",
+     "editor": "产品审核、订单管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-travel-agency",
@@ -7196,7 +7790,7 @@
    "brand": "远行假期",
    "tagline": "路线有人替你踩过",
    "description": "小团定制与自由行打包服务。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -7227,7 +7821,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -7261,7 +7856,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -7276,7 +7871,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -7436,7 +8031,28 @@
    },
    "download": "downloads/travel-agency.zip",
    "thumbnail": "thumbs/travel-agency.svg",
-   "screenshot": "thumbs/travel-agency.png"
+   "screenshot": "thumbs/travel-agency.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览线路与房型",
+     "user": "预订、收藏、查订单",
+     "member": "内测线路与专属房价",
+     "contributor": "游记投稿、编辑自己的行程",
+     "editor": "产品审核、订单管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-fitness-gym",
@@ -7445,7 +8061,7 @@
    "brand": "力场健身",
    "tagline": "练一次，算一次",
    "description": "月卡灵活，私教与团课齐全。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -7476,7 +8092,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -7510,7 +8127,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -7525,7 +8142,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -7685,7 +8302,28 @@
    },
    "download": "downloads/fitness-gym.zip",
    "thumbnail": "thumbs/fitness-gym.svg",
-   "screenshot": "thumbs/fitness-gym.png"
+   "screenshot": "thumbs/fitness-gym.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-beauty-salon",
@@ -7694,7 +8332,7 @@
    "brand": "花间集",
    "tagline": "把状态，养回来",
    "description": "皮肤管理、美甲与造型预约。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -7725,7 +8363,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -7759,7 +8398,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -7774,7 +8413,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -7934,7 +8573,28 @@
    },
    "download": "downloads/beauty-salon.zip",
    "thumbnail": "thumbs/beauty-salon.svg",
-   "screenshot": "thumbs/beauty-salon.png"
+   "screenshot": "thumbs/beauty-salon.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-pet-service",
@@ -7943,7 +8603,7 @@
    "brand": "毛球生活馆",
    "tagline": "毛孩子的第二个家",
    "description": "洗护、寄养与宠物用品一站式。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -7974,7 +8634,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -8008,7 +8669,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -8023,7 +8684,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -8183,7 +8844,28 @@
    },
    "download": "downloads/pet-service.zip",
    "thumbnail": "thumbs/pet-service.svg",
-   "screenshot": "thumbs/pet-service.png"
+   "screenshot": "thumbs/pet-service.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-nonprofit-charity",
@@ -8192,7 +8874,7 @@
    "brand": "微光基金会",
    "tagline": "每一份善意，都有回音",
    "description": "助学与乡村图书项目，财务公开。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -8223,7 +8905,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -8257,7 +8940,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -8272,7 +8955,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -8432,7 +9115,28 @@
    },
    "download": "downloads/nonprofit-charity.zip",
    "thumbnail": "thumbs/nonprofit-charity.svg",
-   "screenshot": "thumbs/nonprofit-charity.png"
+   "screenshot": "thumbs/nonprofit-charity.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-pet-clinic",
@@ -8441,7 +9145,7 @@
    "brand": "安宠动物医院",
    "tagline": "毛孩子的健康管家",
    "description": "疫苗、绝育与内科诊疗，24 小时急诊。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -8472,7 +9176,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -8506,7 +9211,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -8521,7 +9226,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -8681,7 +9386,28 @@
    },
    "download": "downloads/pet-clinic.zip",
    "thumbnail": "thumbs/pet-clinic.svg",
-   "screenshot": "thumbs/pet-clinic.png"
+   "screenshot": "thumbs/pet-clinic.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-nonprofit-volunteer",
@@ -8690,7 +9416,7 @@
    "brand": "城市守护者",
    "tagline": "周末两小时，改变一点点",
    "description": "社区服务、环保行动与支教志愿者招募。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -8721,7 +9447,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -8755,7 +9482,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -8770,7 +9497,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -8930,7 +9657,28 @@
    },
    "download": "downloads/nonprofit-volunteer.zip",
    "thumbnail": "thumbs/nonprofit-volunteer.svg",
-   "screenshot": "thumbs/nonprofit-volunteer.png"
+   "screenshot": "thumbs/nonprofit-volunteer.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-legal-lawfirm",
@@ -8939,7 +9687,7 @@
    "brand": "正衡律师事务所",
    "tagline": "专业的事，交给专业的人",
    "description": "公司、劳动与婚姻家事法律服务。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -8970,7 +9718,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -9004,7 +9753,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -9019,7 +9768,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -9180,7 +9929,28 @@
    },
    "download": "downloads/legal-lawfirm.zip",
    "thumbnail": "thumbs/legal-lawfirm.svg",
-   "screenshot": "thumbs/legal-lawfirm.png"
+   "screenshot": "thumbs/legal-lawfirm.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-finance-advisor",
@@ -9189,7 +9959,7 @@
    "brand": "稳进财富",
    "tagline": "先保本，再增值",
    "description": "家庭资产配置与保险规划咨询。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -9220,7 +9990,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -9254,7 +10025,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -9269,7 +10040,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -9430,7 +10201,28 @@
    },
    "download": "downloads/finance-advisor.zip",
    "thumbnail": "thumbs/finance-advisor.svg",
-   "screenshot": "thumbs/finance-advisor.png"
+   "screenshot": "thumbs/finance-advisor.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-utility-coming-soon",
@@ -9439,7 +10231,7 @@
    "brand": "星尘工坊",
    "tagline": "新产品，正在路上",
    "description": "留下邮箱，上线第一时间通知你。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -9470,7 +10262,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -9504,7 +10297,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -9519,7 +10312,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -9676,7 +10469,28 @@
    },
    "download": "downloads/utility-coming-soon.zip",
    "thumbnail": "thumbs/utility-coming-soon.svg",
-   "screenshot": "thumbs/utility-coming-soon.png"
+   "screenshot": "thumbs/utility-coming-soon.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "使用公开功能",
+     "user": "保存记录、收藏、反馈",
+     "member": "内测功能与高级额度",
+     "contributor": "提交工具/模板、编辑自己的作品",
+     "editor": "内容审核、配置发布"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-utility-404",
@@ -9685,7 +10499,7 @@
    "brand": "迷路站",
    "tagline": "这一页，走丢了",
    "description": "链接可能已失效，回到首页或搜索你想找的内容。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -9716,7 +10530,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -9750,7 +10565,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -9765,7 +10580,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -9922,7 +10737,28 @@
    },
    "download": "downloads/utility-404.zip",
    "thumbnail": "thumbs/utility-404.svg",
-   "screenshot": "thumbs/utility-404.png"
+   "screenshot": "thumbs/utility-404.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "使用公开功能",
+     "user": "保存记录、收藏、反馈",
+     "member": "内测功能与高级额度",
+     "contributor": "提交工具/模板、编辑自己的作品",
+     "editor": "内容审核、配置发布"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-auth-login",
@@ -9931,7 +10767,7 @@
    "brand": "云启账户",
    "tagline": "欢迎回来",
    "description": "登录后继续你的工作，支持邮箱与手机号。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -9962,7 +10798,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -9996,7 +10833,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -10011,7 +10848,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -10168,7 +11005,28 @@
    },
    "download": "downloads/auth-login.zip",
    "thumbnail": "thumbs/auth-login.svg",
-   "screenshot": "thumbs/auth-login.png"
+   "screenshot": "thumbs/auth-login.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "使用公开功能",
+     "user": "保存记录、收藏、反馈",
+     "member": "内测功能与高级额度",
+     "contributor": "提交工具/模板、编辑自己的作品",
+     "editor": "内容审核、配置发布"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-auth-modal",
@@ -10177,7 +11035,7 @@
    "brand": "浮层账户",
    "tagline": "一分钟完成注册",
    "description": "不离开当前页面，弹窗内完成登录注册。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -10208,7 +11066,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -10242,7 +11101,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -10257,7 +11116,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -10414,7 +11273,28 @@
    },
    "download": "downloads/auth-modal.zip",
    "thumbnail": "thumbs/auth-modal.svg",
-   "screenshot": "thumbs/auth-modal.png"
+   "screenshot": "thumbs/auth-modal.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "使用公开功能",
+     "user": "保存记录、收藏、反馈",
+     "member": "内测功能与高级额度",
+     "contributor": "提交工具/模板、编辑自己的作品",
+     "editor": "内容审核、配置发布"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-saas-status",
@@ -10423,7 +11303,7 @@
    "brand": "云启状态",
    "tagline": "服务运行状态，一目了然",
    "description": "实时可用率、故障公告与维护计划。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -10454,7 +11334,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -10488,7 +11369,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -10503,7 +11384,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -10660,7 +11541,28 @@
    },
    "download": "downloads/saas-status.zip",
    "thumbnail": "thumbs/saas-status.svg",
-   "screenshot": "thumbs/saas-status.png"
+   "screenshot": "thumbs/saas-status.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "使用公开功能",
+     "user": "保存记录、收藏、反馈",
+     "member": "内测功能与高级额度",
+     "contributor": "提交工具/模板、编辑自己的作品",
+     "editor": "内容审核、配置发布"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-landing-waitlist",
@@ -10669,7 +11571,7 @@
    "brand": "回声 Echo",
    "tagline": "把会议，变成可搜索的记忆",
    "description": "加入等待名单，首批开放时优先邀请。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -10700,7 +11602,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -10734,7 +11637,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -10749,7 +11652,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -10908,7 +11811,28 @@
    },
    "download": "downloads/landing-waitlist.zip",
    "thumbnail": "thumbs/landing-waitlist.svg",
-   "screenshot": "thumbs/landing-waitlist.png"
+   "screenshot": "thumbs/landing-waitlist.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览产品介绍",
+     "user": "注册试用、领取资料",
+     "member": "内测资格与优先体验",
+     "contributor": "提交使用反馈、编辑自己的案例",
+     "editor": "页面内容与线索审核"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-creator-newsletter",
@@ -10917,7 +11841,7 @@
    "brand": "独立周刊",
    "tagline": "每周一封，讲清一个问题",
    "description": "商业、技术与个人成长的独立写作。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -10948,7 +11872,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -10982,7 +11907,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -10997,7 +11922,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -11157,7 +12082,28 @@
    },
    "download": "downloads/creator-newsletter.zip",
    "thumbnail": "thumbs/creator-newsletter.svg",
-   "screenshot": "thumbs/creator-newsletter.png"
+   "screenshot": "thumbs/creator-newsletter.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "阅读公开文章",
+     "user": "收藏、评分、评论、订阅",
+     "member": "抢先读内测专栏、投稿",
+     "contributor": "发表文章、编辑自己的稿件",
+     "editor": "审稿、排版发布、评论管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-blog-tech",
@@ -11166,7 +12112,7 @@
    "brand": "码农手记",
    "tagline": "代码之外，还有生活",
    "description": "工程实践、工具与开源项目记录。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -11197,7 +12143,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -11231,7 +12178,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -11246,7 +12193,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -11406,7 +12353,28 @@
    },
    "download": "downloads/blog-tech.zip",
    "thumbnail": "thumbs/blog-tech.svg",
-   "screenshot": "thumbs/blog-tech.png"
+   "screenshot": "thumbs/blog-tech.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "阅读公开文章",
+     "user": "收藏、评分、评论、订阅",
+     "member": "抢先读内测专栏、投稿",
+     "contributor": "发表文章、编辑自己的稿件",
+     "editor": "审稿、排版发布、评论管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-portfolio-developer",
@@ -11415,7 +12383,7 @@
    "brand": "林澈 · 全栈开发",
    "tagline": "把想法，做成产品",
    "description": "全栈工程师，专注 Web 应用与自动化工具。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -11446,7 +12414,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -11480,7 +12449,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -11495,7 +12464,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -11654,7 +12623,28 @@
    },
    "download": "downloads/portfolio-developer.zip",
    "thumbnail": "thumbs/portfolio-developer.svg",
-   "screenshot": "thumbs/portfolio-developer.png"
+   "screenshot": "thumbs/portfolio-developer.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开作品",
+     "user": "收藏、留言、预约合作",
+     "member": "内测作品与源文件",
+     "contributor": "提交作品、编辑自己的作品集",
+     "editor": "作品审核、评论管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-crypto-web3",
@@ -11663,7 +12653,7 @@
    "brand": "链衡 Chain",
    "tagline": "资产上链，规则透明",
    "description": "数字资产托管与合规审计工具。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -11694,7 +12684,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -11728,7 +12719,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -11743,7 +12734,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -11904,7 +12895,28 @@
    },
    "download": "downloads/crypto-web3.zip",
    "thumbnail": "thumbs/crypto-web3.svg",
-   "screenshot": "thumbs/crypto-web3.png"
+   "screenshot": "thumbs/crypto-web3.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-marketing-agency",
@@ -11913,7 +12925,7 @@
    "brand": "增长工坊",
    "tagline": "让好产品，被更多人看见",
    "description": "品牌、内容与投放的一体化增长服务。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -11944,7 +12956,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -11978,7 +12991,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -11993,7 +13006,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -12153,7 +13166,28 @@
    },
    "download": "downloads/marketing-agency.zip",
    "thumbnail": "thumbs/marketing-agency.svg",
-   "screenshot": "thumbs/marketing-agency.png"
+   "screenshot": "thumbs/marketing-agency.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公司与服务介绍",
+     "user": "留言咨询、下载资料、订阅",
+     "member": "内测方案与行业报告",
+     "contributor": "提交合作案例、编辑自己的资料",
+     "editor": "内容审核、线索管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-gov-portal",
@@ -12162,7 +13196,7 @@
    "brand": "临江市政务服务",
    "tagline": "办事，一次办好",
    "description": "政务公开、在线办事与便民服务入口。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -12193,7 +13227,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -12227,7 +13262,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -12242,7 +13277,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -12402,7 +13437,28 @@
    },
    "download": "downloads/gov-portal.zip",
    "thumbnail": "thumbs/gov-portal.svg",
-   "screenshot": "thumbs/gov-portal.png"
+   "screenshot": "thumbs/gov-portal.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "查询公开办事指南",
+     "user": "预约、收藏事项、查进度",
+     "member": "材料预审与优先窗口",
+     "contributor": "提交便民信息、编辑自己的申报",
+     "editor": "事项审核、公告发布"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-community-forum",
@@ -12411,7 +13467,7 @@
    "brand": "邻里圈",
    "tagline": "同城邻里，互帮互助",
    "description": "二手闲置、拼单团购与社区活动。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -12442,7 +13498,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -12476,7 +13533,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -12491,7 +13548,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -12652,7 +13709,28 @@
    },
    "download": "downloads/community-forum.zip",
    "thumbnail": "thumbs/community-forum.svg",
-   "screenshot": "thumbs/community-forum.png"
+   "screenshot": "thumbs/community-forum.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开帖子",
+     "user": "发帖、评论、收藏、关注",
+     "member": "内测板块与活动优先报名",
+     "contributor": "精华投稿、编辑自己的帖子",
+     "editor": "帖子审核、版务与评论管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-news-portal",
@@ -12661,7 +13739,7 @@
    "brand": "江城新闻",
    "tagline": "本地大事，第一时间",
    "description": "本地新闻、民生服务与专题报道。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -12692,7 +13770,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -12726,7 +13805,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -12741,7 +13820,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -12901,7 +13980,28 @@
    },
    "download": "downloads/news-portal.zip",
    "thumbnail": "thumbs/news-portal.svg",
-   "screenshot": "thumbs/news-portal.png"
+   "screenshot": "thumbs/news-portal.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "阅读公开文章",
+     "user": "收藏、评分、评论、订阅",
+     "member": "抢先读内测专栏、投稿",
+     "contributor": "发表文章、编辑自己的稿件",
+     "editor": "审稿、排版发布、评论管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-saas-pricing",
@@ -12910,7 +14010,7 @@
    "brand": "云启定价",
    "tagline": "按需付费，透明无坑",
    "description": "月付年付灵活切换，随时升降级。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -12941,7 +14041,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -12975,7 +14076,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -12990,7 +14091,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -13152,7 +14253,28 @@
    },
    "download": "downloads/saas-pricing.zip",
    "thumbnail": "thumbs/saas-pricing.svg",
-   "screenshot": "thumbs/saas-pricing.png"
+   "screenshot": "thumbs/saas-pricing.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "看产品介绍与定价",
+     "user": "开通试用、收藏方案、提工单",
+     "member": "内测功能与高级报表",
+     "contributor": "提交模板/插件、编辑自己的作品",
+     "editor": "功能开关、内容与工单审核"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-game-indie",
@@ -13161,7 +14283,7 @@
    "brand": "像素原野",
    "tagline": "种田、探险、交朋友",
    "description": "独立农场冒险游戏，抢先体验开放中。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -13192,7 +14314,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -13226,7 +14349,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -13241,7 +14364,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -13401,7 +14524,28 @@
    },
    "download": "downloads/game-indie.zip",
    "thumbnail": "thumbs/game-indie.svg",
-   "screenshot": "thumbs/game-indie.png"
+   "screenshot": "thumbs/game-indie.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览游戏介绍",
+     "user": "预约、收藏、参与测试报名",
+     "member": "内测资格与专属道具",
+     "contributor": "提交攻略/Mod、编辑自己的作品",
+     "editor": "内容审核、活动管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-music-band",
@@ -13410,7 +14554,7 @@
    "brand": "夜航乐队",
    "tagline": "新专辑《夜航》已上线",
    "description": "巡演、周边与歌迷社区。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -13441,7 +14585,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -13475,7 +14620,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -13490,7 +14635,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -13650,7 +14795,28 @@
    },
    "download": "downloads/music-band.zip",
    "thumbnail": "thumbs/music-band.svg",
-   "screenshot": "thumbs/music-band.png"
+   "screenshot": "thumbs/music-band.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "试听公开曲目",
+     "user": "收藏、关注、留言",
+     "member": "内测新歌与演出优先票",
+     "contributor": "上传作品、编辑自己的专辑",
+     "editor": "作品审核、演出管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-auto-dealer",
@@ -13659,7 +14825,7 @@
    "brand": "驰远汽车",
    "tagline": "试驾一次，再决定",
    "description": "新能源车型现车，置换补贴。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -13690,7 +14856,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -13724,7 +14891,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -13739,7 +14906,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -13899,7 +15066,28 @@
    },
    "download": "downloads/auto-dealer.zip",
    "thumbnail": "thumbs/auto-dealer.svg",
-   "screenshot": "thumbs/auto-dealer.png"
+   "screenshot": "thumbs/auto-dealer.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览车型与报价",
+     "user": "预约试驾、收藏、询价",
+     "member": "内测新车与专属金融方案",
+     "contributor": "车主投稿、编辑自己的用车记录",
+     "editor": "车型/线索审核管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-home-interior",
@@ -13908,7 +15096,7 @@
    "brand": "木白家居",
    "tagline": "把家，装成喜欢的样子",
    "description": "全屋定制与软装搭配服务。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -13939,7 +15127,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -13973,7 +15162,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -13988,7 +15177,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -14148,7 +15337,28 @@
    },
    "download": "downloads/home-interior.zip",
    "thumbnail": "thumbs/home-interior.svg",
-   "screenshot": "thumbs/home-interior.png"
+   "screenshot": "thumbs/home-interior.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览案例与产品",
+     "user": "收藏、预约量房、询价",
+     "member": "内测新品与设计方案包",
+     "contributor": "晒家投稿、编辑自己的案例",
+     "editor": "案例审核、线索管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-kids-edu",
@@ -14157,7 +15367,7 @@
    "brand": "小芽成长",
    "tagline": "玩中学，学中乐",
    "description": "3-12 岁素质课程与托管。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -14188,7 +15398,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -14222,7 +15433,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -14237,7 +15448,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -14397,7 +15608,28 @@
    },
    "download": "downloads/kids-edu.zip",
    "thumbnail": "thumbs/kids-edu.svg",
-   "screenshot": "thumbs/kids-edu.png"
+   "screenshot": "thumbs/kids-edu.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览课程与招生信息",
+     "user": "报名、收藏课程、留言咨询",
+     "member": "内测课程与学习资料包",
+     "contributor": "分享学习笔记、编辑自己的投稿",
+     "editor": "课程审核、学员与内容管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-shop-digital",
@@ -14406,7 +15638,7 @@
    "brand": "极客数码",
    "tagline": "新品首发，现货直达",
    "description": "手机、电脑与智能硬件。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -14437,7 +15669,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -14471,7 +15704,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -14486,7 +15719,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -14648,7 +15881,28 @@
    },
    "download": "downloads/shop-digital.zip",
    "thumbnail": "thumbs/shop-digital.svg",
-   "screenshot": "thumbs/shop-digital.png"
+   "screenshot": "thumbs/shop-digital.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览商品与活动",
+     "user": "下单、收藏、评价、查订单",
+     "member": "内测新品与专属优惠券",
+     "contributor": "晒单投稿、编辑自己的评价",
+     "editor": "商品/订单/评价审核与上下架"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-food-delivery",
@@ -14657,7 +15911,7 @@
    "brand": "快饭团",
    "tagline": "30 分钟，热饭到手",
    "description": "附近商家在线点餐配送。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -14688,7 +15942,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -14722,7 +15977,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -14737,7 +15992,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -14897,7 +16152,28 @@
    },
    "download": "downloads/food-delivery.zip",
    "thumbnail": "thumbs/food-delivery.svg",
-   "screenshot": "thumbs/food-delivery.png"
+   "screenshot": "thumbs/food-delivery.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "看菜单与门店信息",
+     "user": "订座、点餐、收藏、评价",
+     "member": "内测新菜与会员日活动",
+     "contributor": "晒单投稿、编辑自己的评价",
+     "editor": "菜单/订单/评价审核"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-travel-camp",
@@ -14906,7 +16182,7 @@
    "brand": "星野营地",
    "tagline": "睡在星空下",
    "description": "拎包露营、篝火与观星。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -14937,7 +16213,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -14971,7 +16248,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -14986,7 +16263,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -15146,7 +16423,28 @@
    },
    "download": "downloads/travel-camp.zip",
    "thumbnail": "thumbs/travel-camp.svg",
-   "screenshot": "thumbs/travel-camp.png"
+   "screenshot": "thumbs/travel-camp.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览线路与房型",
+     "user": "预订、收藏、查订单",
+     "member": "内测线路与专属房价",
+     "contributor": "游记投稿、编辑自己的行程",
+     "editor": "产品审核、订单管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-saas-analytics",
@@ -15155,7 +16453,7 @@
    "brand": "洞察云",
    "tagline": "产品数据，实时洞察",
    "description": "事件分析、漏斗与留存报表。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -15186,7 +16484,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -15220,7 +16519,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -15235,7 +16534,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -15397,7 +16696,28 @@
    },
    "download": "downloads/saas-analytics.zip",
    "thumbnail": "thumbs/saas-analytics.svg",
-   "screenshot": "thumbs/saas-analytics.png"
+   "screenshot": "thumbs/saas-analytics.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "看产品介绍与定价",
+     "user": "开通试用、收藏方案、提工单",
+     "member": "内测功能与高级报表",
+     "contributor": "提交模板/插件、编辑自己的作品",
+     "editor": "功能开关、内容与工单审核"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-agriculture",
@@ -15406,7 +16726,7 @@
    "brand": "沃禾合作社",
    "tagline": "从田间到餐桌，全程透明",
    "description": "合作社直供粮油果蔬，种植过程与检测报告可查。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -15437,7 +16757,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -15471,7 +16792,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -15486,7 +16807,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -15646,7 +16967,28 @@
    },
    "download": "downloads/agriculture.zip",
    "thumbnail": "thumbs/agriculture.svg",
-   "screenshot": "thumbs/agriculture.png"
+   "screenshot": "thumbs/agriculture.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-auto-dealer-ev",
@@ -15655,7 +16997,7 @@
    "brand": "星驰汽车",
    "tagline": "您的信赖之选",
    "description": "新能源车型体验中心，试驾、置换与充电服务一站式。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -15686,7 +17028,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -15720,7 +17063,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -15735,7 +17078,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -15895,7 +17238,28 @@
    },
    "download": "downloads/auto-dealer-ev.zip",
    "thumbnail": "thumbs/auto-dealer-ev.svg",
-   "screenshot": "thumbs/auto-dealer-ev.png"
+   "screenshot": "thumbs/auto-dealer-ev.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览车型与报价",
+     "user": "预约试驾、收藏、询价",
+     "member": "内测新车与专属金融方案",
+     "contributor": "车主投稿、编辑自己的用车记录",
+     "editor": "车型/线索审核管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-catering-delivery",
@@ -15904,7 +17268,7 @@
    "brand": "椒点山城",
    "tagline": "山城味道，热辣到家",
    "description": "川菜连锁品牌站，门店点餐与外卖配送。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -15935,7 +17299,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -15969,7 +17334,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -15984,7 +17349,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -16144,7 +17509,28 @@
    },
    "download": "downloads/catering-delivery.zip",
    "thumbnail": "thumbs/catering-delivery.svg",
-   "screenshot": "thumbs/catering-delivery.png"
+   "screenshot": "thumbs/catering-delivery.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "看菜单与门店信息",
+     "user": "订座、点餐、收藏、评价",
+     "member": "内测新菜与会员日活动",
+     "contributor": "晒单投稿、编辑自己的评价",
+     "editor": "菜单/订单/评价审核"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-childcare",
@@ -16153,7 +17539,7 @@
    "brand": "小树苗托育",
    "tagline": "用爱陪伴每一步成长",
    "description": "0-6 岁托育与早教，家长可视化成长记录。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -16184,7 +17570,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -16218,7 +17605,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -16233,7 +17620,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -16393,7 +17780,28 @@
    },
    "download": "downloads/childcare.zip",
    "thumbnail": "thumbs/childcare.svg",
-   "screenshot": "thumbs/childcare.png"
+   "screenshot": "thumbs/childcare.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览课程与招生信息",
+     "user": "报名、收藏课程、留言咨询",
+     "member": "内测课程与学习资料包",
+     "contributor": "分享学习笔记、编辑自己的投稿",
+     "editor": "课程审核、学员与内容管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-construction",
@@ -16402,7 +17810,7 @@
    "brand": "筑工装饰",
    "tagline": "专业建筑装修与施工服务",
    "description": "家装、工装与旧房改造，报价透明、工期可查。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -16433,7 +17841,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -16467,7 +17876,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -16482,7 +17891,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -16642,7 +18051,28 @@
    },
    "download": "downloads/construction.zip",
    "thumbnail": "thumbs/construction.svg",
-   "screenshot": "thumbs/construction.png"
+   "screenshot": "thumbs/construction.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-coworking",
@@ -16651,7 +18081,7 @@
    "brand": "云港联合办公",
    "tagline": "工位套餐，参观预约",
    "description": "灵活工位、独立办公室与会议室按需租用。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -16682,7 +18112,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -16716,7 +18147,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -16731,7 +18162,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -16891,7 +18322,28 @@
    },
    "download": "downloads/coworking.zip",
    "thumbnail": "thumbs/coworking.svg",
-   "screenshot": "thumbs/coworking.png"
+   "screenshot": "thumbs/coworking.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-elder-care",
@@ -16900,7 +18352,7 @@
    "brand": "松鹤康养中心",
    "tagline": "用心守护每一段晚年时光",
    "description": "医养结合养老社区，康复护理与文化活动。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -16931,7 +18383,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -16965,7 +18418,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -16980,7 +18433,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -17140,7 +18593,28 @@
    },
    "download": "downloads/elder-care.zip",
    "thumbnail": "thumbs/elder-care.svg",
-   "screenshot": "thumbs/elder-care.png"
+   "screenshot": "thumbs/elder-care.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-exhibition",
@@ -17149,7 +18623,7 @@
    "brand": "屿光博物馆",
    "tagline": "展览与门票预约",
    "description": "常设展、特展与研学活动在线预约。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -17180,7 +18654,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -17214,7 +18689,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -17229,7 +18704,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -17389,7 +18864,28 @@
    },
    "download": "downloads/exhibition.zip",
    "thumbnail": "thumbs/exhibition.svg",
-   "screenshot": "thumbs/exhibition.png"
+   "screenshot": "thumbs/exhibition.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-fashion-magazine",
@@ -17398,7 +18894,7 @@
    "brand": "MUZE 独立时尚志",
    "tagline": "独立视角，看时尚",
    "description": "时尚评论、人物专访与趋势观察。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -17429,7 +18925,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -17463,7 +18960,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -17478,7 +18975,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -17638,7 +19135,28 @@
    },
    "download": "downloads/fashion-magazine.zip",
    "thumbnail": "thumbs/fashion-magazine.svg",
-   "screenshot": "thumbs/fashion-magazine.png"
+   "screenshot": "thumbs/fashion-magazine.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "阅读公开文章",
+     "user": "收藏、评分、评论、订阅",
+     "member": "抢先读内测专栏、投稿",
+     "contributor": "发表文章、编辑自己的稿件",
+     "editor": "审稿、排版发布、评论管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-game-studio",
@@ -17647,7 +19165,7 @@
    "brand": "纸鸢工作室",
    "tagline": "独立游戏开发组",
    "description": "小团队做有温度的游戏，开发日志公开。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -17678,7 +19196,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -17712,7 +19231,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -17727,7 +19246,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -17887,7 +19406,28 @@
    },
    "download": "downloads/game-studio.zip",
    "thumbnail": "thumbs/game-studio.svg",
-   "screenshot": "thumbs/game-studio.png"
+   "screenshot": "thumbs/game-studio.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览游戏介绍",
+     "user": "预约、收藏、参与测试报名",
+     "member": "内测资格与专属道具",
+     "contributor": "提交攻略/Mod、编辑自己的作品",
+     "editor": "内容审核、活动管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-home-soft",
@@ -17896,7 +19436,7 @@
    "brand": "栖木家居",
    "tagline": "自然主义软装生活品牌",
    "description": "软装搭配、家具单品与空间改造咨询。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -17927,7 +19467,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -17961,7 +19502,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -17976,7 +19517,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -18136,7 +19677,28 @@
    },
    "download": "downloads/home-soft.zip",
    "thumbnail": "thumbs/home-soft.svg",
-   "screenshot": "thumbs/home-soft.png"
+   "screenshot": "thumbs/home-soft.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览案例与产品",
+     "user": "收藏、预约量房、询价",
+     "member": "内测新品与设计方案包",
+     "contributor": "晒家投稿、编辑自己的案例",
+     "editor": "案例审核、线索管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-jobs-board",
@@ -18145,7 +19707,7 @@
    "brand": "职通车",
    "tagline": "招聘求职平台",
    "description": "职位发布、简历投递与面试安排一体化。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -18176,7 +19738,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -18210,7 +19773,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -18225,7 +19788,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -18386,7 +19949,28 @@
    },
    "download": "downloads/jobs-board.zip",
    "thumbnail": "thumbs/jobs-board.svg",
-   "screenshot": "thumbs/jobs-board.png"
+   "screenshot": "thumbs/jobs-board.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览职位",
+     "user": "投递、收藏职位、订阅提醒",
+     "member": "内测职位与简历优化",
+     "contributor": "发布职位线索、编辑自己的简历",
+     "editor": "职位审核、企业管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-knowledge-pay",
@@ -18395,7 +19979,7 @@
    "brand": "知涯专栏",
    "tagline": "课程、试读与订阅",
    "description": "专栏订阅与系统课程，先试读再订阅。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -18426,7 +20010,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -18460,7 +20045,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -18475,7 +20060,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -18635,7 +20220,28 @@
    },
    "download": "downloads/knowledge-pay.zip",
    "thumbnail": "thumbs/knowledge-pay.svg",
-   "screenshot": "thumbs/knowledge-pay.png"
+   "screenshot": "thumbs/knowledge-pay.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览课程与招生信息",
+     "user": "报名、收藏课程、留言咨询",
+     "member": "内测课程与学习资料包",
+     "contributor": "分享学习笔记、编辑自己的投稿",
+     "editor": "课程审核、学员与内容管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-local-life",
@@ -18644,7 +20250,7 @@
    "brand": "邻里帮",
    "tagline": "本地生活服务站",
    "description": "家政、维修、跑腿等社区服务预约。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -18675,7 +20281,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -18709,7 +20316,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -18724,7 +20331,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -18885,7 +20492,28 @@
    },
    "download": "downloads/local-life.zip",
    "thumbnail": "thumbs/local-life.svg",
-   "screenshot": "thumbs/local-life.png"
+   "screenshot": "thumbs/local-life.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开帖子",
+     "user": "发帖、评论、收藏、关注",
+     "member": "内测板块与活动优先报名",
+     "contributor": "精华投稿、编辑自己的帖子",
+     "editor": "帖子审核、版务与评论管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-logistics",
@@ -18894,7 +20522,7 @@
    "brand": "翼通物流",
    "tagline": "全国零担整车货运专家",
    "description": "零担、整车与仓配一体化，运单全程可查。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -18925,7 +20553,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -18959,7 +20588,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -18974,7 +20603,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -19135,7 +20764,28 @@
    },
    "download": "downloads/logistics.zip",
    "thumbnail": "thumbs/logistics.svg",
-   "screenshot": "thumbs/logistics.png"
+   "screenshot": "thumbs/logistics.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-marketplace-used",
@@ -19144,7 +20794,7 @@
    "brand": "闲置集市",
    "tagline": "二手交易平台",
    "description": "同城闲置买卖，验货与担保交易。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -19175,7 +20825,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -19209,7 +20860,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/items /api/inquiries /api/auth",
-     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -19224,7 +20875,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "账号/角色/权限",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -19386,7 +21037,28 @@
    },
    "download": "downloads/marketplace-used.zip",
    "thumbnail": "thumbs/marketplace-used.svg",
-   "screenshot": "thumbs/marketplace-used.png"
+   "screenshot": "thumbs/marketplace-used.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览商品与活动",
+     "user": "下单、收藏、评价、查订单",
+     "member": "内测新品与专属优惠券",
+     "contributor": "晒单投稿、编辑自己的评价",
+     "editor": "商品/订单/评价审核与上下架"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-music-artist",
@@ -19395,7 +21067,7 @@
    "brand": "苏晚晴",
    "tagline": "独立音乐人",
    "description": "新歌、演出与歌迷信件。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -19426,7 +21098,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -19460,7 +21133,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -19475,7 +21148,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -19635,7 +21308,28 @@
    },
    "download": "downloads/music-artist.zip",
    "thumbnail": "thumbs/music-artist.svg",
-   "screenshot": "thumbs/music-artist.png"
+   "screenshot": "thumbs/music-artist.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "试听公开曲目",
+     "user": "收藏、关注、留言",
+     "member": "内测新歌与演出优先票",
+     "contributor": "上传作品、编辑自己的专辑",
+     "editor": "作品审核、演出管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-photo-gallery",
@@ -19644,7 +21338,7 @@
    "brand": "拾光集",
    "tagline": "独立摄影图库",
    "description": "风光与人文摄影作品，可授权使用。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -19675,7 +21369,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -19709,7 +21404,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -19724,7 +21419,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -19883,7 +21578,28 @@
    },
    "download": "downloads/photo-gallery.zip",
    "thumbnail": "thumbs/photo-gallery.svg",
-   "screenshot": "thumbs/photo-gallery.png"
+   "screenshot": "thumbs/photo-gallery.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开作品",
+     "user": "收藏、留言、预约合作",
+     "member": "内测作品与源文件",
+     "contributor": "提交作品、编辑自己的作品集",
+     "editor": "作品审核、评论管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-podcast",
@@ -19892,7 +21608,7 @@
    "brand": "声浪电台",
    "tagline": "用声音陪伴每一天",
    "description": "访谈、故事与知识类播客，每周更新。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -19923,7 +21639,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -19957,7 +21674,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -19972,7 +21689,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -20132,7 +21849,28 @@
    },
    "download": "downloads/podcast.zip",
    "thumbnail": "thumbs/podcast.svg",
-   "screenshot": "thumbs/podcast.png"
+   "screenshot": "thumbs/podcast.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "阅读公开文章",
+     "user": "收藏、评分、评论、订阅",
+     "member": "抢先读内测专栏、投稿",
+     "contributor": "发表文章、编辑自己的稿件",
+     "editor": "审稿、排版发布、评论管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-sports-club",
@@ -20141,7 +21879,7 @@
    "brand": "锐驰体育俱乐部",
    "tagline": "赛事、会员与报名",
    "description": "青少年培训、成人联赛与场馆预订。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -20172,7 +21910,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -20206,7 +21945,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -20221,7 +21960,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -20381,7 +22120,28 @@
    },
    "download": "downloads/sports-club.zip",
    "thumbnail": "thumbs/sports-club.svg",
-   "screenshot": "thumbs/sports-club.png"
+   "screenshot": "thumbs/sports-club.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-video-channel",
@@ -20390,7 +22150,7 @@
    "brand": "幕间视频",
    "tagline": "发现好视频",
    "description": "短视频与纪录片频道，创作者入驻。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -20421,7 +22181,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -20455,7 +22216,7 @@
      "status": "optional",
      "detail": "可选：表单接口或 Headless CMS",
      "api": "可选 /api/inquiries",
-     "auth": "可选：后台登录鉴权",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "可选：咨询/订阅处理",
      "jobs": "可选：通知/导出任务"
     },
@@ -20470,7 +22231,7 @@
     "admin": {
      "status": "optional",
      "detail": "可选：复用仓库后台 /admin",
-     "users": "可选账号角色",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "可选内容编辑",
      "data": "可选统计导出",
      "settings": "可选站点设置"
@@ -20630,7 +22391,28 @@
    },
    "download": "downloads/video-channel.zip",
    "thumbnail": "thumbs/video-channel.svg",
-   "screenshot": "thumbs/video-channel.png"
+   "screenshot": "thumbs/video-channel.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "浏览公开内容",
+     "user": "收藏、评分、评论、改资料",
+     "member": "内测内容与投稿资格",
+     "contributor": "投稿、编辑自己的投稿",
+     "editor": "内容审核与发布管理"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   },
   {
    "id": "tpl-auth-roles",
@@ -20639,7 +22421,7 @@
    "brand": "阶梯账户",
    "tagline": "从游客到超级管理员，七级成长之路",
    "description": "用户注册分级与权限矩阵模板：七级体系、积分升级、投稿审核、后台用户管理，纯开源免费。",
-   "version": "2.1.0",
+   "version": "2.2.0",
    "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
    "original": true,
@@ -20671,7 +22453,8 @@
     "wcag-focus",
     "print",
     "cookie-consent",
-    "form-honeypot"
+    "form-honeypot",
+    "auth-roles-7level"
    ],
    "compatibility": {
     "framework": "HTML/CSS/JS",
@@ -20705,7 +22488,7 @@
      "status": "included-spec",
      "detail": "REST API 规格见 templates/STACK.md",
      "api": "/api/register /api/login /api/roles /api/me /api/submissions /api/users",
-     "auth": "PBKDF2+HttpOnly session+CSRF+七级RBAC+积分升级+停用踢session",
+     "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
      "business": "内容/订单/咨询处理与状态流转",
      "jobs": "定时备份、通知发送、数据导出"
     },
@@ -20720,7 +22503,7 @@
     "admin": {
      "status": "included-spec",
      "detail": "管理后台规格见 STACK.md",
-     "users": "用户列表/角色授予/停用恢复/投稿审核队列/审计",
+     "users": "用户列表/等级调整/停用/投稿审核队列",
      "content": "内容与页面编辑、版本回滚",
      "data": "统计看板/导出",
      "settings": "站点/主题/导航设置"
@@ -20877,8 +22660,29 @@
    },
    "download": "downloads/auth-roles.zip",
    "thumbnail": "thumbs/auth-roles.svg",
-   "screenshot": "thumbs/auth-roles.png"
+   "screenshot": "thumbs/auth-roles.png",
+   "authRoles": {
+    "levels": [
+     "L0 guest 游客",
+     "L1 user 注册用户",
+     "L2 member 活跃会员",
+     "L3 contributor 贡献者",
+     "L4 editor 编辑",
+     "L5 admin 管理员",
+     "L6 super_admin 超级管理员"
+    ],
+    "adapted": {
+     "guest": "使用公开功能",
+     "user": "保存记录、收藏、反馈",
+     "member": "内测功能与高级额度",
+     "contributor": "提交工具/模板、编辑自己的作品",
+     "editor": "内容审核、配置发布"
+    },
+    "registerEntry": "#roles-register",
+    "backend": "POST /api/register · GET /api/roles · GET /api/me",
+    "paid": false
+   }
   }
  ],
- "designVersion": "2.1.0"
+ "designVersion": "2.2.0"
 }

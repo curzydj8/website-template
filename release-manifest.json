@@ -1,8 +1,8 @@
 {
-  "release": "20261225081609",
-  "created": "2026-12-25 08:16:09",
+  "release": "20261225081944",
+  "created": "2026-12-25 08:19:44",
   "inputs": {
-    "siteVersion": 2,
+    "siteVersion": 1,
     "pages": [
       {
         "slug": "home",
@@ -11,10 +11,6 @@
       }
     ],
     "posts": [
-      {
-        "id": 4,
-        "version": 1
-      },
       {
         "id": 3,
         "version": 1
@@ -30,14 +26,13 @@
     ]
   },
   "files": {
-    "index.html": "8345d0dce1df74a1",
-    "list.html": "53bf1137b9cf5a5b",
-    "post-4.html": "bbb20d7e0b9bb296",
+    "index.html": "5c03a3b228dc6aa2",
+    "list.html": "9fe924009b7eb791",
     "post-3.html": "95b6a23a6500b4bd",
     "post-2.html": "c167bbf4f21818a9",
     "post-1.html": "10c6545fab743cef",
     "404.html": "08d7d54375f210c4",
-    "sitemap.xml": "608f3be3799c9932",
-    "robots.txt": "befa30284d46cf89"
+    "sitemap.xml": "ebad2870c48c8ad6",
+    "robots.txt": "9effec75f8363946"
   }
 }

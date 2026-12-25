@@ -5,7 +5,7 @@
  "brand": "客达 CRM",
  "tagline": "客户跟进，不再漏单",
  "description": "线索、商机与回访提醒的一体化客户管理。",
- "version": "2.1.0",
+ "version": "2.2.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -36,7 +36,8 @@
   "wcag-focus",
   "print",
   "cookie-consent",
-  "form-honeypot"
+  "form-honeypot",
+  "auth-roles-7level"
  ],
  "compatibility": {
   "framework": "HTML/CSS/JS",
@@ -70,7 +71,7 @@
    "status": "included-spec",
    "detail": "REST API 规格见 templates/STACK.md",
    "api": "/api/items /api/inquiries /api/auth",
-   "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+   "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
    "business": "内容/订单/咨询处理与状态流转",
    "jobs": "定时备份、通知发送、数据导出"
   },
@@ -85,7 +86,7 @@
   "admin": {
    "status": "included-spec",
    "detail": "管理后台规格见 STACK.md",
-   "users": "账号/角色/权限",
+   "users": "用户列表/等级调整/停用/投稿审核队列",
    "content": "内容与页面编辑、版本回滚",
    "data": "统计看板/导出",
    "settings": "站点/主题/导航设置"
@@ -248,5 +249,26 @@
  },
  "download": "downloads/admin-crm.zip",
  "thumbnail": "thumbs/admin-crm.svg",
- "screenshot": "thumbs/admin-crm.png"
+ "screenshot": "thumbs/admin-crm.png",
+ "authRoles": {
+  "levels": [
+   "L0 guest 游客",
+   "L1 user 注册用户",
+   "L2 member 活跃会员",
+   "L3 contributor 贡献者",
+   "L4 editor 编辑",
+   "L5 admin 管理员",
+   "L6 super_admin 超级管理员"
+  ],
+  "adapted": {
+   "guest": "看演示数据",
+   "user": "查看授权范围内的报表",
+   "member": "内测模块与批量导出",
+   "contributor": "提交报表模板、编辑自己的配置",
+   "editor": "数据审核、配置发布、审计查看"
+  },
+  "registerEntry": "#roles-register",
+  "backend": "POST /api/register · GET /api/roles · GET /api/me",
+  "paid": false
+ }
 }
