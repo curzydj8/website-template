@@ -5,7 +5,7 @@
  "brand": "云启 Cloudrise",
  "tagline": "团队协作，快人一步",
  "description": "任务、文档与会议纪要在一个工作台，免费开始。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "居中 Center",
  "layout": 1,
- "accent": "#2563eb",
+ "accent": "#4f46e5",
  "tags": [
   "落地页",
   "SaaS 落地页",
@@ -226,5 +226,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "aurora",
+  "styleName": "极光玻璃·SaaS",
+  "palette": {
+   "bg": "#eef2ff",
+   "ink": "#131c3a",
+   "accent": "#4f46e5",
+   "accent2": "#c7d2fe"
+  },
+  "font": "sans",
+  "radius": 20,
+  "glyph": "云",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/landing-saas.zip",
+ "thumbnail": "thumbs/landing-saas.svg",
+ "screenshot": "thumbs/landing-saas.png"
 }
