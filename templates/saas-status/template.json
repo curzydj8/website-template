@@ -5,7 +5,7 @@
  "brand": "云启状态",
  "tagline": "服务运行状态，一目了然",
  "description": "实时可用率、故障公告与维护计划。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -224,5 +224,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "console-light",
+  "styleName": "状态监控·绿点",
+  "palette": {
+   "bg": "#f2f8f7",
+   "ink": "#12332f",
+   "accent": "#0f766e",
+   "accent2": "#c7e8e2"
+  },
+  "font": "mono",
+  "radius": 12,
+  "glyph": "●",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/saas-status.zip",
+ "thumbnail": "thumbs/saas-status.svg",
+ "screenshot": "thumbs/saas-status.png"
 }
