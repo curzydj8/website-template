@@ -5,7 +5,7 @@
  "brand": "数衡控制台",
  "tagline": "业务数据，一屏看清",
  "description": "销售、用户与库存的实时指标与异常提醒。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "侧边栏 Sidebar",
  "layout": 3,
- "accent": "#4f46e5",
+ "accent": "#22d3ee",
  "tags": [
   "后台",
   "数据后台",
@@ -230,5 +230,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "console",
+  "styleName": "数据控制台·深色面板",
+  "palette": {
+   "bg": "#0d1420",
+   "ink": "#e2e8f0",
+   "accent": "#22d3ee",
+   "accent2": "#16233a"
+  },
+  "font": "mono",
+  "radius": 10,
+  "glyph": "数",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/admin-analytics.zip",
+ "thumbnail": "thumbs/admin-analytics.svg",
+ "screenshot": "thumbs/admin-analytics.png"
 }
