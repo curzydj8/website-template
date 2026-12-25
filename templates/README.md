@@ -53,3 +53,17 @@ ZIP 内 README 同步显示徽章：
 校验清单（`sha256sum -c SHA256SUMS.txt`），`catalog.json` 每条另含
 `downloadSha256` / `downloadBytes`。ZIP 内含完整 MIT 许可文本（LICENSE）。
 <!-- /delivery-labels -->
+
+## 模块按需裁剪（Batch4）
+
+每个模板分必需模块（hero/services/contact + 行业必需，如电商 items、政务 faq）与可选模块
+（about/items/process/reviews/guarantee/cases/security/faq/roles/stack/cookie）。
+导出时可关非必要区块，必需模块拒绝关闭，导航死链同步去掉：
+
+```bash
+python3 scripts/trim_template.py --list saas-ai
+python3 scripts/trim_template.py saas-ai --without roles,reviews,cookie --out /tmp/saas.zip
+python3 scripts/trim_template.py saas-ai --only-core --out /tmp/saas-core.zip
+```
+
+catalog.json / template.json 的 `modules` 字段标注每模板 required/optional。

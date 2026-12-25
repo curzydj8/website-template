@@ -277,5 +277,25 @@
   "formMode": "local-demo",
   "requiresServer": false,
   "browserTested": true
+ },
+ "modules": {
+  "required": [
+   "hero",
+   "services",
+   "contact",
+   "stack"
+  ],
+  "optional": [
+   "about",
+   "items",
+   "process",
+   "reviews",
+   "guarantee",
+   "cases",
+   "security",
+   "faq",
+   "roles",
+   "cookie"
+  ]
  }
 }
