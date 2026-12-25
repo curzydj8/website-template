@@ -1,0 +1,54 @@
+{
+ "id": "tpl-beauty-salon",
+ "slug": "beauty-salon",
+ "name": "美容沙龙",
+ "brand": "花间集",
+ "tagline": "把状态，养回来",
+ "description": "皮肤管理、美甲与造型预约。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "健身美容",
+  "tertiary": "美容沙龙"
+ },
+ "style": "杂志 Editorial",
+ "layout": 4,
+ "accent": "#c2417a",
+ "tags": [
+  "健身美容",
+  "美容沙龙",
+  "行业服务站",
+  "皮肤管理",
+  "美甲造型",
+  "会员储值"
+ ],
+ "features": [
+  "皮肤管理",
+  "美甲造型",
+  "会员储值",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 92,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "beauty-salon/index.html",
+ "metaFile": "beauty-salon/template.json",
+ "updatedAt": "2026-12-25"
+}
