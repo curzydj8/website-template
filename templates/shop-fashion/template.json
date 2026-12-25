@@ -1,0 +1,54 @@
+{
+ "id": "tpl-shop-fashion",
+ "slug": "shop-fashion",
+ "name": "时尚电商",
+ "brand": "集盒选物",
+ "tagline": "日常之物，认真挑选",
+ "description": "小批量设计师服饰与生活用品，每周上新。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "电商独立站",
+  "secondary": "电商",
+  "tertiary": "时尚电商"
+ },
+ "style": "Bento Grid",
+ "layout": 5,
+ "accent": "#a03d2d",
+ "tags": [
+  "电商",
+  "时尚电商",
+  "电商独立站",
+  "每周上新",
+  "会员价",
+  "七天退换"
+ ],
+ "features": [
+  "每周上新",
+  "会员价",
+  "七天退换",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 93,
+  "qualityGrade": "A",
+  "complexity": "Medium"
+ },
+ "preview": "shop-fashion/index.html",
+ "metaFile": "shop-fashion/template.json",
+ "updatedAt": "2026-12-25"
+}
