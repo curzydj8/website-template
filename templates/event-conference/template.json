@@ -1,0 +1,54 @@
+{
+ "id": "tpl-event-conference",
+ "slug": "event-conference",
+ "name": "会议活动",
+ "brand": "未来峰会 2027",
+ "tagline": "与行业同行，面对面",
+ "description": "两天议程、40 位讲者与展区交流。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "活动",
+  "tertiary": "会议活动"
+ },
+ "style": "深色 Dark",
+ "layout": 2,
+ "accent": "#7c6cff",
+ "tags": [
+  "活动",
+  "会议活动",
+  "行业服务站",
+  "议程日程",
+  "讲者阵容",
+  "早鸟票"
+ ],
+ "features": [
+  "议程日程",
+  "讲者阵容",
+  "早鸟票",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 91,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "event-conference/index.html",
+ "metaFile": "event-conference/template.json",
+ "updatedAt": "2026-12-25"
+}
