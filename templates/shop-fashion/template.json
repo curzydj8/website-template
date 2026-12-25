@@ -5,7 +5,7 @@
  "brand": "集盒选物",
  "tagline": "日常之物，认真挑选",
  "description": "小批量设计师服饰与生活用品，每周上新。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "Bento Grid",
  "layout": 5,
- "accent": "#a03d2d",
+ "accent": "#7c2d12",
  "tags": [
   "电商",
   "时尚电商",
@@ -229,5 +229,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "boutique",
+  "styleName": "精品店·留白陈列",
+  "palette": {
+   "bg": "#faf7f2",
+   "ink": "#211a15",
+   "accent": "#7c2d12",
+   "accent2": "#eadfd2"
+  },
+  "font": "serif",
+  "radius": 0,
+  "glyph": "集",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/shop-fashion.zip",
+ "thumbnail": "thumbs/shop-fashion.svg",
+ "screenshot": "thumbs/shop-fashion.png"
 }
