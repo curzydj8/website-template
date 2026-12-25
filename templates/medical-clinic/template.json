@@ -1,0 +1,54 @@
+{
+ "id": "tpl-medical-clinic",
+ "slug": "medical-clinic",
+ "name": "诊所",
+ "brand": "白塔诊所",
+ "tagline": "小病不出社区",
+ "description": "全科、儿科与慢病管理，预约就诊。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "医疗",
+  "tertiary": "诊所"
+ },
+ "style": "分栏 Split",
+ "layout": 0,
+ "accent": "#0f766e",
+ "tags": [
+  "医疗",
+  "诊所",
+  "行业服务站",
+  "在线预约",
+  "慢病管理",
+  "体检套餐"
+ ],
+ "features": [
+  "在线预约",
+  "慢病管理",
+  "体检套餐",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 92,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "medical-clinic/index.html",
+ "metaFile": "medical-clinic/template.json",
+ "updatedAt": "2026-12-25"
+}
