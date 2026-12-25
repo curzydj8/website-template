@@ -1,0 +1,54 @@
+{
+ "id": "tpl-blog-personal",
+ "slug": "blog-personal",
+ "name": "个人博客",
+ "brand": "慢读手记",
+ "tagline": "慢慢读，认真写",
+ "description": "记录技术、阅读与日常观察的个人博客，每周更新两篇。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "博客资讯",
+  "secondary": "博客",
+  "tertiary": "个人博客"
+ },
+ "style": "杂志 Editorial",
+ "layout": 4,
+ "accent": "#8a5a2b",
+ "tags": [
+  "博客",
+  "个人博客",
+  "博客资讯",
+  "专栏文章",
+  "阅读清单",
+  "周刊订阅"
+ ],
+ "features": [
+  "专栏文章",
+  "阅读清单",
+  "周刊订阅",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 92,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "blog-personal/index.html",
+ "metaFile": "blog-personal/template.json",
+ "updatedAt": "2026-12-25"
+}
