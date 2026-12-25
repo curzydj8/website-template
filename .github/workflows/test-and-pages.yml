@@ -46,6 +46,11 @@ jobs:
           docker rm -f wt-ci
       - name: OpenAPI spec in sync
         run: python3 scripts/dump_openapi.py --check
+      - name: Smart audit + backends check + Node CLI
+        run: |
+          python3 scripts/smart_audit.py --out-dir /tmp/audit
+          python3 scripts/gen_backends.py --check
+          cd node && node --test && node cli.js validate
       - name: Validate templates
         run: python3 scripts/validate_templates.py
       - name: Acceptance templates

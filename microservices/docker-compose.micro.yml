@@ -1,0 +1,103 @@
+# 微服务骨架编排（阶段2，可选；不影响根目录零依赖单体 docker-compose.yml）
+# 用法: cd microservices && ADMIN_TOKEN=改我 docker compose -f docker-compose.micro.yml up -d --build
+# 网关 http://127.0.0.1:9000/health 聚合各服务健康。
+# PostgreSQL / Redis 为可选 profile，默认不启动:
+#   docker compose -f docker-compose.micro.yml --profile pg --profile redis up -d
+# 启用后给服务传 DATABASE_URL / REDIS_URL（app/pg.py、app/cache.py 读取），
+# PG 驱动需在镜像内另装: pip install 'psycopg[binary]'（骨架镜像零依赖不预装）。
+services:
+  gateway:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes: ["./gateway:/app:ro"]
+    command: ["python3", "server.py"]
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "9000"
+      AUTH_URL: "http://auth:9001"
+      CATALOG_URL: "http://catalog:9002"
+      ANALYTICS_URL: "http://analytics:9003"
+    ports: ["127.0.0.1:9000:9000"]
+    depends_on: [auth, catalog, analytics]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  auth:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes: ["./auth:/app", "auth-data:/data"]
+    command: ["python3", "server.py"]
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "9001"
+      DB_PATH: "/data/auth.db"
+    restart: unless-stopped
+
+  catalog:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - "./catalog:/app"
+      - "catalog-data:/data"
+      - "../templates/catalog.json:/catalog.json:ro"
+    command: ["python3", "server.py"]
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "9002"
+      DB_PATH: "/data/catalog.db"
+      CATALOG_JSON: "/catalog.json"
+      ADMIN_TOKEN: "${ADMIN_TOKEN:-}"
+    restart: unless-stopped
+
+  analytics:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes: ["./analytics:/app", "analytics-data:/data"]
+    command: ["python3", "server.py"]
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "9003"
+      DB_PATH: "/data/analytics.db"
+    restart: unless-stopped
+
+  # ---- 可选：PostgreSQL（--profile pg）----
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["pg"]
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:-website}"
+      POSTGRES_USER: "${POSTGRES_USER:-website}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?启用 pg profile 时必须设置 POSTGRES_PASSWORD}"
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-website}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---- 可选：Redis（--profile redis）----
+  redis:
+    image: redis:7-alpine
+    profiles: ["redis"]
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: ["redis-data:/data"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  auth-data:
+  catalog-data:
+  analytics-data:
+  pg-data:
+  redis-data:

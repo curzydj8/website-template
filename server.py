@@ -10,6 +10,8 @@ from app.domain import (COMPONENT_DEFS, validate_page, prop_diff, resolve_tokens
 from app.render import esc, shell, render_page, render_cached, published_posts, build_component, export_release
 from app.mailer import send_mail, send_password_reset, send_welcome, mail_status, send_email_verification
 from app.openapi import SPEC as OPENAPI_SPEC
+from app import analytics as analytics_mod
+from app import oauth as oauth_mod
 
 seed()
 MAXUP = 5 * 1024 * 1024; IMGEXT = {'.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg'}
@@ -119,6 +121,60 @@ class H(BaseHTTPRequestHandler):
         if p == '/api/mail/status':
             if not self.require(c, 'audit.read'): return
             return self.sendj(mail_status())
+        if p == '/analytics':
+            if not self.require(c, 'audit.read'): return
+            return self.sendf(os.path.join(ROOT, 'public', 'analytics.html'))
+        if p == '/api/analytics/summary':
+            if not self.require(c, 'audit.read'): return
+            days = max(1, min(365, int(q.get('days', ['30'])[0] or 30)))
+            return self.sendj(analytics_mod.summary(days, db=c))
+        if p == '/api/auth/oauth/status':
+            return self.sendj(oauth_mod.oauth_status())
+        if p.startswith('/auth/') and p.count('/') == 2:
+            prov_name = p.split('/')[2]
+            try: prov = oauth_mod.get_provider(prov_name)
+            except Exception: return self.sendj({'error': 'oauth provider not configured'}, 503)
+            flow = oauth_mod.begin_flow(prov, next_path=q.get('next', ['/'])[0])
+            # flow dict keys vary; extract url/state/verifier defensively
+            url = flow.get('authorize_url') or flow.get('url') if isinstance(flow, dict) else str(flow)
+            state = flow.get('state','') if isinstance(flow, dict) else ''
+            verifier = flow.get('code_verifier') or flow.get('verifier','') if isinstance(flow, dict) else ''
+            self.send_response(302)
+            self.send_header('Location', url)
+            self.send_header('Set-Cookie', f'oauth_state={state}; HttpOnly; Path=/; SameSite=Lax; Max-Age=600')
+            self.send_header('Set-Cookie', f'oauth_verifier={verifier}; HttpOnly; Path=/; SameSite=Lax; Max-Age=600')
+            self.end_headers(); return
+        if p.startswith('/auth/') and p.endswith('/callback'):
+            prov_name = p.split('/')[2]
+            try: prov = oauth_mod.get_provider(prov_name)
+            except Exception: return self.sendj({'error': 'oauth provider not configured'}, 503)
+            if not oauth_mod.verify_state(self.cookie('oauth_state') or '', q.get('state', [''])[0]):
+                return self.sendj({'error': 'oauth state mismatch'}, 400)
+            try:
+                tok = oauth_mod.exchange_code(prov, q.get('code', [''])[0], code_verifier=self.cookie('oauth_verifier') or '')
+                access = tok.get('access_token') if isinstance(tok, dict) else tok
+                info = oauth_mod.fetch_userinfo(prov, access)
+            except Exception:
+                return self.sendj({'error': 'oauth login failed'}, 401)
+            subject = str(info.get('subject') or info.get('id') or info.get('sub') or '')
+            if not subject: return self.sendj({'error': 'oauth identity missing'}, 401)
+            c.execute('create table if not exists oauth_identities(provider text, subject text, user text, email text, created_at text, unique(provider,subject))')
+            row = c.execute('select user from oauth_identities where provider=? and subject=?', (prov_name, subject)).fetchone()
+            if row: name = row['user']
+            else:
+                base = re.sub(r'[^A-Za-z0-9_-]', '_', str(info.get('login') or info.get('name') or prov_name))[:24] or prov_name
+                name = base; i = 1
+                while c.execute('select 1 from users where name=?', (name,)).fetchone():
+                    i += 1; name = f'{base}_{i}'
+                salt, h = hashpw(secrets.token_hex(16))
+                c.execute("insert into users(name,salt,hash,role,email,status,points,created_at) values(?,?,?,'user',?,'active',0,datetime('now'))", (name, salt, h, str(info.get('email') or '')))
+                c.execute("insert into oauth_identities values(?,?,?,?,datetime('now'))", (prov_name, subject, name, str(info.get('email') or '')))
+            tok2 = secrets.token_hex(32)
+            c.execute('insert into sessions values(?,?,?)', (tok2, name, int(time.time()) + 7*86400))
+            audit(c, name, 'oauth.login', prov_name); c.commit()
+            self.send_response(302); self.send_header('Location', '/')
+            self.send_header('Set-Cookie', f'session={tok2}; HttpOnly; Path=/; SameSite=Lax; Max-Age=604800')
+            self.end_headers(); return
         if p == '/reset-password':
             return self.sendf(os.path.join(ROOT, 'public', 'reset-password.html'))
         if p == '/verify-email':
@@ -363,7 +419,19 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         p = urlparse(self.path).path; c = db()
         try:
+            if p == '/api/analytics/event':
+                raw_len = int(self.headers.get('Content-Length', 0))
+                if raw_len > 4096: return self.sendj({'error': 'payload too large'}, 413)
+                d = self.body()
+                try:
+                    analytics_mod.record_event(str(d.get('event','page_view'))[:64], slug=d.get('slug'), path=d.get('path'),
+                        referrer=d.get('referrer'), ip=self.client_address[0],
+                        user_agent=self.headers.get('User-Agent',''), props=d.get('props'), db=c)
+                except ValueError as e:
+                    return self.sendj({'error': str(e)}, 400)
+                c.commit(); return self.sendj({'ok': True})
             if p == '/api/register':
+                if not oauth_mod.password_login_allowed(): return self.sendj({'error': 'forced oauth: password registration disabled'}, 403)
                 ip = self.client_address[0]; now = int(time.time()); d = self.body()
                 if d.get('website'): return self.sendj({'error': '注册被拒绝'}, 400)  # 蜜罐
                 c.execute('delete from auth_attempts where ts<?', (now - 3600,))
@@ -399,6 +467,7 @@ class H(BaseHTTPRequestHandler):
                 return self.sendj({'ok': True, 'user': name, 'role': 'user', 'label': ROLE_LABELS['user']}, headers={
                     'Set-Cookie': f'session={tok}; HttpOnly; Path=/; SameSite=Lax; Max-Age=604800'})
             if p == '/api/login':
+                if not oauth_mod.password_login_allowed(): return self.sendj({'error': 'forced oauth: password login disabled'}, 403)
                 ip = self.client_address[0]; now = int(time.time())
                 c.execute('delete from login_attempts where ts<?', (now - 300,))
                 n = c.execute('select count(*) from login_attempts where ip=?', (ip,)).fetchone()[0]

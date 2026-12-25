@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据看板 · website-template</title>
+<meta name="description" content="模板库埋点数据看板：事件量、访客、热门模板与下载转化。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--muted:#667085;--line:#e3e7ee;--accent:#2563eb;--accent2:#0e9f6e}
+@media (prefers-color-scheme:dark){:root{--bg:#10141b;--card:#171d28;--ink:#e8edf5;--muted:#98a2b3;--line:#263041;--accent:#5b8cff;--accent2:#34c98e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 14px;cursor:pointer;font:inherit}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+#status{color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi b{font-size:28px;display:block}.kpi span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.card h2{font-size:16px;margin:0 0 12px}
+svg{width:100%;height:auto;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+td:last-child,th:last-child{text-align:right}
+.empty{color:var(--muted)}
+footer{color:var(--muted);font-size:13px;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+  <h1>数据看板</h1>
+  <p class="sub">埋点事件聚合 · 访客为每日轮换的加盐哈希，原始 IP / UA 不落库</p>
+  <div class="bar" role="group" aria-label="时间范围">
+    <button data-days="7" aria-pressed="false">7 天</button>
+    <button data-days="30" aria-pressed="true">30 天</button>
+    <button data-days="90" aria-pressed="false">90 天</button>
+    <span id="status" role="status">加载中…</span>
+  </div>
+  <section class="kpis" id="kpis" aria-label="关键指标"></section>
+  <section class="card" style="margin-bottom:12px">
+    <h2>每日事件量</h2>
+    <div id="chart-day"></div>
+  </section>
+  <div class="grid">
+    <section class="card"><h2>事件分布</h2><div id="chart-event"></div></section>
+    <section class="card"><h2>热门模板</h2><div id="top-templates"></div></section>
+    <section class="card"><h2>热门路径</h2><div id="top-paths"></div></section>
+    <section class="card"><h2>浏览器分布</h2><div id="chart-ua"></div></section>
+  </div>
+  <footer>数据来源：<code>GET /api/analytics/summary?days=N</code>（app/analytics.py 聚合）。
+  接口未接通时显示明确标注的演示数据。</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* Optional tracker for other pages: wtTrack("template_view", {slug:"blog-personal"})
+   Fire-and-forget; server derives visitor hash from IP and discards the raw IP. */
+window.wtTrack = function (event, props) {
+  try {
+    const body = JSON.stringify(Object.assign({event: event, path: location.pathname}, props || {}));
+    if (navigator.sendBeacon) navigator.sendBeacon("/api/analytics/event",
+      new Blob([body], {type: "application/json"}));
+    else fetch("/api/analytics/event", {method: "POST", keepalive: true,
+      headers: {"Content-Type": "application/json"}, body: body}).catch(() => {});
+  } catch (e) { /* analytics must never break the page */ }
+};
+
+function barChart(rows, labelKey) {
+  /* Pure-SVG vertical bar chart. rows: [{day|label, count}] */
+  if (!rows.length) return '<p class="empty">暂无数据</p>';
+  const W = 960, H = 240, padL = 44, padB = 28, padT = 12;
+  const max = Math.max(1, ...rows.map(r => r.count));
+  const iw = W - padL - 8, ih = H - padB - padT;
+  const bw = iw / rows.length;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="每日事件量柱状图">`;
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + ih - ih * g / 4, v = Math.round(max * g / 4);
+    s += `<line x1="${padL}" y1="${y}" x2="${W - 8}" y2="${y}" stroke="var(--line)"/>` +
+         `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}</text>`;
+  }
+  rows.forEach((r, i) => {
+    const h = ih * r.count / max, x = padL + i * bw, y = padT + ih - h;
+    s += `<rect x="${(x + bw * 0.15).toFixed(1)}" y="${y.toFixed(1)}" ` +
+         `width="${Math.max(1, bw * 0.7).toFixed(1)}" height="${h.toFixed(1)}" ` +
+         `rx="2" fill="var(--accent)"><title>${esc(r[labelKey])}: ${r.count}</title></rect>`;
+    if (rows.length <= 14 || i % Math.ceil(rows.length / 10) === 0)
+      s += `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" ` +
+           `font-size="10" fill="var(--muted)">${esc(String(r[labelKey]).slice(5))}</text>`;
+  });
+  return s + "</svg>";
+}
+
+function hBars(rows, labelKey, color) {
+  /* Pure-SVG horizontal bars. rows: [{label, count}] */
+  if (!rows.length) return '<p class="empty">暂无数据</p>';
+  const W = 520, rowH = 30, labelW = 150, H = rows.length * rowH + 4;
+  const max = Math.max(1, ...rows.map(r => r.count));
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  rows.forEach((r, i) => {
+    const y = i * rowH + 4, w = (W - labelW - 56) * r.count / max;
+    s += `<text x="${labelW - 8}" y="${y + 15}" text-anchor="end" font-size="12" ` +
+         `fill="var(--ink)">${esc(r[labelKey])}</text>` +
+         `<rect x="${labelW}" y="${y}" width="${Math.max(1, w).toFixed(1)}" height="18" ` +
+         `rx="3" fill="${color}"><title>${esc(r[labelKey])}: ${r.count}</title></rect>` +
+         `<text x="${labelW + w + 6}" y="${y + 15}" font-size="12" fill="var(--muted)">${r.count}</text>`;
+  });
+  return s + "</svg>";
+}
+
+function table(rows, cols) {
+  if (!rows.length) return '<p class="empty">暂无数据</p>';
+  return "<table><thead><tr>" + cols.map(c => `<th>${esc(c[0])}</th>`).join("") +
+    "</tr></thead><tbody>" + rows.map(r => "<tr>" +
+    cols.map(c => `<td>${esc(r[c[1]])}</td>`).join("") + "</tr>").join("") +
+    "</tbody></table>";
+}
+
+function render(d, demo) {
+  const f = d.funnel || {};
+  const rate = f.downloadRate == null ? "—" : (f.downloadRate * 100).toFixed(1) + "%";
+  $("kpis").innerHTML = [
+    [d.totalEvents, "总事件"], [d.uniqueVisitors, "独立访客（日哈希）"],
+    [f.templateViews || 0, "模板浏览"], [f.templateDownloads || 0, "模板下载"],
+    [rate, "浏览→下载转化"]
+  ].map(([v, label]) =>
+    `<div class="card kpi"><b>${esc(v)}</b><span>${esc(label)}</span></div>`).join("");
+  $("chart-day").innerHTML = barChart(d.byDay || [], "day");
+  $("chart-event").innerHTML = hBars(d.byEvent || [], "event", "var(--accent)");
+  $("top-templates").innerHTML = table(d.topTemplates || [],
+    [["模板", "slug"], ["浏览", "views"], ["下载", "downloads"], ["总计", "count"]]);
+  $("top-paths").innerHTML = table(d.topPaths || [], [["路径", "path"], ["次数", "count"]]);
+  $("chart-ua").innerHTML = hBars(d.uaFamilies || [], "ua", "var(--accent2)");
+  $("status").textContent = demo
+    ? "接口未接通，当前为演示数据（接 /api/analytics/summary 后自动切换）"
+    : `近 ${d.days} 天 · 自 ${d.since} 起`;
+}
+
+function demoData(days) {
+  /* Deterministic demo payload, clearly labeled; never mixed with real data. */
+  const byDay = [], today = new Date();
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(today - i * 864e5);
+    byDay.push({day: d.toISOString().slice(0, 10),
+                count: 40 + Math.round(30 * Math.abs(Math.sin(i * 1.7)))});
+  }
+  const total = byDay.reduce((a, r) => a + r.count, 0);
+  return {days, since: byDay[0].day, totalEvents: total,
+    uniqueVisitors: Math.round(total * 0.42),
+    byEvent: [{event: "page_view", count: Math.round(total * .5)},
+              {event: "template_view", count: Math.round(total * .32)},
+              {event: "template_download", count: Math.round(total * .1)},
+              {event: "search", count: Math.round(total * .08)}],
+    byDay,
+    topTemplates: [{slug: "blog-personal", views: 320, downloads: 96, count: 416},
+                   {slug: "shop-fashion", views: 280, downloads: 84, count: 364},
+                   {slug: "landing-saas", views: 240, downloads: 72, count: 312}],
+    topPaths: [{path: "/", count: Math.round(total * .4)},
+               {path: "/templates", count: Math.round(total * .3)}],
+    uaFamilies: [{ua: "chrome", count: Math.round(total * .62)},
+                 {ua: "safari", count: Math.round(total * .24)},
+                 {ua: "firefox", count: Math.round(total * .14)}],
+    funnel: {templateViews: Math.round(total * .32),
+             templateDownloads: Math.round(total * .1), downloadRate: 0.3125}};
+}
+
+async function load(days) {
+  $("status").textContent = "加载中…";
+  try {
+    const r = await fetch(`/api/analytics/summary?days=${days}`,
+                          {headers: {"Accept": "application/json"}});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    render(await r.json(), false);
+  } catch (e) {
+    render(demoData(days), true);
+  }
+}
+document.querySelectorAll("button[data-days]").forEach(btn =>
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("button[data-days]").forEach(b =>
+      b.setAttribute("aria-pressed", String(b === btn)));
+    load(Number(btn.dataset.days));
+  }));
+load(30);
+</script>
+</body>
+</html>
