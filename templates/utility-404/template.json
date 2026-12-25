@@ -1,0 +1,54 @@
+{
+ "id": "tpl-utility-404",
+ "slug": "utility-404",
+ "name": "404 错误页",
+ "brand": "迷路站",
+ "tagline": "这一页，走丢了",
+ "description": "链接可能已失效，回到首页或搜索你想找的内容。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "工具状态页",
+  "secondary": "工具页",
+  "tertiary": "404 错误页"
+ },
+ "style": "居中 Center",
+ "layout": 1,
+ "accent": "#ea580c",
+ "tags": [
+  "工具页",
+  "404 错误页",
+  "工具状态页",
+  "返回首页",
+  "站内搜索",
+  "热门推荐"
+ ],
+ "features": [
+  "返回首页",
+  "站内搜索",
+  "热门推荐",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 91,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "utility-404/index.html",
+ "metaFile": "utility-404/template.json",
+ "updatedAt": "2026-12-25"
+}
