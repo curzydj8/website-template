@@ -125,7 +125,9 @@ footer{padding:40px 0;border-top:1px solid rgba(127,127,127,.25);opacity:.8;font
 .cookie{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:16px 20px;display:none;gap:14px;align-items:center;justify-content:space-between;z-index:50;font-size:14px}
 .cookie.show{display:flex}.cookie button{background:var(--ac);color:#fff;border:0;padding:8px 18px;border-radius:999px;cursor:pointer;font-weight:700}
 html.dark{--bg:#101318;--ink:#eef1f6;--ac2:#232a36}
-@media(max-width:760px){.split,.side{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento div:first-child{grid-column:span 1}.hero{padding:44px 0 36px}}
+/* 三端同步:桌面 >1024 / 平板 641-1024 / 手机 <=640 */
+@media(max-width:1024px){.split{grid-template-columns:1fr}.bento{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.hero{padding:52px 0 42px}.side{grid-template-columns:190px 1fr}}
+@media(max-width:640px){.split,.side{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento div:first-child{grid-column:span 1}.grid{grid-template-columns:1fr}.hero{padding:40px 0 32px}nav{flex-direction:column;align-items:flex-start}.links{gap:12px}form{max-width:100%}.btn{display:block;text-align:center;margin:8px 0}.stats span{font-size:13px}section{padding:36px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{nav,footer,.filters,.cookie,.toolbtn{display:none!important}body{background:#fff;color:#000;font-size:12pt}}
 """
@@ -163,6 +165,43 @@ def quality(t):
     layout=t[7]; score=90+(2 if layout in (3,5) else 1 if layout in (0,4) else 0)+(1 if len(t[9])>=4 else 0)
     return min(score,97)
 
+FULLSTACK = {"admin-analytics","admin-crm","shop-fashion","shop-grocery","saas-ai","saas-finance",
+ "saas-pricing","auth-login","auth-modal","docs-dev","docs-help","landing-saas","estate-agency",
+ "medical-clinic","community-forum","gov-portal","saas-status","creator-newsletter"}
+DB_TABLES = {"电商":"products/orders/users","后台":"users/records/audit_log","SaaS":"tenants/users/subscriptions",
+ "工具页":"users/sessions","文档":"articles/categories","社区":"users/posts/comments","政务":"services/applications"}
+def layers_of(t):
+    slug,cat=t[0],t[1]; full = slug in FULLSTACK
+    tables = DB_TABLES.get(cat,"contents/inquiries/users")
+    if full:
+        return {"type":"fullstack",
+          "frontend":{"status":"included","detail":"本模板单文件页面（三端响应式）",
+            "pages":"首页/列表/详情/联系（单页分区）","components":"导航/Hero/卡片/FAQ/表单/页脚",
+            "styles":"CSS 变量主题、深色模式、打印样式","interaction":"筛选/深色/中英切换/Cookie/表单校验"},
+          "backend":{"status":"included-spec","detail":"REST API 规格见 templates/STACK.md",
+            "api":"/api/items /api/inquiries /api/auth","auth":"PBKDF2+HttpOnly session+CSRF+RBAC",
+            "business":"内容/订单/咨询处理与状态流转","jobs":"定时备份、通知发送、数据导出"},
+          "database":{"status":"included-spec","detail":f"SQLite/PostgreSQL：{tables}",
+            "schema":tables,"indexes":"主键+状态/创建时间索引","migration":"版本化迁移脚本","backup":"定时 .backup/逻辑导出"},
+          "admin":{"status":"included-spec","detail":"管理后台规格见 STACK.md",
+            "users":"账号/角色/权限","content":"内容与页面编辑、版本回滚","data":"统计看板/导出","settings":"站点/主题/导航设置"},
+          "deploy":{"status":"included-spec","detail":"Docker + 反代部署说明（见 STACK.md）",
+            "build":"静态导出或镜像构建","release":"GitHub Pages/服务器发布","monitor":"/api/health 健康检查",
+            "logs":"访问/错误/审计日志","rollback":"版本快照一键回滚"}}
+    return {"type":"frontend",
+      "frontend":{"status":"included","detail":"本模板单文件页面（三端响应式）",
+        "pages":"首页/列表/详情/联系（单页分区）","components":"导航/Hero/卡片/FAQ/表单/页脚",
+        "styles":"CSS 变量主题、深色模式、打印样式","interaction":"筛选/深色/中英切换/Cookie/表单校验"},
+      "backend":{"status":"optional","detail":"可选：表单接口或 Headless CMS",
+        "api":"可选 /api/inquiries","auth":"可选：后台登录鉴权","business":"可选：咨询/订阅处理","jobs":"可选：通知/导出任务"},
+      "database":{"status":"optional","detail":f"可选：{tables}（SQLite 起步）",
+        "schema":tables,"indexes":"按需建索引","migration":"可选迁移脚本","backup":"可选定时备份"},
+      "admin":{"status":"optional","detail":"可选：复用仓库后台 /admin",
+        "users":"可选账号角色","content":"可选内容编辑","data":"可选统计导出","settings":"可选站点设置"},
+      "deploy":{"status":"included-spec","detail":"任意静态托管直接部署",
+        "build":"无需构建/静态导出","release":"GitHub Pages/Nginx","monitor":"可选可用性巡检",
+        "logs":"托管平台访问日志","rollback":"Git 历史回退"}}
+
 def meta_of(t):
     slug,cat,name,brand,tagline,desc,pal,layout,feats,items,stats=t
     q=quality(t)
@@ -177,6 +216,8 @@ def meta_of(t):
       "compatibility":{"framework":"HTML/CSS/JS","styling":"inline CSS","browsers":"Chrome/Safari/Firefox/Edge latest 2"},
       "metrics":{"qualityScore":q,"qualityGrade":"A" if q>=93 else "B","complexity":"Medium" if layout in (3,5) else "Low"},
       "preview":f"{slug}/index.html","metaFile":f"{slug}/template.json",
+      "devices":{"desktop":">1024px","tablet":"641-1024px","mobile":"<=640px","previewSwitcher":"../preview.html?slug="+slug},
+      "layers":layers_of(t),
       "updatedAt":"2026-12-25",
     }
 
@@ -220,6 +261,10 @@ def render(t):
 <label>内容<textarea rows="3" name="msg" placeholder="想咨询的内容"></textarea></label>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn" data-i18n="form.submit">提交</button></form></section>"""
+    ly=m["layers"]
+    layer_rows="".join(f'<div class="card"><h3>{k}</h3><p class="meta">{esc(v["status"])}</p><p class="meta">{esc(v["detail"])}</p></div>'
+        for k,v in [("前端 Frontend",ly["frontend"]),("后端 Backend",ly["backend"]),("数据库 Database",ly["database"]),("管理后台 Admin",ly["admin"]),("部署运维 Deploy",ly["deploy"])])
+    body_sections += f'<section aria-label="五层构成"><h2>五层构成（{esc(ly["type"])}）</h2><p class="sub">前端 / 后端 / 数据库 / 管理后台 / 部署运维 · 三端同步：桌面 &gt;1024 · 平板 641-1024 · 手机 ≤640</p><div class="grid">{layer_rows}</div></section>'
     cookie = ('<div class="cookie" id="cookie" role="dialog" aria-label="Cookie 提示">'
               '<span data-i18n="cookie">本站使用 Cookie 改善体验。</span>'
               '<button id="cookieOk" data-i18n="cookie.ok">接受</button></div>')
@@ -266,7 +311,8 @@ def main():
         f'<p class="meta">{esc(c["category"]["primary"])} › {esc(c["category"]["secondary"])} › {esc(c["category"]["tertiary"])}</p>'
         f'<h3>{esc(c["name"])} · {esc(c["brand"])}</h3><p class="meta">{esc(c["tagline"])}</p>'
         f'<p class="meta">{esc(c["style"])} · v{c["version"]} · 质量 {c["metrics"]["qualityGrade"]} {c["metrics"]["qualityScore"]}</p>'
-        f'<p class="price"><a href="{c["preview"]}">打开预览 →</a> '
+        f'<p class="meta">三端同步 · {esc(c["layers"]["type"])}</p>'
+        f'<p class="price"><a href="preview.html?slug={esc(c["slug"])}">三端预览 →</a> <a href="{c["preview"]}">直接打开</a> '
         f'<button class="toolbtn fav" data-slug="{esc(c["slug"])}" aria-label="收藏">收藏</button> '
         f'<label class="meta"><input type="checkbox" class="cmp" value="{esc(c["slug"])}"> 对比</label></p></div>'
         for c in catalog)
@@ -335,6 +381,83 @@ try{{localStorage.setItem('tpl-theme',root.classList.contains('dark')?'dark':'li
 markFavs();apply();
 </script></body></html>"""
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as fh: fh.write(index)
+
+    preview = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>三端预览 · 开源模板库</title>
+<style>body{font-family:-apple-system,'PingFang SC',sans-serif;margin:0;background:#eceae4;color:#1c2430}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 18px;background:#fff;border-bottom:1px solid #ddd}
+.bar b{margin-right:8px}.bar button{border:1.5px solid #b3541e;background:#fff;padding:8px 18px;border-radius:999px;cursor:pointer;font-weight:700}
+.bar button.on{background:#b3541e;color:#fff}.stage{display:flex;justify-content:center;padding:22px 10px}
+iframe{border:1px solid #ccc;border-radius:14px;background:#fff;height:82vh;transition:width .25s;max-width:100%}
+a{color:#b3541e;font-weight:700}</style></head><body>
+<div class="bar"><b id="title">三端预览</b>
+<button data-w="1280" class="on">桌面 1280</button><button data-w="820">平板 820</button><button data-w="390">手机 390</button>
+<a href="index.html">← 返回模板库</a><a id="direct" href="#">直接打开模板</a></div>
+<div class="stage"><iframe id="frame" title="模板三端预览" width="1280"></iframe></div>
+<script>
+var slug=new URLSearchParams(location.search).get('slug')||'';
+fetch('catalog.json').then(function(r){return r.json()}).then(function(cat){
+var t=cat.templates.filter(function(x){return x.slug===slug})[0];
+if(!t){document.getElementById('title').textContent='未找到模板：'+slug;return}
+document.getElementById('title').textContent=t.name+' · '+t.brand+'（'+t.category.primary+' › '+t.category.secondary+'）';
+var f=document.getElementById('frame');f.src=t.preview;
+document.getElementById('direct').href=t.preview;
+});
+document.querySelectorAll('.bar button').forEach(function(b){b.onclick=function(){
+document.querySelectorAll('.bar button').forEach(function(x){x.classList.remove('on')});
+b.classList.add('on');document.getElementById('frame').width=b.dataset.w}});
+</script></body></html>"""
+    with open(os.path.join(OUT,"preview.html"),"w",encoding="utf-8") as fh: fh.write(preview)
+    stack = """# 五层构成说明（前端 / 后端 / 数据库 / 管理后台 / 部署运维）
+
+每个模板的 `template.json` 含 `layers` 字段标注五层构成；
+`type=fullstack` 的模板五层齐全（前端页面 + 后端 API 规格 + 数据库结构 +
+管理后台规格 + 部署运维说明），`type=frontend` 的纯前端模板标注其余层可选方案。
+
+## 1. 前端 Frontend
+单文件 HTML（内联 CSS/JS），三端同步响应式：桌面 >1024px、平板 641-1024px、
+手机 ≤640px。预览页 `preview.html?slug=<slug>` 可切换三端尺寸查看。
+- 页面：首页/列表/详情/联系（单页分区，锚点导航）
+- 组件：导航、Hero、服务/商品卡片、FAQ、联系表单、页脚、Cookie 提示
+- 样式：CSS 变量主题、深色模式、打印样式、焦点态、无障碍跳过链接
+- 交互：分类筛选、深色切换、中英切换、表单校验与蜜罐防垃圾
+
+## 2. 后端 Backend（fullstack 规格）
+REST API（零依赖 Python 或任意框架实现）：
+- `GET /api/items` 列表（分页/筛选）、`GET /api/items/<id>` 详情
+- `POST /api/inquiries` 表单提交（蜜罐字段校验、限流）
+- `POST /api/auth/login` 登录（PBKDF2 哈希、HttpOnly session）
+- 写操作需登录 + CSRF；RBAC：admin / editor / viewer
+- 鉴权：PBKDF2 密码哈希、HttpOnly session、登录限流
+- 业务：内容/订单/咨询的状态流转与校验
+- 任务：定时备份、通知发送、数据导出等后台任务
+
+## 3. 数据库 Database
+SQLite 起步（可迁 PostgreSQL），核心表按分类见各模板 template.json：
+users、contents/items、inquiries/orders、audit_log。
+- 表结构：主键、状态字段、created_at/updated_at 审计字段
+- 索引：状态与创建时间组合索引，查询字段按需加索引
+- 迁移：版本化迁移脚本，可重复执行、带回滚说明
+- 备份：定时 .backup 或逻辑导出，异地留存并定期恢复演练
+
+## 4. 管理后台 Admin
+复用本仓库后台：`/admin` 改设置即时生效、`/editor` 拖拽编辑、
+版本历史与回滚、图片上传校验。默认账号上线前务必改密。
+- 用户：账号、角色（admin/editor/viewer）、权限分配
+- 内容：文章/页面编辑、组件拖拽、版本历史与回滚
+- 数据：统计看板、订单/咨询处理、数据导出
+- 设置：站点信息、主题色、导航、页脚等全维度设置
+
+## 5. 部署运维 Deploy
+- 纯前端模板：任意静态托管（GitHub Pages / Nginx / 对象存储）。
+- 全栈：`python3 server.py` 或 Docker 容器 + Nginx 反代 + HTTPS。
+- 构建：静态导出或镜像构建，产物带版本号
+- 发布：GitHub Pages / 服务器同步，发布后逐页验 200
+- 监控：`/api/health` 健康检查与可用性巡检
+- 日志：访问、错误、审计日志分开留存
+- 回滚：版本快照一键回滚（设置+页面+文章）
+"""
+    with open(os.path.join(OUT,"STACK.md"),"w",encoding="utf-8") as fh: fh.write(stack)
     print(f"generated {len(catalog)} templates, {len(primaries)} primary, {len(secondaries)} secondary categories")
 
 if __name__ == "__main__":
