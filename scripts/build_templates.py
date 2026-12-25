@@ -202,6 +202,39 @@ def layers_of(t):
         "build":"无需构建/静态导出","release":"GitHub Pages/Nginx","monitor":"可选可用性巡检",
         "logs":"托管平台访问日志","rollback":"Git 历史回退"}}
 
+# ---- 内容层级:正常 8 级,复杂更多,简单更少 ----
+LEVEL_BASE = ["L1 分类定位","L2 页面结构","L3 区块组件","L4 组件变体","L5 样式主题",
+              "L6 交互状态","L7 数据与接口","L8 管理与运维"]
+LEVEL_EXTRA = ["L9 业务流程（交易/审批/权限）","L10 异常处理与审计","L11 多租户与扩展"]
+LEVEL_COUNT = {"工具页":6,"落地页":7,"作品集":7,"博客":8,"文档":8,"企业站":8,
+  "餐厅":8,"教育":8,"医疗":8,"房产":8,"活动":8,"旅行酒店":8,"健身美容":8,
+  "宠物":8,"非营利":8,"法律金融":9,"社区":9,"政务":9,"SaaS":10,"电商":10,"后台":11}
+def content_levels(t):
+    n = LEVEL_COUNT.get(t[1], 8)
+    structure = (LEVEL_BASE + LEVEL_EXTRA)[:n]
+    return {"level": n, "baseline": 8, "structure": structure,
+            "completeness": f"{n}/{n}"}
+# ---- 最细粒度标注:组件变体等 ----
+def detail_of(t):
+    slug,cat,layout = t[0],t[1],t[7]
+    nav = {3:"侧边栏导航（折叠/高亮）"}.get(layout,"顶部导航（Logo/链接/工具按钮）")
+    return {
+      "frontend":{
+        "pages":["首页分区","列表/推荐区","FAQ区","联系区"],
+        "components":{"nav":nav,"hero":STYLES[layout]+" Hero","cards":"服务卡/商品卡（筛选）",
+          "forms":"联系表单（校验/蜜罐/成功态）","faq":"手风琴折叠","footer":"多列页脚",
+          "modal":"Cookie 提示浮层","buttons":"主按钮/幽灵按钮/工具按钮"},
+        "styles":{"theme":"CSS 变量配色","dark":"深色模式","responsive":"桌面/平板/手机三断点",
+          "print":"打印样式","a11y":"焦点态/跳过链接/aria-label"},
+        "interaction":["分类筛选","深色切换","中英切换","表单校验","Cookie 同意"]},
+      "backend":{"api":["GET 列表","POST 表单","POST 登录"],"auth":["密码哈希","session","CSRF","RBAC"],
+        "business":["状态流转","校验规则"],"jobs":["备份","通知","导出"]},
+      "database":{"schema":DB_TABLES.get(cat,"contents/inquiries/users").split("/"),
+        "indexes":["主键","状态+时间"],"migration":["版本化脚本"],"backup":["定时备份","恢复演练"]},
+      "admin":{"users":["账号","角色"],"content":["编辑","版本回滚"],"data":["看板","导出"],"settings":["站点","主题","导航"]},
+      "deploy":{"build":["静态导出"],"release":["Pages/服务器"],"monitor":["健康检查"],"logs":["访问","错误","审计"],"rollback":["快照回滚"]},
+    }
+
 def meta_of(t):
     slug,cat,name,brand,tagline,desc,pal,layout,feats,items,stats=t
     q=quality(t)
@@ -217,7 +250,7 @@ def meta_of(t):
       "metrics":{"qualityScore":q,"qualityGrade":"A" if q>=93 else "B","complexity":"Medium" if layout in (3,5) else "Low"},
       "preview":f"{slug}/index.html","metaFile":f"{slug}/template.json",
       "devices":{"desktop":">1024px","tablet":"641-1024px","mobile":"<=640px","previewSwitcher":"../preview.html?slug="+slug},
-      "layers":layers_of(t),
+      "layers":layers_of(t),"contentLevels":content_levels(t),"detail":detail_of(t),
       "updatedAt":"2026-12-25",
     }
 
@@ -264,7 +297,7 @@ def render(t):
     ly=m["layers"]
     layer_rows="".join(f'<div class="card"><h3>{k}</h3><p class="meta">{esc(v["status"])}</p><p class="meta">{esc(v["detail"])}</p></div>'
         for k,v in [("前端 Frontend",ly["frontend"]),("后端 Backend",ly["backend"]),("数据库 Database",ly["database"]),("管理后台 Admin",ly["admin"]),("部署运维 Deploy",ly["deploy"])])
-    body_sections += f'<section aria-label="五层构成"><h2>五层构成（{esc(ly["type"])}）</h2><p class="sub">前端 / 后端 / 数据库 / 管理后台 / 部署运维 · 三端同步：桌面 &gt;1024 · 平板 641-1024 · 手机 ≤640</p><div class="grid">{layer_rows}</div></section>'
+    body_sections += f'<section aria-label="五层构成"><h2>五层构成（{esc(ly["type"])}）</h2><p class="sub">前端 / 后端 / 数据库 / 管理后台 / 部署运维 · 三端同步：桌面 &gt;1024 · 平板 641-1024 · 手机 ≤640 · 内容层级 {m["contentLevels"]["level"]} 级（基准 8 级）：{esc(" / ".join(m["contentLevels"]["structure"]))}</p><div class="grid">{layer_rows}</div></section>'
     cookie = ('<div class="cookie" id="cookie" role="dialog" aria-label="Cookie 提示">'
               '<span data-i18n="cookie">本站使用 Cookie 改善体验。</span>'
               '<button id="cookieOk" data-i18n="cookie.ok">接受</button></div>')
@@ -300,9 +333,45 @@ def main():
     secondaries = sorted({c["category"]["secondary"] for c in catalog})
     styles = sorted({c["style"] for c in catalog})
     taxonomy = {p: sorted({c["category"]["secondary"] for c in catalog if c["category"]["primary"]==p}) for p in primaries}
+
+    tree = {
+      "category":{"primary":primaries,"secondary":secondaries,"tertiary":"具体模板",
+        "style":styles,"device":["桌面 >1024","平板 641-1024","手机 ≤640"]},
+      "layers":{
+        "frontend":{"pages":["首页","列表","详情","联系","状态页"],
+          "components":{"nav":["顶部导航","侧边栏导航"],"hero":["分栏","居中","深色","杂志","Bento"],
+            "cards":["服务卡","商品卡","数据卡"],"forms":["联系表单","登录表单","搜索框"],
+            "modal":["Cookie 浮层","登录弹窗"],"faq":["手风琴"],"footer":["多列页脚"]},
+          "styles":["主题变量","深色模式","响应式断点","打印","无障碍"],
+          "interaction":["筛选","搜索","收藏","对比","中英切换","表单校验"]},
+        "backend":{"api":["列表","详情","提交","登录"],"auth":["密码哈希","session","CSRF","RBAC"],
+          "business":["状态流转","校验","计费"],"jobs":["备份","通知","导出","巡检"]},
+        "database":{"schema":["users","contents","orders","inquiries","audit_log"],
+          "indexes":["主键","状态+时间","唯一约束"],"migration":["版本化","回滚"],
+          "backup":["定时备份","异地留存","恢复演练"]},
+        "admin":{"users":["账号","角色","权限"],"content":["编辑","拖拽","版本回滚"],
+          "data":["看板","导出","审计"],"settings":["站点","主题","导航","页脚"]},
+        "deploy":{"build":["静态导出","镜像构建"],"release":["Pages","服务器","容器"],
+          "monitor":["健康检查","可用性巡检"],"logs":["访问","错误","审计"],"rollback":["快照","Git 回退"]}},
+      "contentLevels":{"baseline":8,"rule":"正常 8 级，复杂类型更多，简单类型更少",
+        "bySecondary":LEVEL_COUNT,"structure":LEVEL_BASE+LEVEL_EXTRA},
+    }
     with open(os.path.join(OUT, "catalog.json"), "w", encoding="utf-8") as fh:
-        json.dump({"schemaVersion":"2.0","count":len(catalog),"license":"MIT",
-                   "taxonomy":taxonomy,"synonyms":SYNONYMS,"templates":catalog}, fh, ensure_ascii=False, indent=1)
+        json.dump({"schemaVersion":"2.1","count":len(catalog),"license":"MIT",
+                   "taxonomy":taxonomy,"taxonomyTree":tree,"synonyms":SYNONYMS,"templates":catalog}, fh, ensure_ascii=False, indent=1)
+    def tree_md(node, depth=0):
+        lines=[]
+        if isinstance(node, dict):
+            for k,v in node.items():
+                lines.append("  "*depth+f"- {k}")
+                lines += tree_md(v, depth+1)
+        elif isinstance(node, list):
+            for v in node: lines.append("  "*depth+f"- {v}")
+        else:
+            lines.append("  "*depth+f"- {node}")
+        return lines
+    tax_md = "# 完整多级分类树\n\n分类（一/二/三级、版式、三端）× 五层细分（前端页面/组件/样式/交互、后端 API/鉴权/业务/任务、数据库表结构/索引/迁移/备份、管理后台用户/内容/数据/设置、部署运维构建/发布/监控/日志/回滚），下钻到组件变体粒度。\n\n内容层级：正常 8 级为基准，复杂类型更多（电商/SaaS 10 级、后台 11 级），简单类型更少（工具页 6 级、落地页/作品集 7 级）。每模板在 catalog 的 contentLevels 与 detail 字段按最细粒度标注。\n\n" + "\n".join(tree_md(tree)) + "\n"
+    with open(os.path.join(OUT,"TAXONOMY.md"),"w",encoding="utf-8") as fh: fh.write(tax_md)
     cards = "".join(
         f'<div class="card" data-primary="{esc(c["category"]["primary"])}" data-secondary="{esc(c["category"]["secondary"])}" '
         f'data-style="{esc(c["style"])}" data-quality="{c["metrics"]["qualityScore"]}" data-slug="{esc(c["slug"])}" '
