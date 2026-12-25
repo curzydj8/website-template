@@ -5,7 +5,7 @@
  "brand": "方圆工作室",
  "tagline": "品牌与界面，一次做对",
  "description": "独立设计工作室，专注品牌识别与数字产品界面。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "深色 Dark",
  "layout": 2,
- "accent": "#d8ff3e",
+ "accent": "#3f3fd8",
  "tags": [
   "作品集",
   "设计师作品集",
@@ -226,5 +226,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "brutal",
+  "styleName": "野兽派·硬阴影",
+  "palette": {
+   "bg": "#f4f1ea",
+   "ink": "#101014",
+   "accent": "#3f3fd8",
+   "accent2": "#d8ff3e"
+  },
+  "font": "hei",
+  "radius": 0,
+  "glyph": "方",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/portfolio-designer.zip",
+ "thumbnail": "thumbs/portfolio-designer.svg",
+ "screenshot": "thumbs/portfolio-designer.png"
 }
