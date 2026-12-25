@@ -5,7 +5,7 @@
  "brand": "正衡律师事务所",
  "tagline": "专业的事，交给专业的人",
  "description": "公司、劳动与婚姻家事法律服务。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -228,5 +228,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "classic",
+  "styleName": "律所经典·石柱灰",
+  "palette": {
+   "bg": "#f4f4f2",
+   "ink": "#1f2430",
+   "accent": "#334155",
+   "accent2": "#d8dde6"
+  },
+  "font": "serif",
+  "radius": 2,
+  "glyph": "正",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/legal-lawfirm.zip",
+ "thumbnail": "thumbs/legal-lawfirm.svg",
+ "screenshot": "thumbs/legal-lawfirm.png"
 }
