@@ -1,6 +1,6 @@
 # 模板验收报告（第 2 批流水线）
 
-- 模板 60 个，版式原型 51 种，配色全部唯一，同类原型互不相同
+- 模板 81 个，版式原型 72 种，配色全部唯一，同类原型互不相同
 - 类目 Hub 12 个；每模板 ZIP + 三端缩略图齐全
 - 硬指标：无外部引用、三断点、单文件 ≤120KB、墨/底对比度 ≥4.5
 - 结果：全部通过
@@ -67,3 +67,24 @@
 | food-delivery | food | 外卖快送·橙色速度 | 14.95 | 14.7 | ✓ |
 | travel-camp | camp | 星野露营·夜空绿 | 14.73 | 14.8 | ✓ |
 | saas-analytics | analytics | 数据洞察·靛蓝图表 | 14.92 | 14.9 | ✓ |
+| agriculture | field | 田野合作社·麦穗绿 | 12.39 | 15.1 | ✓ |
+| auto-dealer-ev | ev | 新能源体验·电光蓝 | 15.78 | 15.0 | ✓ |
+| catering-delivery | spicy | 山城热辣·红椒橙 | 15.2 | 15.0 | ✓ |
+| childcare | nursery | 托育暖阳·圆润橙 | 12.78 | 15.0 | ✓ |
+| construction | blueprint-warm | 工地蓝图·安全橙 | 14.07 | 15.2 | ✓ |
+| coworking | office | 联合办公·玻璃蓝 | 13.52 | 15.1 | ✓ |
+| elder-care | serene | 康养宁静·松鹤绿 | 12.74 | 15.1 | ✓ |
+| exhibition | museum | 博物馆·展厅黑金 | 15.06 | 14.7 | ✓ |
+| fashion-magazine | fashion | 时尚志·封面玫红 | 18.42 | 14.7 | ✓ |
+| game-studio | studio | 游戏工作室·纸鸢橙 | 15.5 | 14.9 | ✓ |
+| home-soft | soft-home | 软装自然·栖木棕 | 12.98 | 14.6 | ✓ |
+| jobs-board | jobs | 招聘平台·职通青 | 12.91 | 14.9 | ✓ |
+| knowledge-pay | column | 知识专栏·书卷棕 | 13.61 | 14.7 | ✓ |
+| local-life | neighbor | 邻里服务·暖橙卡 | 12.82 | 14.9 | ✓ |
+| logistics | freight | 货运专线·翼通黄 | 14.51 | 15.1 | ✓ |
+| marketplace-used | used | 二手市集·闲置绿 | 13.1 | 15.0 | ✓ |
+| music-artist | artist | 独立音乐人·晚晴紫 | 15.3 | 14.6 | ✓ |
+| photo-gallery | gallery | 摄影图库·暗房金 | 15.58 | 14.7 | ✓ |
+| podcast | podcast | 播客声浪·深紫波 | 15.43 | 14.9 | ✓ |
+| sports-club | sports | 体育俱乐部·锐驰绿 | 15.12 | 15.0 | ✓ |
+| video-channel | video | 视频频道·幕间红 | 16.7 | 14.8 | ✓ |

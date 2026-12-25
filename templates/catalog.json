@@ -1,6 +1,6 @@
 {
  "schemaVersion": "2.1",
- "count": 60,
+ "count": 81,
  "license": "MIT",
  "taxonomy": {
   "SaaS 官网": [
@@ -37,17 +37,26 @@
    "落地页"
   ],
   "行业服务站": [
+   "体育",
    "健身美容",
+   "养老康养",
+   "农业",
+   "办公空间",
    "医疗",
    "宠物",
    "家居",
+   "建筑装修",
    "房产",
+   "招聘",
    "教育",
+   "文化展览",
    "旅行酒店",
    "汽车",
    "法律金融",
    "活动",
    "游戏",
+   "物流",
+   "视频",
    "非营利",
    "音乐",
    "餐厅"
@@ -72,26 +81,35 @@
    "secondary": [
     "SaaS",
     "企业站",
+    "体育",
     "作品集",
     "健身美容",
+    "养老康养",
+    "农业",
+    "办公空间",
     "医疗",
     "博客",
     "后台",
     "宠物",
     "家居",
     "工具页",
+    "建筑装修",
     "房产",
+    "招聘",
     "政务",
     "教育",
+    "文化展览",
     "文档",
     "旅行酒店",
     "汽车",
     "法律金融",
     "活动",
     "游戏",
+    "物流",
     "电商",
     "社区",
     "落地页",
+    "视频",
     "非营利",
     "音乐",
     "餐厅"
@@ -289,7 +307,12 @@
     "政务": 9,
     "SaaS": 10,
     "电商": 10,
-    "后台": 11
+    "后台": 11,
+    "招聘": 9,
+    "物流": 9,
+    "文化展览": 8,
+    "视频": 8,
+    "体育": 8
    },
    "structure": [
     "L1 分类定位",
@@ -394,6 +417,44 @@
   "新闻": [
    "门户",
    "资讯"
+  ],
+  "招聘": [
+   "求职",
+   "职位",
+   "jobs"
+  ],
+  "物流": [
+   "货运",
+   "快递",
+   "仓配"
+  ],
+  "农业": [
+   "农场",
+   "合作社",
+   "生鲜"
+  ],
+  "播客": [
+   "电台",
+   "音频",
+   "podcast"
+  ],
+  "视频": [
+   "频道",
+   "短视频"
+  ],
+  "体育": [
+   "俱乐部",
+   "赛事",
+   "健身"
+  ],
+  "养老": [
+   "康养",
+   "护理"
+  ],
+  "装修": [
+   "建筑",
+   "施工",
+   "家居"
   ]
  },
  "templates": [
@@ -15337,6 +15398,5239 @@
    "download": "downloads/saas-analytics.zip",
    "thumbnail": "thumbs/saas-analytics.svg",
    "screenshot": "thumbs/saas-analytics.png"
+  },
+  {
+   "id": "tpl-agriculture",
+   "slug": "agriculture",
+   "name": "现代农业",
+   "brand": "沃禾合作社",
+   "tagline": "从田间到餐桌，全程透明",
+   "description": "合作社直供粮油果蔬，种植过程与检测报告可查。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "农业",
+    "tertiary": "现代农业"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#558b2f",
+   "tags": [
+    "农业",
+    "现代农业",
+    "行业服务站",
+    "产地直供",
+    "溯源查询",
+    "团购配送"
+   ],
+   "features": [
+    "产地直供",
+    "溯源查询",
+    "团购配送",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "agriculture/index.html",
+   "metaFile": "agriculture/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=agriculture"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "分栏 Split Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "field",
+    "styleName": "田野合作社·麦穗绿",
+    "palette": {
+     "bg": "#f3f7e8",
+     "ink": "#22331a",
+     "accent": "#558b2f",
+     "accent2": "#dcecc8"
+    },
+    "font": "kai",
+    "radius": 16,
+    "glyph": "沃",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/agriculture.zip",
+   "thumbnail": "thumbs/agriculture.svg",
+   "screenshot": "thumbs/agriculture.png"
+  },
+  {
+   "id": "tpl-auto-dealer-ev",
+   "slug": "auto-dealer-ev",
+   "name": "新能源汽车",
+   "brand": "星驰汽车",
+   "tagline": "您的信赖之选",
+   "description": "新能源车型体验中心，试驾、置换与充电服务一站式。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "汽车",
+    "tertiary": "新能源汽车"
+   },
+   "style": "深色 Dark",
+   "layout": 2,
+   "accent": "#00b4d8",
+   "tags": [
+    "汽车",
+    "新能源汽车",
+    "行业服务站",
+    "预约试驾",
+    "置换评估",
+    "充电网络"
+   ],
+   "features": [
+    "预约试驾",
+    "置换评估",
+    "充电网络",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "auto-dealer-ev/index.html",
+   "metaFile": "auto-dealer-ev/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=auto-dealer-ev"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "深色 Dark Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "ev",
+    "styleName": "新能源体验·电光蓝",
+    "palette": {
+     "bg": "#0e1622",
+     "ink": "#e8f0f8",
+     "accent": "#00b4d8",
+     "accent2": "#1a2c42"
+    },
+    "font": "sans",
+    "radius": 18,
+    "glyph": "星",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/auto-dealer-ev.zip",
+   "thumbnail": "thumbs/auto-dealer-ev.svg",
+   "screenshot": "thumbs/auto-dealer-ev.png"
+  },
+  {
+   "id": "tpl-catering-delivery",
+   "slug": "catering-delivery",
+   "name": "餐饮外卖品牌",
+   "brand": "椒点山城",
+   "tagline": "山城味道，热辣到家",
+   "description": "川菜连锁品牌站，门店点餐与外卖配送。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "餐厅",
+    "tertiary": "餐饮外卖品牌"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#d84315",
+   "tags": [
+    "餐厅",
+    "餐饮外卖品牌",
+    "行业服务站",
+    "在线点餐",
+    "门店导航",
+    "会员积分"
+   ],
+   "features": [
+    "在线点餐",
+    "门店导航",
+    "会员积分",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "catering-delivery/index.html",
+   "metaFile": "catering-delivery/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=catering-delivery"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "Bento Grid Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "spicy",
+    "styleName": "山城热辣·红椒橙",
+    "palette": {
+     "bg": "#fff5ec",
+     "ink": "#33190a",
+     "accent": "#d84315",
+     "accent2": "#ffd9bd"
+    },
+    "font": "hei",
+    "radius": 20,
+    "glyph": "椒",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/catering-delivery.zip",
+   "thumbnail": "thumbs/catering-delivery.svg",
+   "screenshot": "thumbs/catering-delivery.png"
+  },
+  {
+   "id": "tpl-childcare",
+   "slug": "childcare",
+   "name": "托育早教",
+   "brand": "小树苗托育",
+   "tagline": "用爱陪伴每一步成长",
+   "description": "0-6 岁托育与早教，家长可视化成长记录。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "教育",
+    "tertiary": "托育早教"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#ef6c00",
+   "tags": [
+    "教育",
+    "托育早教",
+    "行业服务站",
+    "托育托管",
+    "早教课程",
+    "成长记录"
+   ],
+   "features": [
+    "托育托管",
+    "早教课程",
+    "成长记录",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "childcare/index.html",
+   "metaFile": "childcare/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=childcare"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "Bento Grid Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "nursery",
+    "styleName": "托育暖阳·圆润橙",
+    "palette": {
+     "bg": "#fff9ef",
+     "ink": "#3d2c14",
+     "accent": "#ef6c00",
+     "accent2": "#ffe3ba"
+    },
+    "font": "round",
+    "radius": 32,
+    "glyph": "苗",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/childcare.zip",
+   "thumbnail": "thumbs/childcare.svg",
+   "screenshot": "thumbs/childcare.png"
+  },
+  {
+   "id": "tpl-construction",
+   "slug": "construction",
+   "name": "建筑装修",
+   "brand": "筑工装饰",
+   "tagline": "专业建筑装修与施工服务",
+   "description": "家装、工装与旧房改造，报价透明、工期可查。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "建筑装修",
+    "tertiary": "建筑装修"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#e65100",
+   "tags": [
+    "建筑装修",
+    "建筑装修",
+    "行业服务站",
+    "免费量房",
+    "透明报价",
+    "工期直播"
+   ],
+   "features": [
+    "免费量房",
+    "透明报价",
+    "工期直播",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "construction/index.html",
+   "metaFile": "construction/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=construction"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "分栏 Split Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "blueprint-warm",
+    "styleName": "工地蓝图·安全橙",
+    "palette": {
+     "bg": "#f2f3f5",
+     "ink": "#1e242c",
+     "accent": "#e65100",
+     "accent2": "#d9dee6"
+    },
+    "font": "hei",
+    "radius": 6,
+    "glyph": "筑",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/construction.zip",
+   "thumbnail": "thumbs/construction.svg",
+   "screenshot": "thumbs/construction.png"
+  },
+  {
+   "id": "tpl-coworking",
+   "slug": "coworking",
+   "name": "联合办公",
+   "brand": "云港联合办公",
+   "tagline": "工位套餐，参观预约",
+   "description": "灵活工位、独立办公室与会议室按需租用。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "办公空间",
+    "tertiary": "联合办公"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#1565c0",
+   "tags": [
+    "办公空间",
+    "联合办公",
+    "行业服务站",
+    "灵活工位",
+    "会议室预订",
+    "企业注册"
+   ],
+   "features": [
+    "灵活工位",
+    "会议室预订",
+    "企业注册",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "coworking/index.html",
+   "metaFile": "coworking/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=coworking"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：contents/inquiries/users",
+     "schema": "contents/inquiries/users",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "Bento Grid Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "office",
+    "styleName": "联合办公·玻璃蓝",
+    "palette": {
+     "bg": "#eef4fb",
+     "ink": "#16283c",
+     "accent": "#1565c0",
+     "accent2": "#c9def5"
+    },
+    "font": "sans",
+    "radius": 16,
+    "glyph": "港",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/coworking.zip",
+   "thumbnail": "thumbs/coworking.svg",
+   "screenshot": "thumbs/coworking.png"
+  },
+  {
+   "id": "tpl-elder-care",
+   "slug": "elder-care",
+   "name": "养老康养",
+   "brand": "松鹤康养中心",
+   "tagline": "用心守护每一段晚年时光",
+   "description": "医养结合养老社区，康复护理与文化活动。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "养老康养",
+    "tertiary": "养老康养"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#6d8f5a",
+   "tags": [
+    "养老康养",
+    "养老康养",
+    "行业服务站",
+    "医养结合",
+    "康复护理",
+    "家属探视"
+   ],
+   "features": [
+    "医养结合",
+    "康复护理",
+    "家属探视",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "elder-care/index.html",
+   "metaFile": "elder-care/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=elder-care"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "分栏 Split Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "serene",
+    "styleName": "康养宁静·松鹤绿",
+    "palette": {
+     "bg": "#f6f3ec",
+     "ink": "#2f2b20",
+     "accent": "#6d8f5a",
+     "accent2": "#e2ddc8"
+    },
+    "font": "serif",
+    "radius": 24,
+    "glyph": "鹤",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/elder-care.zip",
+   "thumbnail": "thumbs/elder-care.svg",
+   "screenshot": "thumbs/elder-care.png"
+  },
+  {
+   "id": "tpl-exhibition",
+   "slug": "exhibition",
+   "name": "博物馆展览",
+   "brand": "屿光博物馆",
+   "tagline": "展览与门票预约",
+   "description": "常设展、特展与研学活动在线预约。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "文化展览",
+    "tertiary": "博物馆展览"
+   },
+   "style": "杂志 Editorial",
+   "layout": 4,
+   "accent": "#c9a227",
+   "tags": [
+    "文化展览",
+    "博物馆展览",
+    "行业服务站",
+    "展览日历",
+    "门票预约",
+    "研学活动"
+   ],
+   "features": [
+    "展览日历",
+    "门票预约",
+    "研学活动",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "exhibition/index.html",
+   "metaFile": "exhibition/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=exhibition"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "杂志 Editorial Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "museum",
+    "styleName": "博物馆·展厅黑金",
+    "palette": {
+     "bg": "#171512",
+     "ink": "#efe9dc",
+     "accent": "#c9a227",
+     "accent2": "#2c2820"
+    },
+    "font": "serif",
+    "radius": 4,
+    "glyph": "屿",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/exhibition.zip",
+   "thumbnail": "thumbs/exhibition.svg",
+   "screenshot": "thumbs/exhibition.png"
+  },
+  {
+   "id": "tpl-fashion-magazine",
+   "slug": "fashion-magazine",
+   "name": "时尚杂志",
+   "brand": "MUZE 独立时尚志",
+   "tagline": "独立视角，看时尚",
+   "description": "时尚评论、人物专访与趋势观察。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "博客资讯",
+    "secondary": "博客",
+    "tertiary": "时尚杂志"
+   },
+   "style": "杂志 Editorial",
+   "layout": 4,
+   "accent": "#880e4f",
+   "tags": [
+    "博客",
+    "时尚杂志",
+    "博客资讯",
+    "趋势观察",
+    "人物专访",
+    "街拍图集"
+   ],
+   "features": [
+    "趋势观察",
+    "人物专访",
+    "街拍图集",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "fashion-magazine/index.html",
+   "metaFile": "fashion-magazine/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=fashion-magazine"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "杂志 Editorial Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "fashion",
+    "styleName": "时尚志·封面玫红",
+    "palette": {
+     "bg": "#ffffff",
+     "ink": "#141414",
+     "accent": "#880e4f",
+     "accent2": "#f5e1ec"
+    },
+    "font": "serif",
+    "radius": 0,
+    "glyph": "M",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/fashion-magazine.zip",
+   "thumbnail": "thumbs/fashion-magazine.svg",
+   "screenshot": "thumbs/fashion-magazine.png"
+  },
+  {
+   "id": "tpl-game-studio",
+   "slug": "game-studio",
+   "name": "游戏工作室",
+   "brand": "纸鸢工作室",
+   "tagline": "独立游戏开发组",
+   "description": "小团队做有温度的游戏，开发日志公开。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "游戏",
+    "tertiary": "游戏工作室"
+   },
+   "style": "深色 Dark",
+   "layout": 2,
+   "accent": "#ff7043",
+   "tags": [
+    "游戏",
+    "游戏工作室",
+    "行业服务站",
+    "游戏作品",
+    "开发日志",
+    "社区反馈"
+   ],
+   "features": [
+    "游戏作品",
+    "开发日志",
+    "社区反馈",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "game-studio/index.html",
+   "metaFile": "game-studio/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=game-studio"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "深色 Dark Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "studio",
+    "styleName": "游戏工作室·纸鸢橙",
+    "palette": {
+     "bg": "#101820",
+     "ink": "#e6f0f8",
+     "accent": "#ff7043",
+     "accent2": "#1d2c3c"
+    },
+    "font": "mono",
+    "radius": 10,
+    "glyph": "鸢",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/game-studio.zip",
+   "thumbnail": "thumbs/game-studio.svg",
+   "screenshot": "thumbs/game-studio.png"
+  },
+  {
+   "id": "tpl-home-soft",
+   "slug": "home-soft",
+   "name": "家居软装",
+   "brand": "栖木家居",
+   "tagline": "自然主义软装生活品牌",
+   "description": "软装搭配、家具单品与空间改造咨询。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "家居",
+    "tertiary": "家居软装"
+   },
+   "style": "杂志 Editorial",
+   "layout": 4,
+   "accent": "#8d6e63",
+   "tags": [
+    "家居",
+    "家居软装",
+    "行业服务站",
+    "软装搭配",
+    "家具单品",
+    "改造咨询"
+   ],
+   "features": [
+    "软装搭配",
+    "家具单品",
+    "改造咨询",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "home-soft/index.html",
+   "metaFile": "home-soft/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=home-soft"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "杂志 Editorial Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "soft-home",
+    "styleName": "软装自然·栖木棕",
+    "palette": {
+     "bg": "#f8f4ee",
+     "ink": "#33291e",
+     "accent": "#8d6e63",
+     "accent2": "#e9dccb"
+    },
+    "font": "serif",
+    "radius": 20,
+    "glyph": "栖",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/home-soft.zip",
+   "thumbnail": "thumbs/home-soft.svg",
+   "screenshot": "thumbs/home-soft.png"
+  },
+  {
+   "id": "tpl-jobs-board",
+   "slug": "jobs-board",
+   "name": "招聘求职",
+   "brand": "职通车",
+   "tagline": "招聘求职平台",
+   "description": "职位发布、简历投递与面试安排一体化。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "招聘",
+    "tertiary": "招聘求职"
+   },
+   "style": "侧边栏 Sidebar",
+   "layout": 3,
+   "accent": "#00897b",
+   "tags": [
+    "招聘",
+    "招聘求职",
+    "行业服务站",
+    "职位搜索",
+    "简历投递",
+    "企业招聘"
+   ],
+   "features": [
+    "职位搜索",
+    "简历投递",
+    "企业招聘",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "jobs-board/index.html",
+   "metaFile": "jobs-board/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=jobs-board"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：contents/inquiries/users",
+     "schema": "contents/inquiries/users",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
+   "contentLevels": {
+    "level": 9,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维",
+     "L9 业务流程（交易/审批/权限）"
+    ],
+    "completeness": "9/9"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "侧边栏导航（折叠/高亮）",
+      "hero": "侧边栏 Sidebar Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "jobs",
+    "styleName": "招聘平台·职通青",
+    "palette": {
+     "bg": "#eef6f1",
+     "ink": "#17301f",
+     "accent": "#00897b",
+     "accent2": "#cdeadd"
+    },
+    "font": "sans",
+    "radius": 14,
+    "glyph": "职",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/jobs-board.zip",
+   "thumbnail": "thumbs/jobs-board.svg",
+   "screenshot": "thumbs/jobs-board.png"
+  },
+  {
+   "id": "tpl-knowledge-pay",
+   "slug": "knowledge-pay",
+   "name": "知识付费",
+   "brand": "知涯专栏",
+   "tagline": "课程、试读与订阅",
+   "description": "专栏订阅与系统课程，先试读再订阅。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "教育",
+    "tertiary": "知识付费"
+   },
+   "style": "杂志 Editorial",
+   "layout": 4,
+   "accent": "#5d4037",
+   "tags": [
+    "教育",
+    "知识付费",
+    "行业服务站",
+    "专栏订阅",
+    "免费试读",
+    "系统课程"
+   ],
+   "features": [
+    "专栏订阅",
+    "免费试读",
+    "系统课程",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "knowledge-pay/index.html",
+   "metaFile": "knowledge-pay/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=knowledge-pay"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：contents/inquiries/users",
+     "schema": "contents/inquiries/users",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "杂志 Editorial Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "column",
+    "styleName": "知识专栏·书卷棕",
+    "palette": {
+     "bg": "#f7f4ee",
+     "ink": "#2c2620",
+     "accent": "#5d4037",
+     "accent2": "#e6dccb"
+    },
+    "font": "serif",
+    "radius": 8,
+    "glyph": "涯",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/knowledge-pay.zip",
+   "thumbnail": "thumbs/knowledge-pay.svg",
+   "screenshot": "thumbs/knowledge-pay.png"
+  },
+  {
+   "id": "tpl-local-life",
+   "slug": "local-life",
+   "name": "本地生活",
+   "brand": "邻里帮",
+   "tagline": "本地生活服务站",
+   "description": "家政、维修、跑腿等社区服务预约。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "社区门户",
+    "secondary": "社区",
+    "tertiary": "本地生活"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#ef6c00",
+   "tags": [
+    "社区",
+    "本地生活",
+    "社区门户",
+    "家政保洁",
+    "维修安装",
+    "跑腿代办"
+   ],
+   "features": [
+    "家政保洁",
+    "维修安装",
+    "跑腿代办",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "local-life/index.html",
+   "metaFile": "local-life/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=local-life"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：users/posts/comments",
+     "schema": "users/posts/comments",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
+   "contentLevels": {
+    "level": 9,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维",
+     "L9 业务流程（交易/审批/权限）"
+    ],
+    "completeness": "9/9"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "Bento Grid Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "users",
+      "posts",
+      "comments"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "neighbor",
+    "styleName": "邻里服务·暖橙卡",
+    "palette": {
+     "bg": "#fff8ec",
+     "ink": "#3a2c16",
+     "accent": "#ef6c00",
+     "accent2": "#f7e3bb"
+    },
+    "font": "round",
+    "radius": 24,
+    "glyph": "邻",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/local-life.zip",
+   "thumbnail": "thumbs/local-life.svg",
+   "screenshot": "thumbs/local-life.png"
+  },
+  {
+   "id": "tpl-logistics",
+   "slug": "logistics",
+   "name": "物流货运",
+   "brand": "翼通物流",
+   "tagline": "全国零担整车货运专家",
+   "description": "零担、整车与仓配一体化，运单全程可查。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "物流",
+    "tertiary": "物流货运"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#ffb300",
+   "tags": [
+    "物流",
+    "物流货运",
+    "行业服务站",
+    "零担专线",
+    "整车运输",
+    "运单追踪"
+   ],
+   "features": [
+    "零担专线",
+    "整车运输",
+    "运单追踪",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "logistics/index.html",
+   "metaFile": "logistics/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=logistics"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：contents/inquiries/users",
+     "schema": "contents/inquiries/users",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
+   "contentLevels": {
+    "level": 9,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维",
+     "L9 业务流程（交易/审批/权限）"
+    ],
+    "completeness": "9/9"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "分栏 Split Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "freight",
+    "styleName": "货运专线·翼通黄",
+    "palette": {
+     "bg": "#0f1d2e",
+     "ink": "#e6eef6",
+     "accent": "#ffb300",
+     "accent2": "#1c324c"
+    },
+    "font": "hei",
+    "radius": 8,
+    "glyph": "翼",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/logistics.zip",
+   "thumbnail": "thumbs/logistics.svg",
+   "screenshot": "thumbs/logistics.png"
+  },
+  {
+   "id": "tpl-marketplace-used",
+   "slug": "marketplace-used",
+   "name": "二手市集",
+   "brand": "闲置集市",
+   "tagline": "二手交易平台",
+   "description": "同城闲置买卖，验货与担保交易。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "电商独立站",
+    "secondary": "电商",
+    "tertiary": "二手市集"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#7cb342",
+   "tags": [
+    "电商",
+    "二手市集",
+    "电商独立站",
+    "闲置发布",
+    "担保交易",
+    "同城自提"
+   ],
+   "features": [
+    "闲置发布",
+    "担保交易",
+    "同城自提",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "marketplace-used/index.html",
+   "metaFile": "marketplace-used/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=marketplace-used"
+   },
+   "layers": {
+    "type": "fullstack",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "included-spec",
+     "detail": "REST API 规格见 templates/STACK.md",
+     "api": "/api/items /api/inquiries /api/auth",
+     "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+     "business": "内容/订单/咨询处理与状态流转",
+     "jobs": "定时备份、通知发送、数据导出"
+    },
+    "database": {
+     "status": "included-spec",
+     "detail": "SQLite/PostgreSQL：products/orders/users",
+     "schema": "products/orders/users",
+     "indexes": "主键+状态/创建时间索引",
+     "migration": "版本化迁移脚本",
+     "backup": "定时 .backup/逻辑导出"
+    },
+    "admin": {
+     "status": "included-spec",
+     "detail": "管理后台规格见 STACK.md",
+     "users": "账号/角色/权限",
+     "content": "内容与页面编辑、版本回滚",
+     "data": "统计看板/导出",
+     "settings": "站点/主题/导航设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "Docker + 反代部署说明（见 STACK.md）",
+     "build": "静态导出或镜像构建",
+     "release": "GitHub Pages/服务器发布",
+     "monitor": "/api/health 健康检查",
+     "logs": "访问/错误/审计日志",
+     "rollback": "版本快照一键回滚"
+    }
+   },
+   "contentLevels": {
+    "level": 10,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维",
+     "L9 业务流程（交易/审批/权限）",
+     "L10 异常处理与审计"
+    ],
+    "completeness": "10/10"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "Bento Grid Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "products",
+      "orders",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "used",
+    "styleName": "二手市集·闲置绿",
+    "palette": {
+     "bg": "#f4f9ee",
+     "ink": "#20301a",
+     "accent": "#7cb342",
+     "accent2": "#dcedc0"
+    },
+    "font": "round",
+    "radius": 18,
+    "glyph": "闲",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/marketplace-used.zip",
+   "thumbnail": "thumbs/marketplace-used.svg",
+   "screenshot": "thumbs/marketplace-used.png"
+  },
+  {
+   "id": "tpl-music-artist",
+   "slug": "music-artist",
+   "name": "独立音乐人",
+   "brand": "苏晚晴",
+   "tagline": "独立音乐人",
+   "description": "新歌、演出与歌迷信件。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "音乐",
+    "tertiary": "独立音乐人"
+   },
+   "style": "杂志 Editorial",
+   "layout": 4,
+   "accent": "#ba68c8",
+   "tags": [
+    "音乐",
+    "独立音乐人",
+    "行业服务站",
+    "最新单曲",
+    "演出日程",
+    "歌迷社区"
+   ],
+   "features": [
+    "最新单曲",
+    "演出日程",
+    "歌迷社区",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "music-artist/index.html",
+   "metaFile": "music-artist/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=music-artist"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "杂志 Editorial Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "artist",
+    "styleName": "独立音乐人·晚晴紫",
+    "palette": {
+     "bg": "#191423",
+     "ink": "#f0eaf8",
+     "accent": "#ba68c8",
+     "accent2": "#2b2140"
+    },
+    "font": "kai",
+    "radius": 26,
+    "glyph": "晴",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/music-artist.zip",
+   "thumbnail": "thumbs/music-artist.svg",
+   "screenshot": "thumbs/music-artist.png"
+  },
+  {
+   "id": "tpl-photo-gallery",
+   "slug": "photo-gallery",
+   "name": "摄影图库",
+   "brand": "拾光集",
+   "tagline": "独立摄影图库",
+   "description": "风光与人文摄影作品，可授权使用。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "个人作品集",
+    "secondary": "作品集",
+    "tertiary": "摄影图库"
+   },
+   "style": "深色 Dark",
+   "layout": 2,
+   "accent": "#d4a017",
+   "tags": [
+    "作品集",
+    "摄影图库",
+    "个人作品集",
+    "作品图库",
+    "授权使用",
+    "拍摄预约"
+   ],
+   "features": [
+    "作品图库",
+    "授权使用",
+    "拍摄预约",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "photo-gallery/index.html",
+   "metaFile": "photo-gallery/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=photo-gallery"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 7,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口"
+    ],
+    "completeness": "7/7"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "深色 Dark Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "gallery",
+    "styleName": "摄影图库·暗房金",
+    "palette": {
+     "bg": "#111214",
+     "ink": "#eceae4",
+     "accent": "#d4a017",
+     "accent2": "#24262a"
+    },
+    "font": "serif",
+    "radius": 2,
+    "glyph": "拾",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/photo-gallery.zip",
+   "thumbnail": "thumbs/photo-gallery.svg",
+   "screenshot": "thumbs/photo-gallery.png"
+  },
+  {
+   "id": "tpl-podcast",
+   "slug": "podcast",
+   "name": "播客电台",
+   "brand": "声浪电台",
+   "tagline": "用声音陪伴每一天",
+   "description": "访谈、故事与知识类播客，每周更新。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "博客资讯",
+    "secondary": "博客",
+    "tertiary": "播客电台"
+   },
+   "style": "深色 Dark",
+   "layout": 2,
+   "accent": "#7e57c2",
+   "tags": [
+    "博客",
+    "播客电台",
+    "博客资讯",
+    "节目订阅",
+    "往期回听",
+    "听友互动"
+   ],
+   "features": [
+    "节目订阅",
+    "往期回听",
+    "听友互动",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "podcast/index.html",
+   "metaFile": "podcast/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=podcast"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "深色 Dark Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "podcast",
+    "styleName": "播客声浪·深紫波",
+    "palette": {
+     "bg": "#141126",
+     "ink": "#ece8ff",
+     "accent": "#7e57c2",
+     "accent2": "#251d47"
+    },
+    "font": "sans",
+    "radius": 22,
+    "glyph": "声",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/podcast.zip",
+   "thumbnail": "thumbs/podcast.svg",
+   "screenshot": "thumbs/podcast.png"
+  },
+  {
+   "id": "tpl-sports-club",
+   "slug": "sports-club",
+   "name": "体育俱乐部",
+   "brand": "锐驰体育俱乐部",
+   "tagline": "赛事、会员与报名",
+   "description": "青少年培训、成人联赛与场馆预订。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "体育",
+    "tertiary": "体育俱乐部"
+   },
+   "style": "深色 Dark",
+   "layout": 2,
+   "accent": "#00c853",
+   "tags": [
+    "体育",
+    "体育俱乐部",
+    "行业服务站",
+    "培训课程",
+    "联赛报名",
+    "场馆预订"
+   ],
+   "features": [
+    "培训课程",
+    "联赛报名",
+    "场馆预订",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "sports-club/index.html",
+   "metaFile": "sports-club/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=sports-club"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "深色 Dark Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "sports",
+    "styleName": "体育俱乐部·锐驰绿",
+    "palette": {
+     "bg": "#0d1f16",
+     "ink": "#e6f4ec",
+     "accent": "#00c853",
+     "accent2": "#183626"
+    },
+    "font": "hei",
+    "radius": 12,
+    "glyph": "锐",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/sports-club.zip",
+   "thumbnail": "thumbs/sports-club.svg",
+   "screenshot": "thumbs/sports-club.png"
+  },
+  {
+   "id": "tpl-video-channel",
+   "slug": "video-channel",
+   "name": "视频频道",
+   "brand": "幕间视频",
+   "tagline": "发现好视频",
+   "description": "短视频与纪录片频道，创作者入驻。",
+   "version": "2.0.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "视频",
+    "tertiary": "视频频道"
+   },
+   "style": "深色 Dark",
+   "layout": 2,
+   "accent": "#e53935",
+   "tags": [
+    "视频",
+    "视频频道",
+    "行业服务站",
+    "视频推荐",
+    "创作者入驻",
+    "专题合集"
+   ],
+   "features": [
+    "视频推荐",
+    "创作者入驻",
+    "专题合集",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "video-channel/index.html",
+   "metaFile": "video-channel/template.json",
+   "devices": {
+    "desktop": ">1024px",
+    "tablet": "641-1024px",
+    "mobile": "<=640px",
+    "previewSwitcher": "../preview.html?slug=video-channel"
+   },
+   "layers": {
+    "type": "frontend",
+    "frontend": {
+     "status": "included",
+     "detail": "本模板单文件页面（三端响应式）",
+     "pages": "首页/列表/详情/联系（单页分区）",
+     "components": "导航/Hero/卡片/FAQ/表单/页脚",
+     "styles": "CSS 变量主题、深色模式、打印样式",
+     "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+    },
+    "backend": {
+     "status": "optional",
+     "detail": "可选：表单接口或 Headless CMS",
+     "api": "可选 /api/inquiries",
+     "auth": "可选：后台登录鉴权",
+     "business": "可选：咨询/订阅处理",
+     "jobs": "可选：通知/导出任务"
+    },
+    "database": {
+     "status": "optional",
+     "detail": "可选：contents/inquiries/users（SQLite 起步）",
+     "schema": "contents/inquiries/users",
+     "indexes": "按需建索引",
+     "migration": "可选迁移脚本",
+     "backup": "可选定时备份"
+    },
+    "admin": {
+     "status": "optional",
+     "detail": "可选：复用仓库后台 /admin",
+     "users": "可选账号角色",
+     "content": "可选内容编辑",
+     "data": "可选统计导出",
+     "settings": "可选站点设置"
+    },
+    "deploy": {
+     "status": "included-spec",
+     "detail": "任意静态托管直接部署",
+     "build": "无需构建/静态导出",
+     "release": "GitHub Pages/Nginx",
+     "monitor": "可选可用性巡检",
+     "logs": "托管平台访问日志",
+     "rollback": "Git 历史回退"
+    }
+   },
+   "contentLevels": {
+    "level": 8,
+    "baseline": 8,
+    "structure": [
+     "L1 分类定位",
+     "L2 页面结构",
+     "L3 区块组件",
+     "L4 组件变体",
+     "L5 样式主题",
+     "L6 交互状态",
+     "L7 数据与接口",
+     "L8 管理与运维"
+    ],
+    "completeness": "8/8"
+   },
+   "detail": {
+    "frontend": {
+     "pages": [
+      "首页分区",
+      "列表/推荐区",
+      "FAQ区",
+      "联系区"
+     ],
+     "components": {
+      "nav": "顶部导航（Logo/链接/工具按钮）",
+      "hero": "深色 Dark Hero",
+      "cards": "服务卡/商品卡（筛选）",
+      "forms": "联系表单（校验/蜜罐/成功态）",
+      "faq": "手风琴折叠",
+      "footer": "多列页脚",
+      "modal": "Cookie 提示浮层",
+      "buttons": "主按钮/幽灵按钮/工具按钮"
+     },
+     "styles": {
+      "theme": "CSS 变量配色",
+      "dark": "深色模式",
+      "responsive": "桌面/平板/手机三断点",
+      "print": "打印样式",
+      "a11y": "焦点态/跳过链接/aria-label"
+     },
+     "interaction": [
+      "分类筛选",
+      "深色切换",
+      "中英切换",
+      "表单校验",
+      "Cookie 同意"
+     ]
+    },
+    "backend": {
+     "api": [
+      "GET 列表",
+      "POST 表单",
+      "POST 登录"
+     ],
+     "auth": [
+      "密码哈希",
+      "session",
+      "CSRF",
+      "RBAC"
+     ],
+     "business": [
+      "状态流转",
+      "校验规则"
+     ],
+     "jobs": [
+      "备份",
+      "通知",
+      "导出"
+     ]
+    },
+    "database": {
+     "schema": [
+      "contents",
+      "inquiries",
+      "users"
+     ],
+     "indexes": [
+      "主键",
+      "状态+时间"
+     ],
+     "migration": [
+      "版本化脚本"
+     ],
+     "backup": [
+      "定时备份",
+      "恢复演练"
+     ]
+    },
+    "admin": {
+     "users": [
+      "账号",
+      "角色"
+     ],
+     "content": [
+      "编辑",
+      "版本回滚"
+     ],
+     "data": [
+      "看板",
+      "导出"
+     ],
+     "settings": [
+      "站点",
+      "主题",
+      "导航"
+     ]
+    },
+    "deploy": {
+     "build": [
+      "静态导出"
+     ],
+     "release": [
+      "Pages/服务器"
+     ],
+     "monitor": [
+      "健康检查"
+     ],
+     "logs": [
+      "访问",
+      "错误",
+      "审计"
+     ],
+     "rollback": [
+      "快照回滚"
+     ]
+    }
+   },
+   "updatedAt": "2026-12-25",
+   "design": {
+    "archetype": "video",
+    "styleName": "视频频道·幕间红",
+    "palette": {
+     "bg": "#101014",
+     "ink": "#f0f0f4",
+     "accent": "#e53935",
+     "accent2": "#22222a"
+    },
+    "font": "hei",
+    "radius": 16,
+    "glyph": "幕",
+    "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+    "version": "2.0.0"
+   },
+   "download": "downloads/video-channel.zip",
+   "thumbnail": "thumbs/video-channel.svg",
+   "screenshot": "thumbs/video-channel.png"
   }
  ],
  "designVersion": "2.0.0"
