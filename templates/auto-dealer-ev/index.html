@@ -12,80 +12,81 @@
 *{box-sizing:border-box;margin:0}body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
 a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:6px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--ac);color:#fff;padding:8px 16px;z-index:99;border-radius:8px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--ac);color:var(--onac,#fff);padding:8px 16px;z-index:99;border-radius:8px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px;flex-wrap:wrap}
 .logo{font-weight:800;font-size:20px}.logo i{color:var(--ac);font-style:normal}
 .links{display:flex;gap:18px;font-size:15px;opacity:.9;flex-wrap:wrap;align-items:center}
 .toolbtn{border:1.5px solid var(--ac);background:transparent;color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:700}
-.btn{display:inline-block;background:var(--ac);color:#fff;padding:12px 26px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-size:15px}
+.btn{display:inline-block;background:var(--ac);color:var(--onac,#fff);padding:12px 26px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-size:15px}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ac)}
 .hero{padding:72px 0 56px}.hero h1{font-size:clamp(32px,5.4vw,56px);line-height:1.18;letter-spacing:-.5px}
 .hero p{margin:18px 0 28px;font-size:18px;opacity:.85;max-width:640px}
 .tag{display:inline-block;background:var(--ac2);padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:18px}
-.split{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:center}
 .visual{border-radius:24px;background:linear-gradient(140deg,var(--ac),var(--ac2));min-height:340px;display:flex;align-items:flex-end;padding:28px;color:#fff}
 .visual b{font-size:26px;line-height:1.35;text-shadow:0 2px 14px rgba(0,0,0,.3)}
 .center{text-align:center}.center p{margin-left:auto;margin-right:auto}
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
 .bento div{background:var(--ac2);border-radius:18px;padding:26px;font-weight:700;font-size:18px}
-.bento div:first-child{grid-column:span 2;background:var(--ac);color:#fff}
+.bento div:first-child{grid-column:span 2;background:var(--ac);color:var(--onac,#fff)}
 section{padding:52px 0}h2{font-size:30px;margin-bottom:8px}.sub{opacity:.78;margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:18px}
 .card{background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.25);border-radius:18px;padding:24px}
-.card h3{margin-bottom:8px}.card .meta{opacity:.75;font-size:14px}.card .price{color:var(--ac);font-weight:800;font-size:19px;margin-top:12px}
+.card h3{margin-bottom:8px}.card .meta{opacity:.75;font-size:14px}.card .price{color:var(--price,var(--ac));font-weight:800;font-size:19px;margin-top:12px}
 .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}.stats span{background:var(--ac2);border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px}
 .center .stats{justify-content:center}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
 .filters button{border:1.5px solid var(--ac);background:transparent;color:var(--ink);padding:7px 18px;border-radius:999px;cursor:pointer;font-size:14px}
-.filters button.on{background:var(--ac);color:#fff}
+.filters button.on{background:var(--ac);color:var(--onac,#fff)}
 .faq details{border-bottom:1px solid rgba(127,127,127,.3);padding:16px 2px}.faq summary{cursor:pointer;font-weight:700}
 form{display:grid;gap:12px;max-width:520px}input,textarea,select{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(127,127,127,.45);background:transparent;color:var(--ink);font-size:15px;width:100%}
 .hp{position:absolute;left:-9999px;opacity:0}
 footer{padding:40px 0;border-top:1px solid rgba(127,127,127,.25);opacity:.8;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.side{display:grid;grid-template-columns:230px 1fr;gap:0;min-height:100vh}
+.side{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0;min-height:100vh}
 .side aside{background:var(--ac2);padding:28px 22px}.side aside a{display:block;padding:10px 12px;border-radius:10px;margin-top:6px}
-.side aside a.on{background:var(--ac);color:#fff;font-weight:700}.side main{padding:34px}
+.side aside a.on{background:var(--ac);color:var(--onac,#fff);font-weight:700}.side main{padding:34px;min-width:0}.side aside{min-width:0}
 .mag .lead{font-size:22px;max-width:760px}.mag .card:first-child{grid-column:span 2}
 .cookie{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:16px 20px;display:none;gap:14px;align-items:center;justify-content:space-between;z-index:50;font-size:14px}
-.cookie.show{display:flex}.cookie button{background:var(--ac);color:#fff;border:0;padding:8px 18px;border-radius:999px;cursor:pointer;font-weight:700}
+.cookie.show{display:flex}.cookie button{background:var(--ac);color:var(--onac,#fff);border:0;padding:8px 18px;border-radius:999px;cursor:pointer;font-weight:700}
 html.dark{--bg:#101318;--ink:#eef1f6;--ac2:#232a36}
 /* 三端同步:桌面 >1024 / 平板 641-1024 / 手机 <=640 */
-@media(max-width:1024px){.split{grid-template-columns:1fr}.bento{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.hero{padding:52px 0 42px}.side{grid-template-columns:190px 1fr}}
-@media(max-width:640px){.split,.side{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento div:first-child{grid-column:span 1}.grid{grid-template-columns:1fr}.hero{padding:40px 0 32px}nav{flex-direction:column;align-items:flex-start}.links{gap:12px}form{max-width:100%}.btn{display:block;text-align:center;margin:8px 0}.stats span{font-size:13px}section{padding:36px 0}}
+@media(max-width:1024px){.split{grid-template-columns:minmax(0,1fr)}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}.hero{padding:52px 0 42px}.side{grid-template-columns:190px minmax(0,1fr)}.side main{padding:28px 24px}}
+@media(max-width:640px){.split,.side{grid-template-columns:minmax(0,1fr)}.side aside{padding:18px 20px}.side aside a{display:inline-block;margin:4px 4px 0 0}.side main{padding:24px 20px}.bento{grid-template-columns:minmax(0,1fr)}.bento div:first-child{grid-column:span 1}.grid{grid-template-columns:1fr}.hero{padding:40px 0 32px}nav{flex-direction:column;align-items:flex-start}.links{gap:12px}form{max-width:100%}.btn{display:block;text-align:center;margin:8px 0}.stats span{font-size:13px}section{padding:36px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;counter-reset:step}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:18px;counter-reset:step}
 .step{background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.25);border-radius:18px;padding:24px}
-.step b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ac);color:#fff;margin-bottom:12px}
-.quote{font-size:17px}.quote footer{border:0;padding:14px 0 0;opacity:.75}
-.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;padding:48px 0 28px;border-top:1px solid rgba(127,127,127,.25);font-size:14px}
-.foot h3{font-size:15px;margin-bottom:12px}.foot a{display:block;padding:4px 0;opacity:.85}.foot p{opacity:.8;max-width:340px}
+.step b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ac);color:var(--onac,#fff);margin-bottom:12px}
+.quote{font-size:17px}.quote footer{border:0;padding:14px 0 0;opacity:.85}
+.foot{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:28px;padding:48px 0 28px;border-top:1px solid rgba(127,127,127,.25);font-size:14px}
+.foot h3{font-size:15px;margin-bottom:12px}.foot a{display:block;padding:4px 0;opacity:.92}.foot p{opacity:.9;max-width:340px}
 .footbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:18px 0 36px;border-top:1px solid rgba(127,127,127,.2);font-size:13px;opacity:.75}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px}.consent input{width:auto;margin-top:5px}
 .formmsg{min-height:22px;font-size:14px}
-@media(max-width:1024px){.foot{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.foot{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media(max-width:1024px){.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.foot{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
 @media print{nav,footer,.filters,.cookie,.toolbtn,.foot,.footbar{display:none!important}body{background:#fff;color:#000;font-size:12pt}}
 </style><style id="dx-redesign">
-:root{--bg:#0e1622;--ink:#e8f0f8;--ac:#00b4d8;--ac2:#1a2c42}
+:root{--bg:#0e1622;--ink:#e8f0f8;--ac:#00b4d8;--ac2:#1a2c42;--onac:#001d23;--price:#00b4d8}
+html.dark{--price:#00b4d8}
 body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
 .card,.visual,input,textarea,select{border-radius:18px}
 .btn{border-radius:18px}
-.dx-banner{display:flex;align-items:center;gap:18px;padding:18px 0 2px;overflow:hidden}
-.dx-glyph{flex:0 0 auto;width:64px;height:64px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;background:var(--ac);border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
-.dx-marquee{white-space:nowrap;font-weight:800;letter-spacing:.14em;opacity:.55;font-size:13px;animation:dxslide 26s linear infinite}
+.dx-banner{display:flex;align-items:center;gap:18px;padding:18px 0 2px;overflow:hidden}.dx-banner>div{min-width:0}
+.dx-glyph{flex:0 0 auto;width:64px;height:64px;display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--onac,#fff);background:var(--ac);border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.dx-marquee{white-space:nowrap;font-weight:800;letter-spacing:.14em;opacity:.72;font-size:13px;animation:dxslide 26s linear infinite}
 @keyframes dxslide{from{transform:translateX(0)}to{transform:translateX(-46%)}}
-.dx-style{font-size:12px;font-weight:700;letter-spacing:.18em;opacity:.65;text-transform:uppercase}
+.dx-style{font-size:12px;font-weight:700;letter-spacing:.18em;opacity:.72;text-transform:uppercase}
 .card{transition:transform .25s ease,box-shadow .25s ease}
 .card:hover{transform:translateY(-5px)}
 body{background:radial-gradient(860px 480px at 85% -8%,#0c4a5e,transparent),var(--bg)} .card{background:rgba(0,180,216,.07);border:1px solid rgba(0,180,216,.4)} .hero h1{font-style:italic;font-weight:900}
 @media(prefers-reduced-motion:reduce){.dx-marquee{animation:none}}
 </style></head>
 <body><a class="skip" href="#main">跳到正文</a><div class="wrap"><nav aria-label="主导航"><div class="logo">星驰汽车<i>.</i></div>
-<div class="links"><a href="#about" data-i18n="nav.about">关于</a><a href="#items" data-i18n="nav.items">推荐</a><a href="#process" data-i18n="nav.process">流程</a><a href="#reviews" data-i18n="nav.reviews">评价</a><a href="#faq" data-i18n="nav.faq">问答</a><a href="#contact" data-i18n="nav.contact">联系</a><a href="../index.html" data-i18n="nav.lib">模板库</a><button class="toolbtn" id="themeBtn" aria-label="切换深色模式">深色</button> <button class="toolbtn" id="langBtn" aria-label="Switch language">EN</button></div><a href="#roles">注册分级</a></nav>
+<div class="links"><a href="#about" data-i18n="nav.about">关于</a><a href="#items" data-i18n="nav.items">推荐</a><a href="#process" data-i18n="nav.process">流程</a><a href="#reviews" data-i18n="nav.reviews">评价</a><a href="#faq" data-i18n="nav.faq">问答</a><a href="#contact" data-i18n="nav.contact">联系</a><a href="../index.html" data-i18n="nav.lib">模板库</a><button class="toolbtn" id="themeBtn" aria-label="切换深色模式">深色</button> <button class="toolbtn" id="langBtn" aria-label="EN：切换语言 Switch language">EN</button></div><a href="#roles">注册分级</a></nav>
 <main id="main"><div class="dx-banner" aria-hidden="true"><div class="dx-glyph">星</div><div><div class="dx-style">新能源体验·电光蓝 · v2.1 原创设计</div><div class="dx-marquee">预约试驾 · 置换评估 · 充电网络 · 新能源体验·电光蓝 · 预约试驾 · 置换评估 · 充电网络 · 新能源体验·电光蓝</div></div></div><div class="hero"><span class="tag">行业服务站 › 汽车 › 新能源汽车</span><h1>您的信赖之选</h1><p>新能源车型体验中心，试驾、置换与充电服务一站式。</p><a class="btn" href="#items" data-i18n="cta.start">立即开始</a> <a class="btn ghost" href="#contact" data-i18n="cta.contact">联系我们</a><div class="stats"><span>快充 30 分钟</span><span>终身质保</span><span>上门试驾</span></div></div>
 <section aria-label="核心服务"><h2><span data-i18n="sec.why" data-suffix="星驰汽车">为什么选择星驰汽车</span></h2><p class="sub">核心服务与能力</p><div class="grid"><div class="card"><h3>预约试驾</h3><p class="meta">围绕「预约试驾」提供完整服务：新能源车型体验中心，试驾、置换与充电服务一站式。具体范围与标准在确认方案时逐项说明。</p></div><div class="card"><h3>置换评估</h3><p class="meta">「置换评估」是星驰汽车的核心能力之一，流程透明、进度可查，交付有明确验收标准。</p></div><div class="card"><h3>充电网络</h3><p class="meta">选择星驰汽车的充电网络，省去反复沟通：一次确认，全程跟进，结果可验证。</p></div></div></section>
 <section id="about" aria-label="关于我们"><h2 data-i18n="sec.about">关于我们</h2><p class="sub">星驰汽车 · 新能源汽车</p>
-<p style="max-width:760px">新能源车型体验中心，试驾、置换与充电服务一站式。您的信赖之选。我们把预约试驾、置换评估、充电网络做成标准化流程：需求先确认、价格先说清、进度可查询、交付有验收。快充 30 分钟 · 终身质保 · 上门试驾——这些数字来自真实运营，持续更新。</p></section><section id="items" aria-label="精选推荐"><h2 data-i18n="sec.items">精选推荐</h2><p class="sub">可按分类筛选</p><div class="filters" role="group" aria-label="筛选"><button class="on" data-f="all">全部</button><button data-f="精选">精选</button><button data-f="热门">热门</button><button data-f="新品">新品</button><button data-f="推荐">推荐</button></div><div class="grid"><div class="card" data-cat="精选"><h3>星驰 S7</h3><p class="meta">纯电 SUV 610km · 精选</p><p class="meta">星驰汽车精选，规格与交付以确认方案为准。</p><p class="price">¥19.9 万起</p><p style="margin-top:10px"><a href="#contact" aria-label="咨询星驰 S7">咨询详情 →</a></p></div><div class="card" data-cat="热门"><h3>星驰 E5</h3><p class="meta">纯电轿车 · 热门</p><p class="meta">星驰汽车精选，规格与交付以确认方案为准。</p><p class="price">¥13.9 万起</p><p style="margin-top:10px"><a href="#contact" aria-label="咨询星驰 E5">咨询详情 →</a></p></div><div class="card" data-cat="新品"><h3>星驰 P9</h3><p class="meta">插混旗舰 · 新品</p><p class="meta">星驰汽车精选，规格与交付以确认方案为准。</p><p class="price">¥26.9 万起</p><p style="margin-top:10px"><a href="#contact" aria-label="咨询星驰 P9">咨询详情 →</a></p></div><div class="card" data-cat="推荐"><h3>星驰 M3</h3><p class="meta">城市小车 · 推荐</p><p class="meta">星驰汽车精选，规格与交付以确认方案为准。</p><p class="price">¥7.9 万起</p><p style="margin-top:10px"><a href="#contact" aria-label="咨询星驰 M3">咨询详情 →</a></p></div></div></section>
+<p style="max-width:760px">新能源车型体验中心，试驾、置换与充电服务一站式。您的信赖之选。我们把预约试驾、置换评估、充电网络做成标准化流程：需求先确认、价格先说清、进度可查询、交付有验收。快充 30 分钟 · 终身质保 · 上门试驾——这些数字来自真实运营，持续更新。</p></section><section id="items" aria-label="精选推荐"><h2 data-i18n="sec.items">精选推荐</h2><p class="sub">可按分类筛选</p><div class="filters" role="group" aria-label="筛选"><button class="on" data-f="all">全部</button><button data-f="精选">精选</button><button data-f="热门">热门</button><button data-f="新品">新品</button><button data-f="推荐">推荐</button></div><div class="grid"><div class="card" data-cat="精选"><h3>星驰 S7</h3><p class="meta">纯电 SUV 610km · 精选</p><p class="meta">星驰汽车精选，规格与交付以确认方案为准。</p><p class="price">¥19.9 万起</p><p style="margin-top:10px"><a href="#contact" aria-label="咨询详情 →：星驰 S7">咨询详情 →</a></p></div><div class="card" data-cat="热门"><h3>星驰 E5</h3><p class="meta">纯电轿车 · 热门</p><p class="meta">星驰汽车精选，规格与交付以确认方案为准。</p><p class="price">¥13.9 万起</p><p style="margin-top:10px"><a href="#contact" aria-label="咨询详情 →：星驰 E5">咨询详情 →</a></p></div><div class="card" data-cat="新品"><h3>星驰 P9</h3><p class="meta">插混旗舰 · 新品</p><p class="meta">星驰汽车精选，规格与交付以确认方案为准。</p><p class="price">¥26.9 万起</p><p style="margin-top:10px"><a href="#contact" aria-label="咨询详情 →：星驰 P9">咨询详情 →</a></p></div><div class="card" data-cat="推荐"><h3>星驰 M3</h3><p class="meta">城市小车 · 推荐</p><p class="meta">星驰汽车精选，规格与交付以确认方案为准。</p><p class="price">¥7.9 万起</p><p style="margin-top:10px"><a href="#contact" aria-label="咨询详情 →：星驰 M3">咨询详情 →</a></p></div></div></section>
 <section id="process" aria-label="服务流程"><h2 data-i18n="sec.process">服务流程</h2><p class="sub">四步走完，每一步都清楚</p><div class="steps"><div class="step"><b aria-hidden="true">1</b><h3>咨询沟通</h3><p class="meta">留下联系方式或直接来电，先聊清需求。</p></div><div class="step"><b aria-hidden="true">2</b><h3>方案报价</h3><p class="meta">给出明确方案、价格与时间，不藏费用。</p></div><div class="step"><b aria-hidden="true">3</b><h3>确认预约</h3><p class="meta">确认后锁定档期，提前提醒不爽约。</p></div><div class="step"><b aria-hidden="true">4</b><h3>交付售后</h3><p class="meta">按承诺交付，后续问题有专人跟进。</p></div></div></section><section id="reviews" aria-label="客户评价"><h2 data-i18n="sec.reviews">客户评价</h2><p class="sub">真实反馈，持续改进</p><div class="grid"><figure class="card"><blockquote class="quote">“沟通顺畅，报价和最后结算一致，没有加价。”</blockquote><footer>—— 周女士 · 客户</footer></figure><figure class="card"><blockquote class="quote">“做事细致，进度随时能问到。”</blockquote><footer>—— 吴先生 · 客户</footer></figure><figure class="card"><blockquote class="quote">“已经推荐给朋友了，靠谱。”</blockquote><footer>—— 郑女士 · 老客户</footer></figure></div></section><section aria-label="保障承诺"><h2>保障承诺</h2><p class="sub">说到做到，写进页面</p><div class="grid">
 <div class="card"><h3>价格透明</h3><p class="meta">确认前报价、确认后不加价，页面价格与结算一致。</p></div>
 <div class="card"><h3>交付标准</h3><p class="meta">每项服务有明确交付物与验收方式，不达标免费返工或按约处理。</p></div>
@@ -157,7 +158,7 @@ var I18N={'zh':{'nav.items':'推荐','nav.contact':'联系','nav.lib':'模板库
 var lang='zh';var lb=document.getElementById('langBtn');
 if(lb)lb.onclick=function(){lang=(lang==='zh'?'en':'zh');root.lang=(lang==='zh'?'zh-CN':'en');
 document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.dataset.i18n;if(I18N[lang][k])el.textContent=I18N[lang][k]+(el.dataset.suffix||'')});
-lb.textContent=(lang==='zh'?'EN':'中文')};
+lb.textContent=(lang==='zh'?'EN':'中文');lb.setAttribute('aria-label',lang==='zh'?'EN：切换语言 Switch language':'中文：切换语言 Switch language')};
 document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){
 document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
 var f=b.dataset.f;document.querySelectorAll('[data-cat]').forEach(function(c){c.style.display=(f==='all'||c.dataset.cat===f)?'':'none'})}});
