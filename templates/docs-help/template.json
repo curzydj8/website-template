@@ -5,7 +5,7 @@
  "brand": "帮助中心",
  "tagline": "问题答案，先搜这里",
  "description": "账户、订单与售后的自助服务中心。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -226,5 +226,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "search",
+  "styleName": "搜索优先·帮助中心",
+  "palette": {
+   "bg": "#f8fafc",
+   "ink": "#1e293b",
+   "accent": "#0369a1",
+   "accent2": "#dbeafe"
+  },
+  "font": "sans",
+  "radius": 16,
+  "glyph": "?",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/docs-help.zip",
+ "thumbnail": "thumbs/docs-help.svg",
+ "screenshot": "thumbs/docs-help.png"
 }
