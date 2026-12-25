@@ -1,0 +1,54 @@
+{
+ "id": "tpl-news-portal",
+ "slug": "news-portal",
+ "name": "新闻门户",
+ "brand": "江城新闻",
+ "tagline": "本地大事，第一时间",
+ "description": "本地新闻、民生服务与专题报道。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "博客资讯",
+  "secondary": "博客",
+  "tertiary": "新闻门户"
+ },
+ "style": "杂志 Editorial",
+ "layout": 4,
+ "accent": "#b91c1c",
+ "tags": [
+  "博客",
+  "新闻门户",
+  "博客资讯",
+  "本地新闻",
+  "民生服务",
+  "专题报道"
+ ],
+ "features": [
+  "本地新闻",
+  "民生服务",
+  "专题报道",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 92,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "news-portal/index.html",
+ "metaFile": "news-portal/template.json",
+ "updatedAt": "2026-12-25"
+}
