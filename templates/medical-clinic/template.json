@@ -5,7 +5,7 @@
  "brand": "白塔诊所",
  "tagline": "小病不出社区",
  "description": "全科、儿科与慢病管理，预约就诊。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "分栏 Split",
  "layout": 0,
- "accent": "#0f766e",
+ "accent": "#0d9488",
  "tags": [
   "医疗",
   "诊所",
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "clinical",
+  "styleName": "临床洁净·薄荷",
+  "palette": {
+   "bg": "#effaf8",
+   "ink": "#0f2e2a",
+   "accent": "#0d9488",
+   "accent2": "#c7ece5"
+  },
+  "font": "sans",
+  "radius": 18,
+  "glyph": "白",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/medical-clinic.zip",
+ "thumbnail": "thumbs/medical-clinic.svg",
+ "screenshot": "thumbs/medical-clinic.png"
 }
