@@ -5,7 +5,7 @@
  "brand": "光影集",
  "tagline": "用光，留住瞬间",
  "description": "人像、婚礼与商业摄影，档期开放预约。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -226,5 +226,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "cinema",
+  "styleName": "影院黑金·宽银幕",
+  "palette": {
+   "bg": "#0a0a0c",
+   "ink": "#ece7dd",
+   "accent": "#c9a227",
+   "accent2": "#23211a"
+  },
+  "font": "serif",
+  "radius": 2,
+  "glyph": "光",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/portfolio-photographer.zip",
+ "thumbnail": "thumbs/portfolio-photographer.svg",
+ "screenshot": "thumbs/portfolio-photographer.png"
 }
