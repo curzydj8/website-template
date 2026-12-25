@@ -1,0 +1,54 @@
+{
+ "id": "tpl-edu-school",
+ "slug": "edu-school",
+ "name": "学校官网",
+ "brand": "明德学校",
+ "tagline": "明德至善，知行合一",
+ "description": "十二年一贯制学校，招生进行中。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "教育",
+  "tertiary": "学校官网"
+ },
+ "style": "分栏 Split",
+ "layout": 0,
+ "accent": "#1e40af",
+ "tags": [
+  "教育",
+  "学校官网",
+  "行业服务站",
+  "招生信息",
+  "校园生活",
+  "师资介绍"
+ ],
+ "features": [
+  "招生信息",
+  "校园生活",
+  "师资介绍",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 92,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "edu-school/index.html",
+ "metaFile": "edu-school/template.json",
+ "updatedAt": "2026-12-25"
+}
