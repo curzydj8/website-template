@@ -1,4 +1,4 @@
-name: Test and GitHub Pages preview
+name: CI
 
 on:
   push:
@@ -8,12 +8,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   test:
@@ -50,25 +44,7 @@ jobs:
           CODE=$(curl -s -o /tmp/out -w '%{http_code}' -b /tmp/cj http://127.0.0.1:8899/api/users)
           test "$CODE" = "403" && grep -q must_change_password /tmp/out
           docker rm -f wt-ci
-      - name: Export static preview
-        if: github.event_name != 'pull_request'
-        env:
-          BASE_URL: https://curzydj8.github.io/website-template
-        run: python3 scripts/export_static.py
-      - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    if: github.event_name != 'pull_request'
-    needs: test
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Validate templates
+        run: python3 scripts/validate_templates.py
+      - name: Acceptance templates
+        run: python3 scripts/accept_templates.py
