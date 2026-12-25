@@ -50,5 +50,184 @@
  },
  "preview": "shop-fashion/index.html",
  "metaFile": "shop-fashion/template.json",
+ "devices": {
+  "desktop": ">1024px",
+  "tablet": "641-1024px",
+  "mobile": "<=640px",
+  "previewSwitcher": "../preview.html?slug=shop-fashion"
+ },
+ "layers": {
+  "type": "fullstack",
+  "frontend": {
+   "status": "included",
+   "detail": "本模板单文件页面（三端响应式）",
+   "pages": "首页/列表/详情/联系（单页分区）",
+   "components": "导航/Hero/卡片/FAQ/表单/页脚",
+   "styles": "CSS 变量主题、深色模式、打印样式",
+   "interaction": "筛选/深色/中英切换/Cookie/表单校验"
+  },
+  "backend": {
+   "status": "included-spec",
+   "detail": "REST API 规格见 templates/STACK.md",
+   "api": "/api/items /api/inquiries /api/auth",
+   "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+   "business": "内容/订单/咨询处理与状态流转",
+   "jobs": "定时备份、通知发送、数据导出"
+  },
+  "database": {
+   "status": "included-spec",
+   "detail": "SQLite/PostgreSQL：products/orders/users",
+   "schema": "products/orders/users",
+   "indexes": "主键+状态/创建时间索引",
+   "migration": "版本化迁移脚本",
+   "backup": "定时 .backup/逻辑导出"
+  },
+  "admin": {
+   "status": "included-spec",
+   "detail": "管理后台规格见 STACK.md",
+   "users": "账号/角色/权限",
+   "content": "内容与页面编辑、版本回滚",
+   "data": "统计看板/导出",
+   "settings": "站点/主题/导航设置"
+  },
+  "deploy": {
+   "status": "included-spec",
+   "detail": "Docker + 反代部署说明（见 STACK.md）",
+   "build": "静态导出或镜像构建",
+   "release": "GitHub Pages/服务器发布",
+   "monitor": "/api/health 健康检查",
+   "logs": "访问/错误/审计日志",
+   "rollback": "版本快照一键回滚"
+  }
+ },
+ "contentLevels": {
+  "level": 10,
+  "baseline": 8,
+  "structure": [
+   "L1 分类定位",
+   "L2 页面结构",
+   "L3 区块组件",
+   "L4 组件变体",
+   "L5 样式主题",
+   "L6 交互状态",
+   "L7 数据与接口",
+   "L8 管理与运维",
+   "L9 业务流程（交易/审批/权限）",
+   "L10 异常处理与审计"
+  ],
+  "completeness": "10/10"
+ },
+ "detail": {
+  "frontend": {
+   "pages": [
+    "首页分区",
+    "列表/推荐区",
+    "FAQ区",
+    "联系区"
+   ],
+   "components": {
+    "nav": "顶部导航（Logo/链接/工具按钮）",
+    "hero": "Bento Grid Hero",
+    "cards": "服务卡/商品卡（筛选）",
+    "forms": "联系表单（校验/蜜罐/成功态）",
+    "faq": "手风琴折叠",
+    "footer": "多列页脚",
+    "modal": "Cookie 提示浮层",
+    "buttons": "主按钮/幽灵按钮/工具按钮"
+   },
+   "styles": {
+    "theme": "CSS 变量配色",
+    "dark": "深色模式",
+    "responsive": "桌面/平板/手机三断点",
+    "print": "打印样式",
+    "a11y": "焦点态/跳过链接/aria-label"
+   },
+   "interaction": [
+    "分类筛选",
+    "深色切换",
+    "中英切换",
+    "表单校验",
+    "Cookie 同意"
+   ]
+  },
+  "backend": {
+   "api": [
+    "GET 列表",
+    "POST 表单",
+    "POST 登录"
+   ],
+   "auth": [
+    "密码哈希",
+    "session",
+    "CSRF",
+    "RBAC"
+   ],
+   "business": [
+    "状态流转",
+    "校验规则"
+   ],
+   "jobs": [
+    "备份",
+    "通知",
+    "导出"
+   ]
+  },
+  "database": {
+   "schema": [
+    "products",
+    "orders",
+    "users"
+   ],
+   "indexes": [
+    "主键",
+    "状态+时间"
+   ],
+   "migration": [
+    "版本化脚本"
+   ],
+   "backup": [
+    "定时备份",
+    "恢复演练"
+   ]
+  },
+  "admin": {
+   "users": [
+    "账号",
+    "角色"
+   ],
+   "content": [
+    "编辑",
+    "版本回滚"
+   ],
+   "data": [
+    "看板",
+    "导出"
+   ],
+   "settings": [
+    "站点",
+    "主题",
+    "导航"
+   ]
+  },
+  "deploy": {
+   "build": [
+    "静态导出"
+   ],
+   "release": [
+    "Pages/服务器"
+   ],
+   "monitor": [
+    "健康检查"
+   ],
+   "logs": [
+    "访问",
+    "错误",
+    "审计"
+   ],
+   "rollback": [
+    "快照回滚"
+   ]
+  }
+ },
  "updatedAt": "2026-12-25"
 }
