@@ -5,7 +5,7 @@
  "brand": "方圆工作室",
  "tagline": "品牌与界面，一次做对",
  "description": "独立设计工作室，专注品牌识别与数字产品界面。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -240,7 +240,7 @@
   "radius": 0,
   "glyph": "方",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/portfolio-designer.zip",
  "thumbnail": "thumbs/portfolio-designer.svg",

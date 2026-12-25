@@ -5,7 +5,7 @@
  "brand": "毛球生活馆",
  "tagline": "毛孩子的第二个家",
  "description": "洗护、寄养与宠物用品一站式。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 28,
   "glyph": "毛",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/pet-service.zip",
  "thumbnail": "thumbs/pet-service.svg",

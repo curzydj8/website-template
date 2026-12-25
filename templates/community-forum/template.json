@@ -5,7 +5,7 @@
  "brand": "邻里圈",
  "tagline": "同城邻里，互帮互助",
  "description": "二手闲置、拼单团购与社区活动。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -242,7 +242,7 @@
   "radius": 14,
   "glyph": "邻",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/community-forum.zip",
  "thumbnail": "thumbs/community-forum.svg",

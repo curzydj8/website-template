@@ -5,7 +5,7 @@
  "brand": "拾光集",
  "tagline": "独立摄影图库",
  "description": "风光与人文摄影作品，可授权使用。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -240,7 +240,7 @@
   "radius": 2,
   "glyph": "拾",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/photo-gallery.zip",
  "thumbnail": "thumbs/photo-gallery.svg",

@@ -5,7 +5,7 @@
  "brand": "慢读手记",
  "tagline": "慢慢读，认真写",
  "description": "记录技术、阅读与日常观察的个人博客，每周更新两篇。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 14,
   "glyph": "慢",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/blog-personal.zip",
  "thumbnail": "thumbs/blog-personal.svg",

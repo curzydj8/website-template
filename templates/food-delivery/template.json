@@ -5,7 +5,7 @@
  "brand": "快饭团",
  "tagline": "30 分钟，热饭到手",
  "description": "附近商家在线点餐配送。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 22,
   "glyph": "饭",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/food-delivery.zip",
  "thumbnail": "thumbs/food-delivery.svg",

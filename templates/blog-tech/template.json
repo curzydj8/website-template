@@ -5,7 +5,7 @@
  "brand": "码农手记",
  "tagline": "代码之外，还有生活",
  "description": "工程实践、工具与开源项目记录。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 6,
   "glyph": "码",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/blog-tech.zip",
  "thumbnail": "thumbs/blog-tech.svg",

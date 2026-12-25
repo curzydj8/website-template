@@ -5,7 +5,7 @@
  "brand": "知涯专栏",
  "tagline": "课程、试读与订阅",
  "description": "专栏订阅与系统课程，先试读再订阅。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 8,
   "glyph": "涯",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/knowledge-pay.zip",
  "thumbnail": "thumbs/knowledge-pay.svg",

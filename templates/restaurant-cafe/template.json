@@ -5,7 +5,7 @@
  "brand": "山外咖啡",
  "tagline": "一杯好咖啡，半日慢时光",
  "description": "自家烘焙豆，手冲与意式，宠物友好。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 6,
   "glyph": "山",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/restaurant-cafe.zip",
  "thumbnail": "thumbs/restaurant-cafe.svg",

@@ -5,7 +5,7 @@
  "brand": "衡策咨询",
  "tagline": "把复杂问题，拆成可执行的下一步",
  "description": "为成长型企业提供战略、运营与数字化咨询，陪跑到结果落地。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 4,
   "glyph": "衡",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/corp-consulting.zip",
  "thumbnail": "thumbs/corp-consulting.svg",

@@ -5,7 +5,7 @@
  "brand": "客达 CRM",
  "tagline": "客户跟进，不再漏单",
  "description": "线索、商机与回访提醒的一体化客户管理。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -244,7 +244,7 @@
   "radius": 12,
   "glyph": "客",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/admin-crm.zip",
  "thumbnail": "thumbs/admin-crm.svg",

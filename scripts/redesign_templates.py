@@ -212,8 +212,8 @@ def main():
                        "palette": {"bg": spec[2], "ink": spec[3], "accent": spec[4], "accent2": spec[5]},
                        "font": spec[6], "radius": spec[7], "glyph": spec[8],
                        "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-                       "version": "2.0.0"}
-        m["version"] = "2.0.0"
+                       "version": "2.1.0"}
+        m["version"] = "2.1.0"
         m["accent"] = spec[4]
         path = os.path.join(TPL, slug, "index.html")
         h = open(path, encoding="utf-8").read()
@@ -222,13 +222,13 @@ def main():
         h = h.replace("</head>", design_css(slug, spec) + "</head>", 1)
         marquee = " · ".join(m["features"][:3] + [style_name] + m["features"][:3] + [style_name])
         banner = (f'<div class="dx-banner" aria-hidden="true"><div class="dx-glyph">{html.escape(spec[8])}</div>'
-                  f'<div><div class="dx-style">{html.escape(style_name)} · v2.0 原创设计</div>'
+                  f'<div><div class="dx-style">{html.escape(style_name)} · v2.1 原创设计</div>'
                   f'<div class="dx-marquee">{html.escape(marquee)}</div></div></div>')
         h = h.replace('<main id="main">', '<main id="main">' + banner, 1)
         open(path, "w", encoding="utf-8").write(h)
         with open(os.path.join(TPL, slug, "template.json"), "w", encoding="utf-8") as fh:
             json.dump(m, fh, ensure_ascii=False, indent=1)
-    cat["designVersion"] = "2.0.0"
+    cat["designVersion"] = "2.1.0"
     with open(os.path.join(TPL, "catalog.json"), "w", encoding="utf-8") as fh:
         json.dump(cat, fh, ensure_ascii=False, indent=1)
     # index: show design style name on cards (idempotent-ish: rebuild from build_templates first)

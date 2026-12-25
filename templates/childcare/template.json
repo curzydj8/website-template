@@ -5,7 +5,7 @@
  "brand": "小树苗托育",
  "tagline": "用爱陪伴每一步成长",
  "description": "0-6 岁托育与早教，家长可视化成长记录。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 32,
   "glyph": "苗",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/childcare.zip",
  "thumbnail": "thumbs/childcare.svg",

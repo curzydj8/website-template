@@ -5,7 +5,7 @@
  "brand": "澄屿制造",
  "tagline": "精密制造，交付确定性",
  "description": "专注精密零部件与整机装配，服务新能源、医疗与工业自动化客户。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 2,
   "glyph": "澄",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/corp-manufacturing.zip",
  "thumbnail": "thumbs/corp-manufacturing.svg",

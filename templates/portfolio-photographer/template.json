@@ -5,7 +5,7 @@
  "brand": "光影集",
  "tagline": "用光，留住瞬间",
  "description": "人像、婚礼与商业摄影，档期开放预约。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -240,7 +240,7 @@
   "radius": 2,
   "glyph": "光",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/portfolio-photographer.zip",
  "thumbnail": "thumbs/portfolio-photographer.svg",

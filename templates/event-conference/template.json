@@ -5,7 +5,7 @@
  "brand": "未来峰会 2027",
  "tagline": "与行业同行，面对面",
  "description": "两天议程、40 位讲者与展区交流。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 14,
   "glyph": "未",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/event-conference.zip",
  "thumbnail": "thumbs/event-conference.svg",

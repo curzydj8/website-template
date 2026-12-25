@@ -5,7 +5,7 @@
  "brand": "锐驰体育俱乐部",
  "tagline": "赛事、会员与报名",
  "description": "青少年培训、成人联赛与场馆预订。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 12,
   "glyph": "锐",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/sports-club.zip",
  "thumbnail": "thumbs/sports-club.svg",

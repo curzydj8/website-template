@@ -5,7 +5,7 @@
  "brand": "安屿地产",
  "tagline": "找房，先看清再决定",
  "description": "真房源、实拍图与成交价透明查询。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 2,
   "glyph": "安",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/estate-agency.zip",
  "thumbnail": "thumbs/estate-agency.svg",

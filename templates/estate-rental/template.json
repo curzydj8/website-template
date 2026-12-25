@@ -5,7 +5,7 @@
  "brand": "栖迟公寓",
  "tagline": "拎包入住，长住优惠",
  "description": "青年长租公寓，月付押一，管家服务。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 26,
   "glyph": "栖",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/estate-rental.zip",
  "thumbnail": "thumbs/estate-rental.svg",

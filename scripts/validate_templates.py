@@ -46,6 +46,17 @@ for m in cat["templates"]:
     cl=meta.get("contentLevels",{})
     checks["content levels"]=isinstance(cl.get("level"),int) and len(cl.get("structure",[]))==cl["level"] and cl.get("baseline")==8
     checks["detail finest"]=bool(meta.get("detail",{}).get("frontend",{}).get("components",{}).get("nav"))
+    checks["about section"]='id="about"' in h and "关于我们" in h
+    checks["process 4 steps"]=h.count('class="step"')==4
+    checks["reviews 3"]=h.count("<blockquote")>=3
+    checks["guarantee"]="保障承诺" in h
+    checks["faq >=6"]=h.count("<details>")>=6
+    checks["form intent+consent"]=('name="intent"' in h and 'name="consent"' in h and 'aria-live="polite"' in h)
+    checks["footer columns"]=('class="foot"' in h and "快速导航" in h and "核心服务" in h)
+    checks["seo keywords+twitter"]=('name="keywords"' in h and 'name="twitter:card"' in h and "FAQPage" in h and "BreadcrumbList" in h)
+    lvl=meta.get("contentLevels",{}).get("level",8)
+    checks["level sections"]=(lvl<9 or "案例与数据" in h) and (lvl<10 or "安全与集成" in h)
+    checks["nav anchors"]=all(x in h for x in ('href="#about"','href="#process"','href="#reviews"','href="#faq"')) or 'class="side"' in h
     bad=[k for k,v in checks.items() if not v]
     if bad: fails.append((slug,bad))
 idx=open(os.path.join(TPL,"index.html"),encoding="utf-8").read()

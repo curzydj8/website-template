@@ -5,7 +5,7 @@
  "brand": "棱镜周刊",
  "tagline": "一周大事，一次看清",
  "description": "科技、商业与文化的深度报道与数据图解。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 0,
   "glyph": "棱",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/blog-magazine.zip",
  "thumbnail": "thumbs/blog-magazine.svg",

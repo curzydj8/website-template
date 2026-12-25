@@ -5,7 +5,7 @@
  "brand": "增长工坊",
  "tagline": "让好产品，被更多人看见",
  "description": "品牌、内容与投放的一体化增长服务。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 6,
   "glyph": "增",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/marketing-agency.zip",
  "thumbnail": "thumbs/marketing-agency.svg",

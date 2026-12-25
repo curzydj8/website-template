@@ -5,7 +5,7 @@
  "brand": "纸鸢工作室",
  "tagline": "独立游戏开发组",
  "description": "小团队做有温度的游戏，开发日志公开。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 10,
   "glyph": "鸢",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/game-studio.zip",
  "thumbnail": "thumbs/game-studio.svg",

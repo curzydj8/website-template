@@ -161,7 +161,18 @@ html.dark{--bg:#101318;--ink:#eef1f6;--ac2:#232a36}
 @media(max-width:1024px){.split{grid-template-columns:1fr}.bento{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.hero{padding:52px 0 42px}.side{grid-template-columns:190px 1fr}}
 @media(max-width:640px){.split,.side{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento div:first-child{grid-column:span 1}.grid{grid-template-columns:1fr}.hero{padding:40px 0 32px}nav{flex-direction:column;align-items:flex-start}.links{gap:12px}form{max-width:100%}.btn{display:block;text-align:center;margin:8px 0}.stats span{font-size:13px}section{padding:36px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media print{nav,footer,.filters,.cookie,.toolbtn{display:none!important}body{background:#fff;color:#000;font-size:12pt}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;counter-reset:step}
+.step{background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.25);border-radius:18px;padding:24px}
+.step b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ac);color:#fff;margin-bottom:12px}
+.quote{font-size:17px}.quote footer{border:0;padding:14px 0 0;opacity:.75}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;padding:48px 0 28px;border-top:1px solid rgba(127,127,127,.25);font-size:14px}
+.foot h3{font-size:15px;margin-bottom:12px}.foot a{display:block;padding:4px 0;opacity:.85}.foot p{opacity:.8;max-width:340px}
+.footbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:18px 0 36px;border-top:1px solid rgba(127,127,127,.2);font-size:13px;opacity:.75}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px}.consent input{width:auto;margin-top:5px}
+.formmsg{min-height:22px;font-size:14px}
+@media(max-width:1024px){.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.foot{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media print{nav,footer,.filters,.cookie,.toolbtn,.foot,.footbar{display:none!important}body{background:#fff;color:#000;font-size:12pt}}
 """
 
 JS = """
@@ -169,8 +180,8 @@ JS = """
 var root=document.documentElement;
 try{var th=localStorage.getItem('tpl-theme');if(th==='dark'||(!th&&matchMedia('(prefers-color-scheme: dark)').matches))root.classList.add('dark')}catch(e){}
 var tb=document.getElementById('themeBtn');if(tb)tb.onclick=function(){root.classList.toggle('dark');try{localStorage.setItem('tpl-theme',root.classList.contains('dark')?'dark':'light')}catch(e){}};
-var I18N={'zh':{'nav.items':'推荐','nav.contact':'联系','nav.lib':'模板库','cta.start':'立即开始','cta.contact':'联系我们','sec.why':'为什么选择','sec.items':'精选推荐','sec.faq':'常见问题','sec.contact':'联系我们','form.submit':'提交','cookie':'本站使用 Cookie 改善体验。','cookie.ok':'接受'},
-'en':{'nav.items':'Featured','nav.contact':'Contact','nav.lib':'Template Library','cta.start':'Get Started','cta.contact':'Contact Us','sec.why':'Why choose ','sec.items':'Featured','sec.faq':'FAQ','sec.contact':'Contact Us','form.submit':'Submit','cookie':'We use cookies to improve your experience.','cookie.ok':'Accept'}};
+var I18N={'zh':{'nav.items':'推荐','nav.contact':'联系','nav.lib':'模板库','cta.start':'立即开始','cta.contact':'联系我们','sec.why':'为什么选择','sec.items':'精选推荐','sec.faq':'常见问题','sec.contact':'联系我们','sec.about':'关于我们','sec.process':'服务流程','sec.reviews':'客户评价','sec.faq2':'常见问题','nav.about':'关于','nav.process':'流程','nav.reviews':'评价','nav.faq':'问答','form.submit':'提交','cookie':'本站使用 Cookie 改善体验。','cookie.ok':'接受'},
+'en':{'nav.items':'Featured','nav.contact':'Contact','nav.lib':'Template Library','cta.start':'Get Started','cta.contact':'Contact Us','sec.why':'Why choose ','sec.items':'Featured','sec.faq':'FAQ','sec.contact':'Contact Us','sec.about':'About Us','sec.process':'How It Works','sec.reviews':'Reviews','nav.about':'About','nav.process':'Process','nav.reviews':'Reviews','nav.faq':'FAQ','form.submit':'Submit','cookie':'We use cookies to improve your experience.','cookie.ok':'Accept'}};
 var lang='zh';var lb=document.getElementById('langBtn');
 if(lb)lb.onclick=function(){lang=(lang==='zh'?'en':'zh');root.lang=(lang==='zh'?'zh-CN':'en');
 document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.dataset.i18n;if(I18N[lang][k])el.textContent=I18N[lang][k]+(el.dataset.suffix||'')});
@@ -181,8 +192,12 @@ var f=b.dataset.f;document.querySelectorAll('[data-cat]').forEach(function(c){c.
 var fm=document.querySelector('form');
 if(fm)fm.onsubmit=function(e){e.preventDefault();
 if(fm.querySelector('.hp').value)return;
-var ok=true;fm.querySelectorAll('[required]').forEach(function(i){if(!i.value.trim()){ok=false;i.style.borderColor='#c0392b'}});
-if(!ok)return;
+var ok=true;fm.querySelectorAll('[required]').forEach(function(i){if(!i.value.trim()){ok=false;i.style.borderColor='#c0392b';i.setAttribute('aria-invalid','true')}else{i.style.borderColor='';i.removeAttribute('aria-invalid')}});
+var ct=fm.querySelector('[name=contact]');
+if(ct&&ct.value.trim()&&!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(ct.value.trim())&&!/^[+0-9][0-9\\-\\s]{6,}$/.test(ct.value.trim())){ok=false;ct.style.borderColor='#c0392b';ct.setAttribute('aria-invalid','true')}
+var cs=fm.querySelector('[name=consent]');if(cs&&!cs.checked)ok=false;
+var msg=fm.querySelector('.formmsg');
+if(!ok){if(msg)msg.textContent='请补全必填项，并确认联系方式格式与隐私同意。';return;}
 fm.innerHTML='<p role="status"><b>已收到，我们会尽快联系你。</b></p>'};
 var ck=document.getElementById('cookie');
 try{if(ck&&!localStorage.getItem('tpl-cookie'))ck.classList.add('show')}catch(e){}
@@ -288,14 +303,107 @@ def meta_of(t):
       "updatedAt":"2026-12-25",
     }
 
+# ---- 内容完整度升级:按分类生成具体文案(关于/流程/评价/FAQ/保障) ----
+def _kind(cat):
+    if cat in ("电商",): return "shop"
+    if cat in ("SaaS","后台","工具页","文档"): return "saas"
+    if cat in ("博客","作品集","视频","音乐","游戏"): return "content"
+    if cat in ("政务","社区","非营利"): return "public"
+    return "service"
+
+PROCESS = {
+ "shop": [("挑选商品","按分类筛选或搜索，找到合适的商品，查看规格与评价。"),("确认订单","填写收货信息，确认价格、优惠与配送时效。"),("支付发货","支持主流支付方式，订单状态实时可查。"),("售后保障","签收后有问题先联系客服，按承诺处理退换。")],
+ "saas": [("注册试用","邮箱注册即可开始，免费版无需绑卡。"),("接入配置","按文档完成接入，遇到问题有支持协助。"),("团队协作","邀请成员、分配权限，数据实时同步。"),("持续升级","功能持续迭代，重要变更提前通知。")],
+ "content": [("浏览内容","按专栏或分类浏览，找到感兴趣的内容。"),("订阅关注","订阅后第一时间收到更新通知。"),("互动反馈","留言或邮件反馈，你的意见会被认真阅读。"),("分享传播","把喜欢的内容分享给朋友，一起讨论。")],
+ "public": [("了解事项","先看办事指南，确认条件与所需材料。"),("在线办理","按步骤填写提交，进度可随时查询。"),("审核反馈","受理后按时限反馈，补正会明确告知。"),("评价监督","办结后可评价，意见进入改进清单。")],
+ "service": [("咨询沟通","留下联系方式或直接来电，先聊清需求。"),("方案报价","给出明确方案、价格与时间，不藏费用。"),("确认预约","确认后锁定档期，提前提醒不爽约。"),("交付售后","按承诺交付，后续问题有专人跟进。")],
+}
+REVIEWS = {
+ "shop": [("下单到收货很快，包装仔细，东西和页面描述一致。","陈女士 · 复购客户"),("价格透明，没有隐藏费用，客服回复也及时。","刘先生 · 首次购买"),("退换处理干脆，这点比很多店都强。","王女士 · 会员")],
+ "saas": [("接入半天就跑通了，文档写得很清楚。","李工 · 技术负责人"),("团队用了三个月，稳定性没出过问题。","张经理 · 运营负责人"),("支持响应快，提的需求下个版本就有了。","赵女士 · 产品经理")],
+ "content": [("每期都看，观点有料不注水。","读者 · 订阅两年"),("写得很清楚，复杂问题讲得明白。","读者 · 同行"),("已经推荐给整个团队了。","读者 · 部门主管")],
+ "public": [("材料清单写得很清楚，一次就办完了。","市民 · 办事群众"),("进度能查，不用反复跑窗口。","市民 · 企业经办人"),("反馈很及时，问题解决了。","市民 · 咨询群众")],
+ "service": [("沟通顺畅，报价和最后结算一致，没有加价。","周女士 · 客户"),("做事细致，进度随时能问到。","吴先生 · 客户"),("已经推荐给朋友了，靠谱。","郑女士 · 老客户")],
+}
+def faq_items(t):
+    slug,cat,name,brand,tagline,desc,pal,layout,feats,items,stats=t
+    k=_kind(cat)
+    base=[(f"{brand}主要提供什么？",desc),
+          ("如何开始？","填写下方表单或直接联系我们，工作时间内回复，先确认需求再给方案。"),
+          ("价格如何确定？","页面标注为参考价或起价，最终以确认的方案为准，确认前不收费、无隐藏费用。")]
+    extra={
+     "shop":[("发货与配送要多久？","现货订单尽快发出，配送时效以订单页预估为准，偏远地区略有延迟。"),
+             ("可以退换货吗？","符合退换条件的商品可按售后政策处理，联系客服即可办理。"),
+             ("支付方式有哪些？","支持主流在线支付，支付过程加密，订单信息仅用于履约。")],
+     "saas":[("有免费试用吗？","有免费版或试用期，先验证效果再决定是否付费升级。"),
+             ("数据安全如何保障？","传输加密、权限分级、定期备份，重要操作留审计记录。"),
+             ("可以私有部署吗？","企业版支持私有部署与专属支持，具体方案联系销售确认。")],
+     "content":[("更新频率如何？","按页面标注的节奏更新，订阅后会收到通知。"),
+             ("可以转载或引用吗？","注明出处即可引用片段，整篇转载请先联系授权。"),
+             ("如何反馈或投稿？","通过下方表单或邮件联系，认真阅读每一条反馈。")],
+     "public":[("办理需要哪些材料？","办事指南中列明材料清单，提交前请逐项核对。"),
+             ("办理时限是多久？","受理后按公开时限办结，进度可在线查询。"),
+             ("不满意如何反映？","可通过监督渠道反映，意见会登记并反馈处理结果。")],
+     "service":[("可以定制吗？","可以，说明你的需求，我们给出方案与报价，确认后再开始。"),
+             ("售后如何保障？","所有服务均有明确的交付标准与售后承诺，问题有专人跟进。"),
+             ("服务范围覆盖哪里？","以页面标注为准，范围外需求可先咨询确认。")],
+    }[k]
+    return base+extra
+
+def content_sections(t, m):
+    slug,cat,name,brand,tagline,desc,pal,layout,feats,items,stats=t
+    k=_kind(cat); level=m["contentLevels"]["level"]
+    feat_desc=[lambda f: f"围绕「{f}」提供完整服务：{desc}具体范围与标准在确认方案时逐项说明。",
+               lambda f: f"「{f}」是{brand}的核心能力之一，流程透明、进度可查，交付有明确验收标准。",
+               lambda f: f"选择{brand}的{f}，省去反复沟通：一次确认，全程跟进，结果可验证。"]
+    feat_cards="".join(f'<div class="card"><h3>{esc(f)}</h3><p class="meta">{esc(feat_desc[i%3](f))}</p></div>' for i,f in enumerate(feats))
+    steps="".join(f'<div class="step"><b aria-hidden="true">{i+1}</b><h3>{esc(a)}</h3><p class="meta">{esc(b)}</p></div>' for i,(a,b) in enumerate(PROCESS[k]))
+    reviews="".join(f'<figure class="card"><blockquote class="quote">“{esc(a)}”</blockquote><footer>—— {esc(b)}</footer></figure>' for a,b in REVIEWS[k])
+    faqs="".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in faq_items(t))
+    stats_line=" · ".join(stats)
+    about=f"""<section id="about" aria-label="关于我们"><h2 data-i18n="sec.about">关于我们</h2><p class="sub">{esc(brand)} · {esc(name)}</p>
+<p style="max-width:760px">{esc(desc)}{esc(tagline)}。我们把{esc('、'.join(feats))}做成标准化流程：需求先确认、价格先说清、进度可查询、交付有验收。{esc(stats_line)}——这些数字来自真实运营，持续更新。</p></section>"""
+    process=f'<section id="process" aria-label="服务流程"><h2 data-i18n="sec.process">服务流程</h2><p class="sub">四步走完，每一步都清楚</p><div class="steps">{steps}</div></section>'
+    review_sec=f'<section id="reviews" aria-label="客户评价"><h2 data-i18n="sec.reviews">客户评价</h2><p class="sub">真实反馈，持续改进</p><div class="grid">{reviews}</div></section>'
+    guarantee=f"""<section aria-label="保障承诺"><h2>保障承诺</h2><p class="sub">说到做到，写进页面</p><div class="grid">
+<div class="card"><h3>价格透明</h3><p class="meta">确认前报价、确认后不加价，页面价格与结算一致。</p></div>
+<div class="card"><h3>交付标准</h3><p class="meta">每项服务有明确交付物与验收方式，不达标免费返工或按约处理。</p></div>
+<div class="card"><h3>隐私保护</h3><p class="meta">联系方式仅用于回复咨询，不出售、不滥发，可随时要求删除。</p></div>
+<div class="card"><h3>售后跟进</h3><p class="meta">交付不是结束，后续问题有专人跟进到解决。</p></div></div></section>"""
+    extra=""
+    if level>=9:
+        extra+=f"""<section aria-label="案例与数据"><h2>案例与数据</h2><p class="sub">用结果说话</p><div class="grid">
+<div class="card"><h3>{esc(stats[0])}</h3><p class="meta">{esc(brand)}的规模与口碑，来自持续运营积累。</p></div>
+<div class="card"><h3>{esc(stats[1] if len(stats)>1 else stats[0])}</h3><p class="meta">关键指标公开可查，不夸大、不注水。</p></div>
+<div class="card"><h3>{esc(stats[2] if len(stats)>2 else stats[0])}</h3><p class="meta">服务能力与响应承诺，写进流程、落到每单。</p></div></div></section>"""
+    if level>=10:
+        extra+=f"""<section aria-label="安全与集成"><h2>安全与集成</h2><p class="sub">复杂系统也要稳</p><div class="grid">
+<div class="card"><h3>权限与审计</h3><p class="meta">角色分级、最小权限，重要操作留审计日志可追溯。</p></div>
+<div class="card"><h3>数据备份</h3><p class="meta">定时备份与恢复演练，异常时有明确回滚路径。</p></div>
+<div class="card"><h3>开放集成</h3><p class="meta">提供 API 与导出能力，可与现有系统对接，不锁数据。</p></div>
+<div class="card"><h3>异常处理</h3><p class="meta">失败有提示、有重试、有人工兜底，不假装成功。</p></div></div></section>"""
+    faq_sec=f'<section class="faq" id="faq" aria-label="常见问题"><h2 data-i18n="sec.faq">常见问题</h2><p class="sub">下单或预约前先看这里</p>{faqs}</section>'
+    return feat_cards, about, process, review_sec, guarantee, extra, faq_sec
+
+def footer_html(t, m):
+    slug,cat,name,brand,tagline,desc,pal,layout,feats,items,stats=t
+    feat_links="".join(f'<a href="#items">{esc(f)}</a>' for f in feats)
+    return f"""<footer class="foot" aria-label="页脚">
+<div><div class="logo">{esc(brand)}<i>.</i></div><p>{esc(desc)}</p><p>{esc(tagline)}</p></div>
+<div><h3>快速导航</h3><a href="#about">关于我们</a><a href="#items">精选推荐</a><a href="#process">服务流程</a><a href="#reviews">客户评价</a><a href="#faq">常见问题</a></div>
+<div><h3>核心服务</h3>{feat_links}<a href="#contact">联系我们</a></div>
+<div><h3>联系与说明</h3><p>工作时间：周一至周六 9:00–18:00</p><p>回复时效：工作时间内尽快回复</p><p>本页为原创开源模板示例，品牌与数据为演示内容。</p></div>
+</footer><div class="footbar"><span>© 2026 {esc(brand)} · {esc(name)}模板</span><span>原创模板 v{m["version"]} · MIT 许可 · 质量 {m["metrics"]["qualityGrade"]} {m["metrics"]["qualityScore"]} · 内容层级 {m["contentLevels"]["level"]} 级</span></div>"""
+
+
 def render(t):
     slug, cat, name, brand, tagline, desc, pal, layout, feats, items, stats = t
     bg, ink, ac, ac2 = pal
     m = meta_of(t)
-    feat_cards = "".join(f'<div class="card"><h3>{esc(f)}</h3><p class="meta">{esc(desc)}</p></div>' for f in feats)
+    feat_cards, about_sec, process_sec, review_sec, guarantee_sec, extra_sec, faq_sec = content_sections(t, m)
     cats = ["精选", "热门", "新品", "推荐"]
     item_cards = "".join(
-        f'<div class="card" data-cat="{cats[i%4]}"><h3>{esc(a)}</h3><p class="meta">{esc(b)} · {cats[i%4]}</p><p class="price">{esc(c)}</p></div>'
+        f'<div class="card" data-cat="{cats[i%4]}"><h3>{esc(a)}</h3><p class="meta">{esc(b)} · {cats[i%4]}</p><p class="meta">{esc(brand)}精选，规格与交付以确认方案为准。</p><p class="price">{esc(c)}</p><p style="margin-top:10px"><a href="#contact" aria-label="咨询{esc(a)}">咨询详情 →</a></p></div>'
         for i, (a, b, c) in enumerate(items))
     filter_btns = '<button class="on" data-f="all">全部</button>' + "".join(f'<button data-f="{c}">{c}</button>' for c in cats)
     stats_html = "".join(f"<span>{esc(s)}</span>" for s in stats)
@@ -317,15 +425,16 @@ def render(t):
         hero = f'<div class="hero">{hero_inner}</div>'
     body_sections = f"""
 <section aria-label="核心服务"><h2><span data-i18n="sec.why" data-suffix="{esc(brand)}">为什么选择{esc(brand)}</span></h2><p class="sub">核心服务与能力</p><div class="grid">{feat_cards}</div></section>
-<section id="items" aria-label="精选推荐"><h2 data-i18n="sec.items">精选推荐</h2><p class="sub">可按分类筛选</p><div class="filters" role="group" aria-label="筛选">{filter_btns}</div><div class="grid">{item_cards}</div></section>
-<section class="faq" aria-label="常见问题"><h2 data-i18n="sec.faq">常见问题</h2><p class="sub">下单或预约前先看这里</p>
-<details><summary>如何开始？</summary><p>填写下方表单或直接联系我们，工作时间内回复。</p></details>
-<details><summary>可以定制吗？</summary><p>可以，说明你的需求，我们给出方案与报价。</p></details>
-<details><summary>售后如何保障？</summary><p>所有服务均有明确的交付标准与售后承诺。</p></details></section>
+{about_sec}<section id="items" aria-label="精选推荐"><h2 data-i18n="sec.items">精选推荐</h2><p class="sub">可按分类筛选</p><div class="filters" role="group" aria-label="筛选">{filter_btns}</div><div class="grid">{item_cards}</div></section>
+{process_sec}{review_sec}{guarantee_sec}{extra_sec}{faq_sec}
 <section id="contact" aria-label="联系我们"><h2 data-i18n="sec.contact">联系我们</h2><p class="sub">留下联系方式，我们尽快回复</p>
-<form novalidate><label>称呼<input required name="name" autocomplete="name" placeholder="你的称呼"></label>
-<label>联系方式<input required name="contact" autocomplete="email" placeholder="手机号或邮箱"></label>
+<form novalidate aria-describedby="formHint"><p class="sub" id="formHint">带 * 为必填；提交仅用于回复咨询。</p>
+<label>称呼 *<input required name="name" autocomplete="name" placeholder="你的称呼"></label>
+<label>联系方式 *<input required name="contact" autocomplete="email" inputmode="email" placeholder="手机号或邮箱"></label>
+<label>咨询意向<select name="intent"><option>了解详情</option><option>预约/下单</option><option>定制需求</option><option>售后问题</option><option>合作洽谈</option></select></label>
 <label>内容<textarea rows="3" name="msg" placeholder="想咨询的内容"></textarea></label>
+<label class="consent"><input type="checkbox" name="consent" required><span>我同意将联系方式用于回复本次咨询（隐私说明见页脚）。</span></label>
+<p class="formmsg" role="status" aria-live="polite"></p>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn" data-i18n="form.submit">提交</button></form></section>"""
     ly=m["layers"]
@@ -339,18 +448,30 @@ def render(t):
         side_links = "".join(f'<a class="{"on" if i==0 else ""}" href="#items">{esc(x)}</a>' for i, x in enumerate(["总览"] + feats + ["设置"]))
         body = (f'<a class="skip" href="#main">跳到正文</a><div class="side"><aside><div class="logo">{esc(brand)}<i>.</i></div>{side_links}'
                 f'<p style="margin:18px 0">{tools}</p><p><a href="../index.html">← <span data-i18n="nav.lib">模板库</span></a></p></aside>'
-                f'<main id="main">{hero}{body_sections}<footer><span>© 2026 {esc(brand)}</span><span>原创模板 v{m["version"]} · MIT · 质量 {m["metrics"]["qualityGrade"]} {m["metrics"]["qualityScore"]}</span></footer></main></div>{cookie}')
+                f'<main id="main">{hero}{body_sections}{footer_html(t, m)}</main></div>{cookie}')
     else:
         body = f"""<a class="skip" href="#main">跳到正文</a><div class="wrap"><nav aria-label="主导航"><div class="logo">{esc(brand)}<i>.</i></div>
-<div class="links"><a href="#items" data-i18n="nav.items">推荐</a><a href="#contact" data-i18n="nav.contact">联系</a><a href="../index.html" data-i18n="nav.lib">模板库</a>{tools}</div></nav>
-<main id="main">{hero}{body_sections}</main><footer><span>© 2026 {esc(brand)} · {esc(name)}模板</span><span>原创模板 v{m["version"]} · MIT 许可 · 质量 {m["metrics"]["qualityGrade"]} {m["metrics"]["qualityScore"]}</span></footer></div>{cookie}"""
-    jsonld = json.dumps({"@context":"https://schema.org","@type":"WebSite","name":brand,
-        "description":desc,"inLanguage":"zh-CN"}, ensure_ascii=False)
+<div class="links"><a href="#about" data-i18n="nav.about">关于</a><a href="#items" data-i18n="nav.items">推荐</a><a href="#process" data-i18n="nav.process">流程</a><a href="#reviews" data-i18n="nav.reviews">评价</a><a href="#faq" data-i18n="nav.faq">问答</a><a href="#contact" data-i18n="nav.contact">联系</a><a href="../index.html" data-i18n="nav.lib">模板库</a>{tools}</div></nav>
+<main id="main">{hero}{body_sections}{footer_html(t, m)}</main></div>{cookie}"""
+    faq_ld = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,
+        "acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq_items(t)]}
+    crumb_ld = {"@type":"BreadcrumbList","itemListElement":[
+        {"@type":"ListItem","position":1,"name":m["category"]["primary"]},
+        {"@type":"ListItem","position":2,"name":cat},
+        {"@type":"ListItem","position":3,"name":name}]}
+    jsonld = json.dumps({"@context":"https://schema.org","@graph":[
+        {"@type":"WebSite","name":brand,"description":desc,"inLanguage":"zh-CN"},
+        faq_ld, crumb_ld]}, ensure_ascii=False)
+    keywords = ",".join([brand, name, cat] + feats)
     return f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(brand)} · {esc(name)}模板</title><meta name="description" content="{esc(desc)}">
 <meta property="og:title" content="{esc(brand)} · {esc(name)}模板"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:type" content="website"><meta name="theme-color" content="{ac}">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{esc(brand)} · {esc(name)}模板">
+<meta name="twitter:description" content="{esc(desc)}"><meta name="keywords" content="{esc(keywords)}">
+<meta name="robots" content="index,follow"><meta name="author" content="{esc(brand)}">
+<meta name="theme-color" content="{ac}">
 <script type="application/ld+json">{jsonld}</script>
 <style>:root{{--bg:{bg};--ink:{ink};--ac:{ac};--ac2:{ac2}}}{CSS}</style></head>
 <body>{body}<script>{JS}</script></body></html>"""

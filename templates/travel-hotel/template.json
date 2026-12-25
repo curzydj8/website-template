@@ -5,7 +5,7 @@
  "brand": "山外民宿",
  "tagline": "住进山里，睡个好觉",
  "description": "山间民宿，温泉、徒步与在地早餐。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -241,7 +241,7 @@
   "radius": 30,
   "glyph": "山",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/travel-hotel.zip",
  "thumbnail": "thumbs/travel-hotel.svg",

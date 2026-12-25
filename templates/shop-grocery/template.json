@@ -5,7 +5,7 @@
  "brand": "青禾市集",
  "tagline": "今早摘的，今晚到家",
  "description": "同城生鲜直达，产地直采，坏果包赔。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -243,7 +243,7 @@
   "radius": 18,
   "glyph": "青",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/shop-grocery.zip",
  "thumbnail": "thumbs/shop-grocery.svg",

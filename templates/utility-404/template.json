@@ -5,7 +5,7 @@
  "brand": "迷路站",
  "tagline": "这一页，走丢了",
  "description": "链接可能已失效，回到首页或搜索你想找的内容。",
- "version": "2.0.0",
+ "version": "2.1.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -238,7 +238,7 @@
   "radius": 20,
   "glyph": "404",
   "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
-  "version": "2.0.0"
+  "version": "2.1.0"
  },
  "download": "downloads/utility-404.zip",
  "thumbnail": "thumbs/utility-404.svg",
