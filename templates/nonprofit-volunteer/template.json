@@ -5,7 +5,7 @@
  "brand": "城市守护者",
  "tagline": "周末两小时，改变一点点",
  "description": "社区服务、环保行动与支教志愿者招募。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "sticker",
+  "styleName": "志愿贴纸·行动派",
+  "palette": {
+   "bg": "#fdf6e9",
+   "ink": "#33291a",
+   "accent": "#c07a12",
+   "accent2": "#f3e2bc"
+  },
+  "font": "hei",
+  "radius": 10,
+  "glyph": "城",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/nonprofit-volunteer.zip",
+ "thumbnail": "thumbs/nonprofit-volunteer.svg",
+ "screenshot": "thumbs/nonprofit-volunteer.png"
 }
