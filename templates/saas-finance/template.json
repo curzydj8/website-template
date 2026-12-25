@@ -269,5 +269,12 @@
   "registerEntry": "#roles-register",
   "backend": "POST /api/register · GET /api/roles · GET /api/me",
   "paid": false
+ },
+ "delivery": {
+  "backendStatus": "spec-only",
+  "authMode": "local-demo",
+  "formMode": "local-demo",
+  "requiresServer": false,
+  "browserTested": true
  }
 }

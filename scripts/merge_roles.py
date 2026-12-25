@@ -98,7 +98,7 @@ def section(m):
 <thead><tr><th scope="col">权限 \\ 等级</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>
 <p class="meta">升级路径：收藏 +2 分、首次评分 +5 分、投稿审核通过 +50 分；积分 ≥ 100 自动升活跃会员，投稿通过自动升贡献者；编辑及以上人工授予，管理员与超级管理员只能由超级管理员授予。停用账号立即失效并禁止登录，权限在后端逐接口校验，不靠前端隐藏按钮。</p>
 <form class="r7form" id="roles-register" aria-label="注册登录入口（演示）">
-<label>用户名<input name="r7user" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_-]+" autocomplete="username" placeholder="3-32 位字母/数字/下划线"></label>
+<label>用户名<input name="r7user" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_\-]+" autocomplete="username" placeholder="3-32 位字母/数字/下划线"></label>
 <label>密码<input name="r7pass" type="password" required minlength="8" autocomplete="new-password" placeholder="≥8 位，含字母和数字"></label>
 <button type="submit" class="r7btn">注册并登录（演示）</button>
 <span class="meta" id="r7msg" aria-live="polite">演示入口：只在本机校验并标记等级，不上传；正式接入仓库后端 POST /api/register 与 /api/roles。</span>

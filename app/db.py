@@ -2,6 +2,8 @@ import sqlite3, os, json, hashlib, secrets, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.environ.get('SITE_DB', os.path.join(ROOT, 'data', 'site.db'))
 UP = os.path.join(ROOT, 'uploads'); DIST = os.path.join(ROOT, 'dist')
+BACKUP_DIR = os.environ.get('SITE_BACKUP_DIR', os.path.join(ROOT, 'backups'))
+DEFAULT_ADMIN_PASSWORD = 'admin123'
 os.makedirs(os.path.dirname(DB), exist_ok=True); os.makedirs(UP, exist_ok=True)
 
 def db():
@@ -71,9 +73,55 @@ def m4(c):
     CREATE INDEX IF NOT EXISTS idx_submissions_status ON submissions(status,created);
     CREATE INDEX IF NOT EXISTS idx_users_role_status ON users(role,status);""")
 
+@migration(5, 'must-change-password')
+def m5(c):
+    _add(c,'users','must_change_password','INTEGER DEFAULT 0')
+
+def backup_db_file(src_path, dest_path):
+    """在线一致备份(sqlite3 backup API, WAL 安全)。返回 (dest_path, sha256)。
+    同时写 dest_path + '.sha256' 校验文件。源不存在/为空时抛错, 不生成假备份。"""
+    if not os.path.exists(src_path) or os.path.getsize(src_path) == 0:
+        raise FileNotFoundError(f'源数据库不存在或为空: {src_path}')
+    os.makedirs(os.path.dirname(os.path.abspath(dest_path)), exist_ok=True)
+    src = sqlite3.connect(f'file:{src_path}?mode=ro', uri=True)
+    try:
+        dst = sqlite3.connect(dest_path)
+        try:
+            src.backup(dst)
+            dst.execute('PRAGMA journal_mode=DELETE')  # 备份收成单文件, 不留 -wal/-shm
+        finally: dst.close()
+    finally: src.close()
+    chk = sqlite3.connect(f'file:{dest_path}?mode=ro', uri=True)
+    try:
+        ok = chk.execute('PRAGMA integrity_check').fetchone()[0]
+    finally: chk.close()
+    if ok != 'ok':
+        os.remove(dest_path)
+        raise RuntimeError(f'备份完整性检查失败: {ok}')
+    h = hashlib.sha256()
+    with open(dest_path, 'rb') as f:
+        for chunk in iter(lambda: f.read(65536), b''): h.update(chunk)
+    digest = h.hexdigest()
+    with open(dest_path + '.sha256', 'w') as f: f.write(f'{digest}  {os.path.basename(dest_path)}\n')
+    return dest_path, digest
+
+def _pre_migration_backup(c, pending):
+    """有待执行迁移且库里已有数据时, 迁移前自动备份; 备份失败抛错中止迁移(fail closed)。
+    全新空库(无 users 表)不备份。SITE_SKIP_MIGRATION_BACKUP=1 可跳过(慎用)。"""
+    if os.environ.get('SITE_SKIP_MIGRATION_BACKUP') == '1': return None
+    if not c.execute("select 1 from sqlite_master where type='table' and name='users'").fetchone():
+        return None  # 全新库, 无数据可丢
+    cur = max([v for v, _, _ in MIGRATIONS if v not in pending], default=0)
+    name = f"pre-migration-v{cur}-to-v{max(pending)}-{time.strftime('%Y%m%d%H%M%S')}.db"
+    dest = os.path.join(BACKUP_DIR, name)
+    backup_db_file(DB, dest)
+    return dest
+
 def migrate(c):
     c.execute("""CREATE TABLE IF NOT EXISTS schema_migrations(version INTEGER PRIMARY KEY,name TEXT,checksum TEXT,applied_at TEXT,status TEXT)""")
     applied = {r['version']: r['checksum'] for r in c.execute('select * from schema_migrations')}
+    pending = [v for v, _, _ in MIGRATIONS if v not in applied]
+    if pending: _pre_migration_backup(c, pending)
     for version, name, fn in sorted(MIGRATIONS):
         chk = hashlib.sha256(f'{version}:{name}'.encode()).hexdigest()[:16]
         if version in applied:
@@ -121,8 +169,15 @@ MEMBER_POINTS = 100
 def seed():
     c = db(); migrate(c)
     if not c.execute("select 1 from users where name='admin'").fetchone():
-        salt, h = hashpw(os.environ.get('ADMIN_PASSWORD', 'admin123'))
-        c.execute("insert into users(name,salt,hash,role) values('admin',?,?,'admin')", (salt, h))
+        # 未设 ADMIN_PASSWORD 而用默认密码建号 -> 首次登录强制改密, 未改不能进后台
+        env_pw = os.environ.get('ADMIN_PASSWORD')
+        salt, h = hashpw(env_pw or DEFAULT_ADMIN_PASSWORD)
+        c.execute("insert into users(name,salt,hash,role,must_change_password) values('admin',?,?,'admin',?)",
+                  (salt, h, 0 if env_pw else 1))
+    # 已有库升级: admin 密码仍为默认 admin123 的, 同样置强制改密(改掉后自动清零, 不会反复标记)
+    r = c.execute("select salt,hash,must_change_password from users where name='admin'").fetchone()
+    if r and not r['must_change_password'] and hashpw(DEFAULT_ADMIN_PASSWORD, r['salt'])[1] == r['hash']:
+        c.execute("update users set must_change_password=1 where name='admin'")
     c.execute('delete from role_permissions')  # PERMISSIONS 为权威矩阵, 同步清理旧权限
     for role, perms in PERMISSIONS.items():
         for p in perms: c.execute('insert or ignore into role_permissions values(?,?)', (role, p))

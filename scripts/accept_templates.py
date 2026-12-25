@@ -7,7 +7,7 @@ present, no external refs in template page, 3 breakpoints, file-size budget,
 ink/bg contrast ratio, hub page exists per primary, index has download links.
 Writes templates/ACCEPTANCE.md + templates/acceptance.json. Exit 1 on fail.
 """
-import collections, json, os, re, sys, zipfile
+import collections, hashlib, json, os, re, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TPL = os.path.join(ROOT, "templates")
@@ -55,12 +55,30 @@ def main():
             names = zipfile.ZipFile(zp).namelist()
             for need in (f"{slug}/index.html", f"{slug}/template.json", f"{slug}/README.md", f"{slug}/LICENSE"):
                 if need not in names: bad.append(f"zip missing {need}")
+        if os.path.isfile(zp):
+            digest = hashlib.sha256(open(zp, "rb").read()).hexdigest()
+            if digest != m.get("downloadSha256"): bad.append("zip sha256 != catalog")
+            with zipfile.ZipFile(zp) as z:
+                if b"Permission is hereby granted" not in z.read(f"{slug}/LICENSE"):
+                    bad.append("zip LICENSE not full MIT")
+                if b"../" in z.read(f"{slug}/index.html"):
+                    bad.append("zip page has escaping ../ ref")
+        if f'data-cap="{slug}"' not in idx: bad.append("index no capability badge")
+        if m.get("delivery", {}).get("browserTested") is not True:
+            bad.append("browserTested not true")
         if not os.path.isfile(os.path.join(TPL, "thumbs", slug + ".svg")): bad.append("no thumb svg")
         if f'downloads/{slug}.zip' not in idx: bad.append("index no download link")
         rows.append({"slug": slug, "archetype": m["design"]["archetype"],
                      "style": m["design"]["styleName"], "contrast": round(cr, 2),
                      "sizeKB": round(size / 1024, 1), "ok": not bad, "bad": bad})
         if bad: fails.append((slug, "; ".join(bad)))
+    sums_path = os.path.join(TPL, "downloads", "SHA256SUMS.txt")
+    if not os.path.isfile(sums_path):
+        fails.append(("downloads", "SHA256SUMS.txt missing"))
+    else:
+        listed = {ln.split()[1] for ln in open(sums_path, encoding="utf-8") if ln.strip()}
+        if listed != {m["slug"] + ".zip" for m in tpl}:
+            fails.append(("downloads", "SHA256SUMS list != catalog zips"))
     hubs = [f for f in os.listdir(os.path.join(TPL, "hub")) if f.endswith(".html")]
     primaries = {m["category"]["primary"] for m in tpl}
     if len(hubs) != len(primaries): fails.append(("hub", f"{len(hubs)} hubs vs {len(primaries)} primaries"))

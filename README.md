@@ -16,7 +16,9 @@ python3 server.py        # http://127.0.0.1:8899
 需编译部署：新增区块类型、改渲染器代码、改表结构（迁移脚本）、换框架。
 
 ## 生产级功能（v2）
-- 登录鉴权：默认账号 `admin` / 密码 `admin123`（首次启动可用环境变量 `ADMIN_PASSWORD` 指定）。**上线前务必改密**（后台登录后 POST /api/password，或删 data/site.db 用 ADMIN_PASSWORD 重建）。密码 PBKDF2 哈希存储，session cookie HttpOnly 7 天。后台/编辑器/API 写操作未登录返回 401/跳转登录。
+- 登录鉴权：默认账号 `admin` / 密码 `admin123`（首次启动可用环境变量 `ADMIN_PASSWORD` 指定自设密码，设了不强制改密）。**未设 ADMIN_PASSWORD 时首次登录强制改密**：未改密不能进 `/admin`、`/editor`（自动跳 `/change-password`），所有写操作与后台数据接口返回 403 `must_change_password`，只放行改密/登出；新密码需 ≥8 位含字母数字且不能是默认密码。已有库升级时若 admin 仍是默认密码，同样自动置强制改密。密码 PBKDF2 哈希存储，session cookie HttpOnly 7 天。后台/编辑器/API 写操作未登录返回 401/跳转登录。
+- 备份恢复：`python3 scripts/backup_db.py --keep 14`（SQLite 在线备份 + sha256 校验文件，轮转保留 14 份）；`python3 scripts/restore_db.py backups/site-<时间>.db --yes`（校验 sha256/完整性/必需表，覆盖前自动备份现库为 `pre-restore-*.db`，恢复后重启服务）。**数据库迁移前自动备份**到 `backups/pre-migration-v<旧>-to-v<新>-<时间>.db`，备份失败中止迁移（`SITE_SKIP_MIGRATION_BACKUP=1` 可跳过，慎用）。备份目录可用 `SITE_BACKUP_DIR` 指定。
+- Docker：`docker compose up -d --build` → http://127.0.0.1:8899（非 root、只读根文件系统、数据卷持久化 data/uploads/backups、`/api/health` 健康检查；默认只绑本机，对外请走反代）。也可 `docker build -t website-template . && docker run -p 127.0.0.1:8899:8899 website-template`。
 - 图片上传：后台 logo/封面上传到 `uploads/`，限图片类型（扩展名+文件头校验）与 5MB。
 - 组件级拖拽：编辑器区块内组件拖拽排序/增删，属性面板改文字/颜色/字号/间距/图片尺寸。
 - 版本历史：发布快照列表、一键回滚（设置+页面+文章）。
@@ -46,8 +48,9 @@ python3 server.py        # http://127.0.0.1:8899
   `docs/github-actions-test-and-pages.yml`。在 GitHub 网页打开仓库，
   Add file -> Create new file，文件名填 `.github/workflows/test-and-pages.yml`，
   把模板内容粘贴提交。之后每次 push 到 `main` 或提交 Pull Request，
-  Actions 会运行 `python3 -m unittest discover -s tests -v` 并重新发布 Pages 预览；
-  在仓库 **Actions** 页看结果，绿色对勾表示 13 项测试通过，也可手动 Run workflow。
+  Actions 会运行 `python3 -m unittest discover -s tests -v`（19 项）、备份恢复演练、
+  Docker build + 健康检查 + 默认 admin 强制改密断言，并重新发布 Pages 预览；
+  在仓库 **Actions** 页看结果，绿色对勾表示全部通过，也可手动 Run workflow。
   （当前 API 凭证只有 repo 权限、没有 workflow 权限，所以这一步需在网页手动完成，
   或给凭证加 workflow 权限后由脚本推送。）
 - 更新静态预览（未启用 Actions 时）：本地运行
@@ -66,3 +69,23 @@ python3 server.py        # http://127.0.0.1:8899
 - 在线预览（同义词搜索、多维筛选、收藏对比）：https://curzydj8.github.io/website-template/templates/
 - 每个模板为独立单文件 HTML，复制文件夹即可用；说明见 `templates/README.md`
 - 重新生成：`python3 scripts/build_templates.py`；验收：`python3 scripts/validate_templates.py`
+
+<!-- delivery-labels -->
+## 交付能力标注（每个模板如实标注，不夸大）
+
+每个模板的 `template.json` / `catalog.json` 含 `delivery` 字段，索引页卡片、
+ZIP 内 README 同步显示徽章：
+
+| 字段 | 取值 | 含义 |
+|---|---|---|
+| `backendStatus` | `frontend-only` | 纯前端单文件，后端可选、需自行接入 |
+| `backendStatus` | `spec-only` | 五层（后端/数据库/后台/部署）规格已标注，但 ZIP 内**没有可运行的服务端代码** |
+| `authMode` | `local-demo` | 七级权限矩阵与注册/登录表单为前端演示，不创建真实账号/会话；正式环境需自接后端 |
+| `formMode` | `local-demo` | 联系表单只做本地校验（蜜罐+隐私同意）与成功态演示，**不发送到任何服务器** |
+| `requiresServer` | `false` | 解压后直接打开 `index.html`（file://）或放任意静态托管即可；接真实表单/账号时才需服务器 |
+| `browserTested` | `true` | 已把 ZIP 解压后用无头 Chromium 以 file:// 打开实测（主题/语言/筛选/表单/注册交互，控制台零报错），见 `templates/ZIP_ACCEPTANCE.md` |
+
+下载完整性：`templates/downloads/SHA256SUMS.txt` 为 82 个 ZIP 的 SHA-256
+校验清单（`sha256sum -c SHA256SUMS.txt`），`catalog.json` 每条另含
+`downloadSha256` / `downloadBytes`。ZIP 内含完整 MIT 许可文本（LICENSE）。
+<!-- /delivery-labels -->

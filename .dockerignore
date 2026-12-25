@@ -1,0 +1,15 @@
+.git
+__pycache__/
+*.pyc
+data/
+backups/
+dist/
+releases/
+build/
+uploads/*
+!uploads/.gitkeep
+templates/
+docs/
+tests/
+*.png
+*.md

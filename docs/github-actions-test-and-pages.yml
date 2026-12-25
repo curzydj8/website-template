@@ -25,6 +25,31 @@ jobs:
           python-version: "3.12"
       - name: Run unit and HTTP tests
         run: python3 -m unittest discover -s tests -v
+      - name: Backup and restore drill
+        run: |
+          export SITE_DB="$RUNNER_TEMP/drill/site.db" SITE_BACKUP_DIR="$RUNNER_TEMP/drill/backups"
+          mkdir -p "$RUNNER_TEMP/drill"
+          python3 -c "from app.db import seed; seed()"
+          python3 scripts/backup_db.py --keep 3
+          BK=$(ls "$SITE_BACKUP_DIR"/site-*.db | head -1)
+          python3 -c "import sqlite3,os; c=sqlite3.connect(os.environ['SITE_DB']); c.execute(\"delete from posts\"); c.commit()"
+          python3 scripts/restore_db.py "$BK" --yes
+          python3 -c "import sqlite3,os; c=sqlite3.connect(os.environ['SITE_DB']); n=c.execute('select count(*) from posts').fetchone()[0]; assert n>0, 'restore lost posts'; print('drill ok, posts =', n)"
+      - name: Docker build and healthcheck
+        run: |
+          docker build -t website-template:ci .
+          docker run -d --name wt-ci -p 127.0.0.1:8899:8899 website-template:ci
+          for i in $(seq 1 30); do
+            if curl -fs http://127.0.0.1:8899/api/health; then echo; break; fi
+            sleep 2
+          done
+          curl -fs http://127.0.0.1:8899/api/health | grep -q '"ok": true'
+          # 默认 admin 未改密: 登录后写操作必须被拦(must_change_password)
+          curl -fs -c /tmp/cj -H 'Content-Type: application/json' \
+            -d '{"name":"admin","password":"admin123"}' http://127.0.0.1:8899/api/login | grep -q '"mustChangePassword": true'
+          CODE=$(curl -s -o /tmp/out -w '%{http_code}' -b /tmp/cj http://127.0.0.1:8899/api/users)
+          test "$CODE" = "403" && grep -q must_change_password /tmp/out
+          docker rm -f wt-ci
       - name: Export static preview
         if: github.event_name != 'pull_request'
         env:

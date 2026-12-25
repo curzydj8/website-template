@@ -16,14 +16,15 @@
 | GET | `/api/pages/<slug>`、`/api/posts`、`/api/posts/<id>` | 页面 schema/已发布文章 |
 | GET | `/api/impact?node=`、`/api/deps` | 依赖影响分析/依赖图 |
 | POST | `/api/register` | 注册为 user（限速+蜜罐+强密码），自动登录 |
-| POST | `/api/login` | 登录（限速、停用 403） |
+| POST | `/api/login` | 登录（限速、停用 403）；响应含 `mustChangePassword`，为 true 时须先改密 |
+| GET | `/change-password` | 强制改密页（登录后；未改密访问 `/admin`、`/editor` 自动跳这里） |
 | GET | `/`、`/list`、`/post/<id>`、`/login`、`/roles`、`/privacy`、`/sitemap.xml`、`/robots.txt` | 前台页面 |
 
 ## 登录后（按权限）
 
 | 方法 | 路径 | 权限 |
 |---|---|---|
-| POST | `/api/logout`、`/api/password` | 登录 |
+| POST | `/api/logout`、`/api/password` | 登录；改密需 ≥8 位含字母数字且非默认密码。**强制改密期间**（默认 admin 未改密/临时密码账号）除这两项与 `/api/me`、`/api/csrf` 外全部接口 403 `must_change_password` |
 | POST | `/api/favorites`、`/api/ratings` | user+（加分） |
 | POST/GET | `/api/submissions` | member+（审核者看全部） |
 | POST | `/api/submissions/<id>/review` | editor+ |

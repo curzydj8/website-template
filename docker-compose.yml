@@ -1,0 +1,39 @@
+# 用法: docker compose up -d --build  ->  http://127.0.0.1:8899
+# 首次启动: 不设 ADMIN_PASSWORD 时默认 admin/admin123, 登录后强制改密才能进后台;
+#           也可取消下面 ADMIN_PASSWORD 注释自设初始密码(设了则不强制改密)。
+services:
+  web:
+    build: .
+    image: website-template:latest
+    container_name: website-template
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8899:8899"   # 默认只绑本机; 对外发布请走反代并改这里
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8899"
+      SITE_DB: /app/data/site.db
+      SITE_BACKUP_DIR: /app/backups
+      # ADMIN_PASSWORD: "change-me-on-first-deploy"
+    volumes:
+      - site-data:/app/data
+      - site-uploads:/app/uploads
+      - site-backups:/app/backups
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import json,urllib.request,sys; d=json.load(urllib.request.urlopen('http://127.0.0.1:8899/api/health',timeout=3)); sys.exit(0 if d.get('ok') else 1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  site-data:
+  site-uploads:
+  site-backups:

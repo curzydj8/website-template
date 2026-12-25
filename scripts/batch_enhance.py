@@ -70,11 +70,15 @@ def main():
                   f"- 三端同步：桌面 >1024 / 平板 641-1024 / 手机 ≤640\n"
                   f"- 许可：MIT，纯开源免费\n\n直接打开 index.html 即可预览，改文案与配色变量即可使用。\n")
         zpath = os.path.join(TPL, "downloads", slug + ".zip")
+        page = open(os.path.join(TPL, slug, "index.html"), encoding="utf-8").read()
+        page = page.replace('href="../index.html"',
+                            'href="https://curzydj8.github.io/website-template/templates/"')
         with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-            z.write(os.path.join(TPL, slug, "index.html"), f"{slug}/index.html")
+            z.writestr(f"{slug}/index.html", page)
             z.writestr(f"{slug}/template.json", json.dumps(m, ensure_ascii=False, indent=1))
             z.writestr(f"{slug}/README.md", readme)
-            z.writestr(f"{slug}/LICENSE", "MIT License\n\nCopyright (c) 2026 Zhang Dawei / curzydj8\n")
+            z.writestr(f"{slug}/LICENSE",
+                       open(os.path.join(ROOT, "LICENSE"), encoding="utf-8").read())
         with open(os.path.join(TPL, slug, "template.json"), "w", encoding="utf-8") as fh:
             json.dump(m, fh, ensure_ascii=False, indent=1)
     with open(os.path.join(TPL, "catalog.json"), "w", encoding="utf-8") as fh:
@@ -175,6 +179,7 @@ document.getElementById('fbForm').onsubmit=function(e){{e.preventDefault();
 </script>"""
         idx = idx.replace("</main>", widget + "</main>", 1) if "</main>" in idx else idx.replace("</body>", widget + "</body>", 1)
         open(idx_path, "w", encoding="utf-8").write(idx)
+    print("note: run scripts/label_delivery.py to refresh delivery labels/badges/SHA256SUMS")
     print(f"batch enhance done: templates={len(cat['templates'])} hubs={len(primaries)} zips+thumbs generated")
 
 if __name__ == "__main__":

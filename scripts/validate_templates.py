@@ -59,6 +59,14 @@ for m in cat["templates"]:
     checks["nav anchors"]=all(x in h for x in ('href="#about"','href="#process"','href="#reviews"','href="#faq"')) or 'class="side"' in h
     checks["roles7 merged"]=h.count('id="roles"')==1 and "super_admin" in h and "权限矩阵" in h and 'id="roles-register"' in h and "当前等级标识" in h
     checks["roles7 meta"]="auth-roles-7level" in meta.get("features",[]) and len(meta.get("authRoles",{}).get("levels",[]))==7
+    dv=meta.get("delivery",{})
+    checks["delivery labels"]=(dv.get("backendStatus") in ("frontend-only","spec-only")
+        and dv.get("authMode")=="local-demo" and dv.get("formMode")=="local-demo"
+        and dv.get("requiresServer") is False and isinstance(dv.get("browserTested"),bool))
+    checks["delivery backend matches layers"]=(
+        (dv.get("backendStatus")=="spec-only")==(ly.get("backend",{}).get("status")=="included-spec"))
+    checks["delivery catalog sync"]=m.get("delivery")==dv
+    checks["download sha256"]=len(m.get("downloadSha256",""))==64 and isinstance(m.get("downloadBytes"),int)
     bad=[k for k,v in checks.items() if not v]
     if bad: fails.append((slug,bad))
 idx=open(os.path.join(TPL,"index.html"),encoding="utf-8").read()

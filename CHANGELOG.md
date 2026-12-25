@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 Batch1：强制改密 + 备份恢复 + Docker/CI
+
+- 默认 admin 首次强制改密（迁移 v5 `must_change_password`）：未设 `ADMIN_PASSWORD` 用默认密码建号、或已有库 admin 仍为默认密码时置位；未改密不能进 `/admin`、`/editor`（302 到 `/change-password`），写操作与后台数据接口 403 `must_change_password`，只放行改密/登出/`/api/me`/`/api/csrf`；新密码 ≥8 位含字母数字且不能是默认密码。管理员建号可带 `mustChangePassword: true` 给临时密码账号同样强制。
+- SQLite 备份恢复：`scripts/backup_db.py`（在线备份 + sha256 + `--keep` 轮转）、`scripts/restore_db.py`（校验 sha256/完整性/必需表、覆盖前自动 `pre-restore` 备份、原子替换）；迁移前自动备份 `pre-migration-v<旧>-to-v<新>-*.db`，备份失败中止迁移。已用真实库完成备份→恢复演练与 v4→v5 升级演练。
+- Docker：`Dockerfile`（python:3.12-slim、非 root、`/api/health` HEALTHCHECK）+ `docker-compose.yml`（只绑本机、只读根、cap_drop ALL、数据卷）+ `.dockerignore`；server 新增 `HOST` 环境变量（容器内 0.0.0.0，本地默认 127.0.0.1 不变）。
+- CI 模板 `docs/github-actions-test-and-pages.yml` 新增备份恢复演练与 Docker build/健康检查/强制改密断言步骤（仍需手动复制到 `.github/workflows/` 启用）。测试 16 → 19 项全绿。
+
 ## 2026-12-25 注册分级合并到各个模板 v2.2
 
 - 82 个模板每个合并七级注册分级（guest→user→member→contributor→editor→admin→super_admin）：等级卡片、权限矩阵、注册/登录入口、当前等级标识与等级预览切换，按模板类型适配权限文案（电商下单/博客投稿/后台报表等）。

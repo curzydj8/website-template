@@ -1,0 +1,90 @@
+# ZIP 独立可用验收（第 1 批标注）
+
+- 82 个 ZIP 逐个解压，静态查路径/许可/徽章/SHA-256，再用无头 Chromium 以 file:// 打开实测交互（主题/中英/筛选/Cookie/联系表单/注册表单），控制台零报错才算过
+- 结果：82/82 通过
+- 校验清单：`downloads/SHA256SUMS.txt`（`cd downloads && sha256sum -c SHA256SUMS.txt`）
+
+| 模板 | 后端标注 | ZIP 字节 | SHA-256（前 12） | 结果 |
+|---|---|---|---|---|
+| corp-consulting | frontend-only | 15256 | 17ed48b8d105 | ✓ |
+| corp-manufacturing | frontend-only | 15362 | a4ed1b0b923b | ✓ |
+| blog-personal | frontend-only | 15154 | 9941fbffb75a | ✓ |
+| blog-magazine | frontend-only | 15090 | 91230b59f695 | ✓ |
+| shop-fashion | spec-only | 15873 | 9aaa7c124d48 | ✓ |
+| shop-grocery | spec-only | 15838 | 792bf512bce6 | ✓ |
+| portfolio-designer | frontend-only | 15089 | 594f6d418265 | ✓ |
+| portfolio-photographer | frontend-only | 15129 | ca57df7e3c40 | ✓ |
+| landing-saas | spec-only | 15243 | e1b47b8f5ff9 | ✓ |
+| landing-app | frontend-only | 15047 | 7cf9c435d02f | ✓ |
+| admin-analytics | spec-only | 15782 | 77630b83c1c4 | ✓ |
+| admin-crm | spec-only | 15643 | 8aa437f42a2e | ✓ |
+| docs-dev | spec-only | 15206 | 3f0c1828ba1f | ✓ |
+| docs-help | spec-only | 15149 | 3f3b6bc09212 | ✓ |
+| restaurant-bistro | frontend-only | 15097 | 59e5780a557f | ✓ |
+| restaurant-cafe | frontend-only | 15127 | 94c6543cb22f | ✓ |
+| edu-courses | frontend-only | 15096 | dab8799e701d | ✓ |
+| edu-school | frontend-only | 15075 | f560ce46652b | ✓ |
+| medical-clinic | spec-only | 15177 | 69ae963882ca | ✓ |
+| medical-dental | frontend-only | 15067 | c35c4edccc35 | ✓ |
+| estate-agency | spec-only | 15164 | 999d348be7ee | ✓ |
+| estate-rental | frontend-only | 15039 | 85a9aefa031b | ✓ |
+| event-conference | frontend-only | 15084 | 1d89e1dc3bd8 | ✓ |
+| event-wedding | frontend-only | 14996 | 9b7ff6f0687c | ✓ |
+| saas-ai | spec-only | 15737 | 6d9079c8be27 | ✓ |
+| saas-finance | spec-only | 15733 | 0fd5cb2590fb | ✓ |
+| travel-hotel | frontend-only | 15069 | 9b48f457ef1e | ✓ |
+| travel-agency | frontend-only | 15074 | 565145d5f364 | ✓ |
+| fitness-gym | frontend-only | 14993 | 34e54a2289c2 | ✓ |
+| beauty-salon | frontend-only | 14948 | 98aa22bf17c6 | ✓ |
+| pet-service | frontend-only | 15049 | bf31cc688f06 | ✓ |
+| nonprofit-charity | frontend-only | 15168 | 4b756eb21fbe | ✓ |
+| pet-clinic | frontend-only | 15040 | 9b17c61c4da5 | ✓ |
+| nonprofit-volunteer | frontend-only | 15193 | 39d834450c95 | ✓ |
+| legal-lawfirm | frontend-only | 15277 | 0f59a670b6f8 | ✓ |
+| finance-advisor | frontend-only | 15271 | 6a24c7b33bf9 | ✓ |
+| utility-coming-soon | frontend-only | 15270 | a8a07168ecd3 | ✓ |
+| utility-404 | frontend-only | 15080 | fa39f4e60f41 | ✓ |
+| auth-login | spec-only | 15182 | e4c864e759f4 | ✓ |
+| auth-modal | spec-only | 15149 | 28761b5d9814 | ✓ |
+| saas-status | spec-only | 15101 | d449d39000cd | ✓ |
+| landing-waitlist | frontend-only | 15124 | ddcf6127f5ea | ✓ |
+| creator-newsletter | spec-only | 15204 | 1123810c2b6f | ✓ |
+| blog-tech | frontend-only | 15029 | 29825209a251 | ✓ |
+| portfolio-developer | frontend-only | 15137 | 2db075c19306 | ✓ |
+| crypto-web3 | frontend-only | 15253 | a8e5c009fe7e | ✓ |
+| marketing-agency | frontend-only | 15162 | 46e9dd413f5f | ✓ |
+| gov-portal | spec-only | 15291 | f78a9bc5e2ce | ✓ |
+| community-forum | spec-only | 15323 | 16f1b45e6431 | ✓ |
+| news-portal | frontend-only | 15004 | a909d5c47ab6 | ✓ |
+| saas-pricing | spec-only | 15691 | a0bc50715cd0 | ✓ |
+| game-indie | frontend-only | 15162 | d4cf155b9fd9 | ✓ |
+| music-band | frontend-only | 15102 | 6631813306fd | ✓ |
+| auto-dealer | frontend-only | 15027 | f6febef812b7 | ✓ |
+| home-interior | frontend-only | 14982 | c38e381bdc8e | ✓ |
+| kids-edu | frontend-only | 15053 | 2b47988f298d | ✓ |
+| shop-digital | frontend-only | 15626 | c2d06931b21a | ✓ |
+| food-delivery | frontend-only | 15031 | 18ee9394222a | ✓ |
+| travel-camp | frontend-only | 15031 | 8e761494cda0 | ✓ |
+| saas-analytics | frontend-only | 15630 | 809c495bbfe8 | ✓ |
+| agriculture | frontend-only | 15140 | 0f48b73fea42 | ✓ |
+| auto-dealer-ev | frontend-only | 15073 | a2aff36dea70 | ✓ |
+| catering-delivery | frontend-only | 15100 | 4c7766d6d43f | ✓ |
+| childcare | frontend-only | 15085 | f23bd5486d54 | ✓ |
+| construction | frontend-only | 15047 | 8ac2062ed023 | ✓ |
+| coworking | spec-only | 15088 | 7999439cb099 | ✓ |
+| elder-care | frontend-only | 15040 | 1ed5e3efee70 | ✓ |
+| exhibition | frontend-only | 14965 | 0655a792c7d7 | ✓ |
+| fashion-magazine | frontend-only | 15064 | c4018493f52c | ✓ |
+| game-studio | frontend-only | 15116 | 8971d4397542 | ✓ |
+| home-soft | frontend-only | 14905 | be66c93b1557 | ✓ |
+| jobs-board | spec-only | 15169 | de53dde88c8b | ✓ |
+| knowledge-pay | spec-only | 15087 | a3d222785292 | ✓ |
+| local-life | spec-only | 15300 | ef7dc8e847c2 | ✓ |
+| logistics | spec-only | 15304 | 823558b5ac38 | ✓ |
+| marketplace-used | spec-only | 15750 | 6ecfb38beab1 | ✓ |
+| music-artist | frontend-only | 14990 | 2877e8c2eb21 | ✓ |
+| photo-gallery | frontend-only | 14923 | 77e36456ff64 | ✓ |
+| podcast | frontend-only | 15033 | a851f17114a2 | ✓ |
+| sports-club | frontend-only | 15016 | 00aa9747ca62 | ✓ |
+| video-channel | frontend-only | 15004 | e03f93fba906 | ✓ |
+| auth-roles | spec-only | 15650 | 3e9ca4aa1414 | ✓ |

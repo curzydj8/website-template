@@ -34,7 +34,7 @@ class TestDomain(unittest.TestCase):
         c = db(); r = impact(c, 'token:color.blue.600'); c.close()
         self.assertIn('home', r['affectedPages'])
     def test_migrations_idempotent(self):
-        c = db(); self.assertEqual(migrate(c), [1, 2, 3, 4]); self.assertEqual(migrate(c), [1, 2, 3, 4]); c.close()
+        c = db(); self.assertEqual(migrate(c), [1, 2, 3, 4, 5]); self.assertEqual(migrate(c), [1, 2, 3, 4, 5]); c.close()
 
 BASE = 'http://127.0.0.1:8897'
 def req(method, path, body=None, cookie='', csrf=None):
@@ -56,14 +56,18 @@ class TestHTTP(unittest.TestCase):
         from http.server import ThreadingHTTPServer
         cls.srv = ThreadingHTTPServer(('127.0.0.1', 8897), server.H)
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start(); time.sleep(0.3)
-        _, _, h = req('POST', '/api/login', {'name': 'admin', 'password': 'admin123'})
+        code, b, h = req('POST', '/api/login', {'name': 'admin', 'password': 'admin123'})
+        assert b.get('mustChangePassword') is True, '默认 admin 首次登录必须强制改密'
         cls.cookie = h.get('Set-Cookie').split(';')[0]
         _, b, h = req('GET', '/api/csrf', cookie=cls.cookie)
         cls.csrf = b['csrf']; cls.cookie += '; csrf=' + cls.csrf
+        # 未改密不能进后台: 先改密, 之后 admin cookie 才可用于写操作
+        code, b, _ = req('POST', '/api/password', {'password': 'admin-pass-2026'}, cls.cookie, cls.csrf)
+        assert code == 200 and b['mustChangePassword'] is False, b
     @classmethod
     def tearDownClass(cls): cls.srv.shutdown()
     def test_health_selfcheck(self):
-        self.assertEqual(req('GET', '/api/health')[1]['migrations'], [1, 2, 3, 4])
+        self.assertEqual(req('GET', '/api/health')[1]['migrations'], [1, 2, 3, 4, 5])
         self.assertTrue(req('GET', '/api/selfcheck')[1]['ok'])
     def test_security_headers_and_privacy(self):
         _, _, h = req('GET', '/api/health')
@@ -187,6 +191,96 @@ class TestHTTP(unittest.TestCase):
         self.assertEqual(req('POST', '/api/me/delete', {'password': 'wrong123'}, uc, ucsrf)[0], 401)
         self.assertEqual(req('POST', '/api/me/delete', {'password': 'pass1234'}, uc, ucsrf)[0], 200)
         self.assertEqual(req('POST', '/api/login', {'name': 'commenter', 'password': 'pass1234'})[0], 401)
+
+    # ---------- Batch1: 强制改密 / 备份恢复 / 迁移前备份 ----------
+    def test_batch1_must_change_password_gate(self):
+        req('POST', '/api/users', {'name': 'gateuser', 'password': 'temp1234', 'role': 'editor',
+                                   'mustChangePassword': True}, self.cookie, self.csrf)
+        code, b, h = req('POST', '/api/login', {'name': 'gateuser', 'password': 'temp1234'})
+        self.assertEqual(code, 200); self.assertTrue(b['mustChangePassword'])
+        gc = h.get('Set-Cookie').split(';')[0]
+        _, b, _ = req('GET', '/api/csrf', cookie=gc); gc += '; csrf=' + b['csrf']; gcsrf = b['csrf']
+        self.assertTrue(req('GET', '/api/me', cookie=gc)[1]['mustChangePassword'])
+        # 未改密: 写操作与后台数据接口全拦, 错误码明确
+        code, b, _ = req('POST', '/api/posts', {'title': 'x', 'body': 'y'}, gc, gcsrf)
+        self.assertEqual((code, b['error']), (403, 'must_change_password'))
+        code, b, _ = req('GET', '/api/audit', cookie=gc)
+        self.assertEqual((code, b['error']), (403, 'must_change_password'))
+        # 未改密: /admin 页面 302 到改密页(不跟随重定向)
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, *a, **k): return None
+        opener = urllib.request.build_opener(NoRedirect)
+        r = urllib.request.Request(BASE + '/admin', headers={'Cookie': gc})
+        try:
+            opener.open(r); self.fail('/admin 未改密应重定向')
+        except urllib.error.HTTPError as e:
+            self.assertEqual(e.code, 302); self.assertEqual(e.headers.get('Location'), '/change-password')
+        # 改成默认密码/弱密码被拒; 合规新密码放行
+        self.assertEqual(req('POST', '/api/password', {'password': 'admin123'}, gc, gcsrf)[0], 400)
+        self.assertEqual(req('POST', '/api/password', {'password': 'weak'}, gc, gcsrf)[0], 400)
+        code, b, _ = req('POST', '/api/password', {'password': 'gate-pass-123'}, gc, gcsrf)
+        self.assertEqual((code, b['mustChangePassword']), (200, False))
+        self.assertFalse(req('GET', '/api/me', cookie=gc)[1]['mustChangePassword'])
+        code, _, _ = req('POST', '/api/posts', {'title': '改密后文章', 'body': 'y'}, gc, gcsrf)
+        self.assertEqual(code, 200)
+        html = urllib.request.urlopen(urllib.request.Request(BASE + '/admin', headers={'Cookie': gc})).read().decode()
+        self.assertIn('管理后台', html)
+
+    def test_batch1_backup_restore_roundtrip(self):
+        import subprocess, sqlite3, shutil
+        from app.db import DB as LIVE_DB, backup_db_file
+        tmp = tempfile.mkdtemp(); bkdir = os.path.join(tmp, 'backups')
+        path, digest = backup_db_file(LIVE_DB, os.path.join(bkdir, 'site-test.db'))
+        self.assertTrue(os.path.exists(path + '.sha256'))
+        self.assertIn(digest, open(path + '.sha256').read())
+        env = {**os.environ, 'SITE_BACKUP_DIR': bkdir}
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        # 篡改备份 -> restore 必须拒绝(sha256 不匹配)
+        bad = os.path.join(tmp, 'bad.db'); shutil.copy(path, bad); shutil.copy(path + '.sha256', bad + '.sha256')
+        with open(bad, 'r+b') as f: f.seek(100); f.write(b'XXXX')
+        r = subprocess.run([sys.executable, 'scripts/restore_db.py', bad, '--db', os.path.join(tmp, 't.db'), '--yes'],
+                           cwd=root, env=env, capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0); self.assertIn('sha256', r.stdout + r.stderr)
+        # 正常恢复到新目标, 行数一致
+        target = os.path.join(tmp, 'restored.db')
+        r = subprocess.run([sys.executable, 'scripts/restore_db.py', path, '--db', target, '--yes'],
+                           cwd=root, env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        live = sqlite3.connect(LIVE_DB); rest = sqlite3.connect(target)
+        for t in ('users', 'posts', 'pages'):
+            self.assertEqual(live.execute(f'select count(*) from {t}').fetchone()[0],
+                             rest.execute(f'select count(*) from {t}').fetchone()[0], t)
+        self.assertEqual(rest.execute('PRAGMA integrity_check').fetchone()[0], 'ok')
+        live.close(); rest.close()
+        # 覆盖已有目标 -> 自动生成 pre-restore 备份
+        r = subprocess.run([sys.executable, 'scripts/restore_db.py', path, '--db', target, '--yes'],
+                           cwd=root, env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue(any(f.startswith('pre-restore-') for f in os.listdir(bkdir)))
+
+    def test_batch1_pre_migration_backup(self):
+        import subprocess, sqlite3, shutil
+        from app.db import DB as LIVE_DB
+        tmp = tempfile.mkdtemp(); bkdir = os.path.join(tmp, 'backups')
+        old = os.path.join(tmp, 'old.db'); shutil.copy(LIVE_DB, old)
+        # 把库退回 v4 状态: 删 v5 记录 + 删 must_change_password 列
+        c = sqlite3.connect(old)
+        c.execute('delete from schema_migrations where version=5')
+        c.execute('ALTER TABLE users DROP COLUMN must_change_password'); c.commit(); c.close()
+        env = {**os.environ, 'SITE_DB': old, 'SITE_BACKUP_DIR': bkdir}
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        r = subprocess.run([sys.executable, '-c',
+                            'from app.db import db, migrate; c=db(); print(migrate(c))'],
+                           cwd=root, env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('[1, 2, 3, 4, 5]', r.stdout)
+        pres = [f for f in os.listdir(bkdir) if f.startswith('pre-migration-v4-to-v5-') and f.endswith('.db')]
+        self.assertEqual(len(pres), 1, os.listdir(bkdir))
+        # 迁移前备份是 v4 状态且完整可读
+        c = sqlite3.connect(os.path.join(bkdir, pres[0]))
+        self.assertEqual(c.execute('PRAGMA integrity_check').fetchone()[0], 'ok')
+        self.assertEqual([x[0] for x in c.execute('select version from schema_migrations order by version')],
+                         [1, 2, 3, 4]); c.close()
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

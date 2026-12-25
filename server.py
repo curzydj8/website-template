@@ -4,7 +4,7 @@ import json, os, re, secrets, time, mimetypes, zipfile, io
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs, unquote
 from app.db import (ROOT, DB, UP, db, hashpw, seed, get_site, audit, emit, record_change, migrate,
-                    PERMISSIONS, ROLE_LEVELS, ROLE_LABELS, POINTS, MEMBER_POINTS)
+                    PERMISSIONS, ROLE_LEVELS, ROLE_LABELS, POINTS, MEMBER_POINTS, DEFAULT_ADMIN_PASSWORD)
 from app.domain import (COMPONENT_DEFS, validate_page, prop_diff, resolve_tokens, resolved_config,
                         deep_merge, build_graph, find_cycle, impact, references_to)
 from app.render import esc, shell, render_page, render_cached, published_posts, build_component, export_release
@@ -47,16 +47,21 @@ class H(BaseHTTPRequestHandler):
     def user_row(self, c):
         tok = self.cookie('session')
         if not tok: return None
-        return c.execute('select u.name,u.role,u.email,u.status,u.points from sessions s join users u on u.name=s.name where s.token=? and s.expires>?',
+        return c.execute('select u.name,u.role,u.email,u.status,u.points,u.must_change_password from sessions s join users u on u.name=s.name where s.token=? and s.expires>?',
                          (tok, int(time.time()))).fetchone()
     def can(self, c, perm):
         u = self.user_row(c)
         if not u: return False
         perms = {r[0] for r in c.execute('select permission from role_permissions where role=?', (u['role'],))}
         return '*' in perms or perm in perms
+    # 强制改密期间唯一放行的接口: 改密本身 + 登出(/api/me、/api/csrf 不经 require, 天然放行)
+    MUST_CHANGE_ALLOW = ('/api/password', '/api/logout')
     def require(self, c, perm=None):
         u = self.user_row(c)
         if not u: self.sendj({'error': 'unauthorized', 'login': '/login'}, 401); return None
+        if u['must_change_password'] and urlparse(self.path).path not in self.MUST_CHANGE_ALLOW:
+            self.sendj({'error': 'must_change_password', 'message': '首次登录必须先修改默认密码',
+                        'changePassword': '/change-password'}, 403); return None
         if perm and not self.can(c, perm):
             self.sendj({'error': 'forbidden', 'need': perm, 'role': u['role']}, 403); return None
         return u
@@ -116,7 +121,8 @@ class H(BaseHTTPRequestHandler):
                                          'permissions': PERMISSIONS['guest']})
             return self.sendj({'user': u['name'], 'role': u['role'], 'label': ROLE_LABELS.get(u['role'], u['role']),
                                'level': ROLE_LEVELS.get(u['role'], 0), 'points': u['points'] or 0,
-                               'status': u['status'], 'permissions': self.perms_of(c, u['role'])})
+                               'status': u['status'], 'mustChangePassword': bool(u['must_change_password']),
+                               'permissions': self.perms_of(c, u['role'])})
         if p == '/api/roles':
             return self.sendj({'levels': ROLE_LEVELS, 'labels': ROLE_LABELS, 'permissions': PERMISSIONS,
                                'points': POINTS, 'memberPoints': MEMBER_POINTS,
@@ -215,10 +221,16 @@ class H(BaseHTTPRequestHandler):
         if p == '/login': return self.sendf(os.path.join(ROOT, 'public', 'login.html'))
         if p == '/roles': return self.sendf(os.path.join(ROOT, 'public', 'roles.html'))
         if p == '/privacy': return self.sendf(os.path.join(ROOT, 'public', 'privacy.html'))
+        if p == '/change-password':
+            if not self.user_row(c):
+                self.send_response(302); self.send_header('Location', '/login'); self.end_headers(); return
+            return self.sendf(os.path.join(ROOT, 'public', 'change-password.html'))
         if p in ('/admin', '/editor'):
             u = self.user_row(c)
             if not u:
                 self.send_response(302); self.send_header('Location', '/login'); self.end_headers(); return
+            if u['must_change_password']:
+                self.send_response(302); self.send_header('Location', '/change-password'); self.end_headers(); return
             if ROLE_LEVELS.get(u['role'], 0) < ROLE_LEVELS['editor']:
                 return self.sendhtml(shell(c, resolved_config(c),
                     '<h1>权限不足</h1><p>管理后台需编辑(editor)及以上等级。查看分级与升级路径：<a href="/roles">用户分级</a></p>'), 403)
@@ -359,7 +371,8 @@ class H(BaseHTTPRequestHandler):
                 tok = secrets.token_hex(32); csrf = secrets.token_hex(16)
                 c.execute('insert into sessions values(?,?,?)', (tok, r['name'], now + 7 * 86400))
                 audit(c, r['name'], 'login', ip); c.commit()
-                return self.sendj({'ok': True, 'user': r['name'], 'role': r['role']}, headers={
+                return self.sendj({'ok': True, 'user': r['name'], 'role': r['role'],
+                                   'mustChangePassword': bool(r['must_change_password'])}, headers={
                     'Set-Cookie': f'session={tok}; HttpOnly; Path=/; SameSite=Lax; Max-Age=604800'})
             if p == '/api/deps/check':
                 d = self.body(); edges = [(e['src'], e['dst'], e.get('type', 'ref')) for e in d.get('edges', [])]
@@ -381,9 +394,15 @@ class H(BaseHTTPRequestHandler):
                 if tok: c.execute('delete from sessions where token=?', (tok,)); c.commit()
                 return self.sendj({'ok': True}, headers={'Set-Cookie': 'session=; HttpOnly; Path=/; Max-Age=0'})
             if p == '/api/password':
-                d = self.body(); salt, h = hashpw(d['password'])
-                c.execute('update users set salt=?,hash=? where name=?', (salt, h, u['name']))
-                audit(c, u['name'], 'password.change', u['name']); c.commit(); return self.sendj({'ok': True})
+                d = self.body(); pw = str(d.get('password', ''))
+                if pw == DEFAULT_ADMIN_PASSWORD:
+                    return self.sendj({'error': '不能使用默认密码，请设置新密码'}, 400)
+                if len(pw) < 8 or not re.search(r'[A-Za-z]', pw) or not re.search(r'\d', pw):
+                    return self.sendj({'error': '密码需至少8位且含字母和数字'}, 400)
+                salt, h = hashpw(pw)
+                c.execute('update users set salt=?,hash=?,must_change_password=0 where name=?', (salt, h, u['name']))
+                audit(c, u['name'], 'password.change', u['name']); c.commit()
+                return self.sendj({'ok': True, 'mustChangePassword': False})
             if p == '/api/users':
                 if not self.can(c, 'user.manage'): return self.sendj({'error': 'forbidden'}, 403)
                 d = self.body()
@@ -398,11 +417,13 @@ class H(BaseHTTPRequestHandler):
                     n = c.execute("select count(*) from users where role='super_admin'").fetchone()[0]
                     if n <= 1: return self.sendj({'error': '不能降级最后一个超级管理员'}, 400)
                 salt, h = hashpw(d['password'])
-                c.execute('''insert into users(name,salt,hash,role,created_at) values(?,?,?,?,datetime('now'))
-                             on conflict(name) do update set salt=excluded.salt,hash=excluded.hash,role=excluded.role''',
-                          (d['name'], salt, h, d['role']))
+                must = 1 if d.get('mustChangePassword') else 0
+                c.execute('''insert into users(name,salt,hash,role,must_change_password,created_at) values(?,?,?,?,?,datetime('now'))
+                             on conflict(name) do update set salt=excluded.salt,hash=excluded.hash,role=excluded.role,
+                             must_change_password=excluded.must_change_password''',
+                          (d['name'], salt, h, d['role'], must))
                 audit(c, u['name'], 'user.upsert', d['name'], d['role']); c.commit()
-                return self.sendj({'ok': True, 'name': d['name'], 'role': d['role']})
+                return self.sendj({'ok': True, 'name': d['name'], 'role': d['role'], 'mustChangePassword': bool(must)})
             if p == '/api/comments':
                 d = self.body(); slug = str(d.get('slug', '')).strip()[:80]; text = str(d.get('body', '')).strip()
                 if d.get('website'): return self.sendj({'error': '评论被拒绝'}, 400)
@@ -615,5 +636,6 @@ H._get = _get_with_csrf
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', '8899'))
-    print(f'http://127.0.0.1:{port}')
-    ThreadingHTTPServer(('127.0.0.1', port), H).serve_forever()
+    host = os.environ.get('HOST', '127.0.0.1')  # Docker 内设 HOST=0.0.0.0 才能映射端口
+    print(f'http://{host}:{port}')
+    ThreadingHTTPServer((host, port), H).serve_forever()
