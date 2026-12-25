@@ -57,6 +57,8 @@ for m in cat["templates"]:
     lvl=meta.get("contentLevels",{}).get("level",8)
     checks["level sections"]=(lvl<9 or "案例与数据" in h) and (lvl<10 or "安全与集成" in h)
     checks["nav anchors"]=all(x in h for x in ('href="#about"','href="#process"','href="#reviews"','href="#faq"')) or 'class="side"' in h
+    checks["roles7 merged"]=h.count('id="roles"')==1 and "super_admin" in h and "权限矩阵" in h and 'id="roles-register"' in h and "当前等级标识" in h
+    checks["roles7 meta"]="auth-roles-7level" in meta.get("features",[]) and len(meta.get("authRoles",{}).get("levels",[]))==7
     bad=[k for k,v in checks.items() if not v]
     if bad: fails.append((slug,bad))
 idx=open(os.path.join(TPL,"index.html"),encoding="utf-8").read()

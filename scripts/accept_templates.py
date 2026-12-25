@@ -41,6 +41,7 @@ def main():
         slug = m["slug"]; bad = []
         h = open(os.path.join(TPL, slug, "index.html"), encoding="utf-8").read()
         if "dx-redesign" not in h: bad.append("no redesign")
+        if h.count('id="roles"')!=1 or "super_admin" not in h or "权限矩阵" not in h: bad.append("no roles7")
         if re.search(r'(src|href)="https?://', h): bad.append("external ref")
         for bp in ("@media(max-width:1024px)", "@media(max-width:640px)"):
             if bp not in h: bad.append(f"missing {bp}")

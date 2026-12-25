@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 注册分级合并到各个模板 v2.2
+
+- 82 个模板每个合并七级注册分级（guest→user→member→contributor→editor→admin→super_admin）：等级卡片、权限矩阵、注册/登录入口、当前等级标识与等级预览切换，按模板类型适配权限文案（电商下单/博客投稿/后台报表等）。
+- catalog/template.json 新增 authRoles 元数据与 auth-roles-7level 特性，ZIP 全部重建；validate/acceptance 新增分级检查。纯开源免费，无付费会员。
+- 注入脚本 scripts/merge_roles.py 幂等可重跑。
+
 ## 2026-12-25 15 方面规范对照补齐
 
 - 全站安全响应头（CSP/nosniff/X-Frame/Referrer/Permissions-Policy）、/privacy 隐私页。

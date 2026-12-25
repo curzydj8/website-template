@@ -5,7 +5,7 @@
  "brand": "屿光博物馆",
  "tagline": "展览与门票预约",
  "description": "常设展、特展与研学活动在线预约。",
- "version": "2.1.0",
+ "version": "2.2.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -36,7 +36,8 @@
   "wcag-focus",
   "print",
   "cookie-consent",
-  "form-honeypot"
+  "form-honeypot",
+  "auth-roles-7level"
  ],
  "compatibility": {
   "framework": "HTML/CSS/JS",
@@ -70,7 +71,7 @@
    "status": "optional",
    "detail": "可选：表单接口或 Headless CMS",
    "api": "可选 /api/inquiries",
-   "auth": "可选：后台登录鉴权",
+   "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
    "business": "可选：咨询/订阅处理",
    "jobs": "可选：通知/导出任务"
   },
@@ -85,7 +86,7 @@
   "admin": {
    "status": "optional",
    "detail": "可选：复用仓库后台 /admin",
-   "users": "可选账号角色",
+   "users": "用户列表/等级调整/停用/投稿审核队列",
    "content": "可选内容编辑",
    "data": "可选统计导出",
    "settings": "可选站点设置"
@@ -245,5 +246,26 @@
  },
  "download": "downloads/exhibition.zip",
  "thumbnail": "thumbs/exhibition.svg",
- "screenshot": "thumbs/exhibition.png"
+ "screenshot": "thumbs/exhibition.png",
+ "authRoles": {
+  "levels": [
+   "L0 guest 游客",
+   "L1 user 注册用户",
+   "L2 member 活跃会员",
+   "L3 contributor 贡献者",
+   "L4 editor 编辑",
+   "L5 admin 管理员",
+   "L6 super_admin 超级管理员"
+  ],
+  "adapted": {
+   "guest": "浏览公开内容",
+   "user": "收藏、评分、评论、改资料",
+   "member": "内测内容与投稿资格",
+   "contributor": "投稿、编辑自己的投稿",
+   "editor": "内容审核与发布管理"
+  },
+  "registerEntry": "#roles-register",
+  "backend": "POST /api/register · GET /api/roles · GET /api/me",
+  "paid": false
+ }
 }

@@ -5,7 +5,7 @@
  "brand": "知涯专栏",
  "tagline": "课程、试读与订阅",
  "description": "专栏订阅与系统课程，先试读再订阅。",
- "version": "2.1.0",
+ "version": "2.2.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -36,7 +36,8 @@
   "wcag-focus",
   "print",
   "cookie-consent",
-  "form-honeypot"
+  "form-honeypot",
+  "auth-roles-7level"
  ],
  "compatibility": {
   "framework": "HTML/CSS/JS",
@@ -70,7 +71,7 @@
    "status": "included-spec",
    "detail": "REST API 规格见 templates/STACK.md",
    "api": "/api/items /api/inquiries /api/auth",
-   "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+   "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
    "business": "内容/订单/咨询处理与状态流转",
    "jobs": "定时备份、通知发送、数据导出"
   },
@@ -85,7 +86,7 @@
   "admin": {
    "status": "included-spec",
    "detail": "管理后台规格见 STACK.md",
-   "users": "账号/角色/权限",
+   "users": "用户列表/等级调整/停用/投稿审核队列",
    "content": "内容与页面编辑、版本回滚",
    "data": "统计看板/导出",
    "settings": "站点/主题/导航设置"
@@ -245,5 +246,26 @@
  },
  "download": "downloads/knowledge-pay.zip",
  "thumbnail": "thumbs/knowledge-pay.svg",
- "screenshot": "thumbs/knowledge-pay.png"
+ "screenshot": "thumbs/knowledge-pay.png",
+ "authRoles": {
+  "levels": [
+   "L0 guest 游客",
+   "L1 user 注册用户",
+   "L2 member 活跃会员",
+   "L3 contributor 贡献者",
+   "L4 editor 编辑",
+   "L5 admin 管理员",
+   "L6 super_admin 超级管理员"
+  ],
+  "adapted": {
+   "guest": "浏览课程与招生信息",
+   "user": "报名、收藏课程、留言咨询",
+   "member": "内测课程与学习资料包",
+   "contributor": "分享学习笔记、编辑自己的投稿",
+   "editor": "课程审核、学员与内容管理"
+  },
+  "registerEntry": "#roles-register",
+  "backend": "POST /api/register · GET /api/roles · GET /api/me",
+  "paid": false
+ }
 }

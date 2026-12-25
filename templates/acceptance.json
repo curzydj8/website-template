@@ -9,7 +9,7 @@
    "archetype": "editorial",
    "style": "编辑部衬线·咨询报告",
    "contrast": 13.83,
-   "sizeKB": 24.8,
+   "sizeKB": 31.7,
    "ok": true,
    "bad": []
   },
@@ -18,7 +18,7 @@
    "archetype": "industrial",
    "style": "工业蓝图·网格图纸",
    "contrast": 13.0,
-   "sizeKB": 24.9,
+   "sizeKB": 31.8,
    "ok": true,
    "bad": []
   },
@@ -27,7 +27,7 @@
    "archetype": "paper",
    "style": "手账纸面·楷体慢读",
    "contrast": 11.8,
-   "sizeKB": 24.3,
+   "sizeKB": 31.2,
    "ok": true,
    "bad": []
   },
@@ -36,7 +36,7 @@
    "archetype": "cover",
    "style": "杂志封面·大标题",
    "contrast": 18.88,
-   "sizeKB": 24.1,
+   "sizeKB": 31.0,
    "ok": true,
    "bad": []
   },
@@ -45,7 +45,7 @@
    "archetype": "boutique",
    "style": "精品店·留白陈列",
    "contrast": 16.06,
-   "sizeKB": 25.8,
+   "sizeKB": 32.8,
    "ok": true,
    "bad": []
   },
@@ -54,7 +54,7 @@
    "archetype": "market",
    "style": "市集鲜活·价签贴纸",
    "contrast": 13.89,
-   "sizeKB": 25.8,
+   "sizeKB": 32.7,
    "ok": true,
    "bad": []
   },
@@ -63,7 +63,7 @@
    "archetype": "brutal",
    "style": "野兽派·硬阴影",
    "contrast": 16.83,
-   "sizeKB": 24.5,
+   "sizeKB": 31.4,
    "ok": true,
    "bad": []
   },
@@ -72,7 +72,7 @@
    "archetype": "cinema",
    "style": "影院黑金·宽银幕",
    "contrast": 16.05,
-   "sizeKB": 24.1,
+   "sizeKB": 31.0,
    "ok": true,
    "bad": []
   },
@@ -81,7 +81,7 @@
    "archetype": "aurora",
    "style": "极光玻璃·SaaS",
    "contrast": 14.97,
-   "sizeKB": 24.6,
+   "sizeKB": 31.5,
    "ok": true,
    "bad": []
   },
@@ -90,7 +90,7 @@
    "archetype": "playful",
    "style": "活力贴纸·App",
    "contrast": 14.77,
-   "sizeKB": 24.2,
+   "sizeKB": 31.0,
    "ok": true,
    "bad": []
   },
@@ -99,7 +99,7 @@
    "archetype": "console",
    "style": "数据控制台·深色面板",
    "contrast": 14.97,
-   "sizeKB": 25.7,
+   "sizeKB": 32.6,
    "ok": true,
    "bad": []
   },
@@ -108,7 +108,7 @@
    "archetype": "console-light",
    "style": "浅色工作台·CRM",
    "contrast": 14.37,
-   "sizeKB": 25.4,
+   "sizeKB": 32.3,
    "ok": true,
    "bad": []
   },
@@ -117,7 +117,7 @@
    "archetype": "terminal",
    "style": "开发者终端·代码风",
    "contrast": 16.02,
-   "sizeKB": 24.3,
+   "sizeKB": 31.2,
    "ok": true,
    "bad": []
   },
@@ -126,7 +126,7 @@
    "archetype": "search",
    "style": "搜索优先·帮助中心",
    "contrast": 13.98,
-   "sizeKB": 24.4,
+   "sizeKB": 31.3,
    "ok": true,
    "bad": []
   },
@@ -135,7 +135,7 @@
    "archetype": "organic",
    "style": "江南有机·拱形",
    "contrast": 13.9,
-   "sizeKB": 24.3,
+   "sizeKB": 31.1,
    "ok": true,
    "bad": []
   },
@@ -144,7 +144,7 @@
    "archetype": "retro",
    "style": "复古咖啡馆·双线框",
    "contrast": 13.05,
-   "sizeKB": 24.4,
+   "sizeKB": 31.3,
    "ok": true,
    "bad": []
   },
@@ -153,7 +153,7 @@
    "archetype": "playful",
    "style": "课堂活泼·课程卡",
    "contrast": 12.98,
-   "sizeKB": 24.3,
+   "sizeKB": 31.3,
    "ok": true,
    "bad": []
   },
@@ -162,7 +162,7 @@
    "archetype": "academy",
    "style": "学院庄重·校徽蓝",
    "contrast": 14.28,
-   "sizeKB": 24.3,
+   "sizeKB": 31.2,
    "ok": true,
    "bad": []
   },
@@ -171,7 +171,7 @@
    "archetype": "clinical",
    "style": "临床洁净·薄荷",
    "contrast": 13.64,
-   "sizeKB": 24.3,
+   "sizeKB": 31.2,
    "ok": true,
    "bad": []
   },
@@ -180,7 +180,7 @@
    "archetype": "clinical-blue",
    "style": "齿科清透·天蓝",
    "contrast": 13.89,
-   "sizeKB": 24.1,
+   "sizeKB": 31.0,
    "ok": true,
    "bad": []
   },
@@ -189,7 +189,7 @@
    "archetype": "luxury",
    "style": "地产奢华·金线",
    "contrast": 15.08,
-   "sizeKB": 24.5,
+   "sizeKB": 31.4,
    "ok": true,
    "bad": []
   },
@@ -198,7 +198,7 @@
    "archetype": "soft",
    "style": "公寓柔和·紫调圆角",
    "contrast": 14.35,
-   "sizeKB": 24.3,
+   "sizeKB": 31.2,
    "ok": true,
    "bad": []
   },
@@ -207,7 +207,7 @@
    "archetype": "neon",
    "style": "峰会霓虹·深空",
    "contrast": 16.82,
-   "sizeKB": 24.4,
+   "sizeKB": 31.2,
    "ok": true,
    "bad": []
   },
@@ -216,7 +216,7 @@
    "archetype": "romantic",
    "style": "婚礼浪漫·花体衬线",
    "contrast": 13.44,
-   "sizeKB": 24.1,
+   "sizeKB": 30.9,
    "ok": true,
    "bad": []
   },
@@ -225,7 +225,7 @@
    "archetype": "ai-chat",
    "style": "AI对话·深色气泡",
    "contrast": 16.11,
-   "sizeKB": 25.7,
+   "sizeKB": 32.6,
    "ok": true,
    "bad": []
   },
@@ -234,7 +234,7 @@
    "archetype": "fintech",
    "style": "金融科技·清爽绿",
    "contrast": 13.21,
-   "sizeKB": 25.4,
+   "sizeKB": 32.3,
    "ok": true,
    "bad": []
   },
@@ -243,7 +243,7 @@
    "archetype": "organic",
    "style": "山居民宿·大地色",
    "contrast": 12.77,
-   "sizeKB": 24.3,
+   "sizeKB": 31.2,
    "ok": true,
    "bad": []
   },
@@ -252,7 +252,7 @@
    "archetype": "postcard",
    "style": "明信片·旅行票根",
    "contrast": 12.57,
-   "sizeKB": 24.3,
+   "sizeKB": 31.1,
    "ok": true,
    "bad": []
   },
@@ -261,7 +261,7 @@
    "archetype": "athletic",
    "style": "运动力量·斜切",
    "contrast": 16.52,
-   "sizeKB": 24.2,
+   "sizeKB": 31.1,
    "ok": true,
    "bad": []
   },
@@ -270,7 +270,7 @@
    "archetype": "beauty",
    "style": "美妆柔粉·花瓣",
    "contrast": 13.02,
-   "sizeKB": 23.9,
+   "sizeKB": 30.7,
    "ok": true,
    "bad": []
   },
@@ -279,7 +279,7 @@
    "archetype": "playful",
    "style": "宠物乐园·爪印圆点",
    "contrast": 12.82,
-   "sizeKB": 24.4,
+   "sizeKB": 31.2,
    "ok": true,
    "bad": []
   },
@@ -288,7 +288,7 @@
    "archetype": "warm",
    "style": "公益温暖·微光",
    "contrast": 13.11,
-   "sizeKB": 24.3,
+   "sizeKB": 31.2,
    "ok": true,
    "bad": []
   },
@@ -297,7 +297,7 @@
    "archetype": "clinical",
    "style": "宠物医院·安心绿",
    "contrast": 12.79,
-   "sizeKB": 24.5,
+   "sizeKB": 31.4,
    "ok": true,
    "bad": []
   },
@@ -306,7 +306,7 @@
    "archetype": "sticker",
    "style": "志愿贴纸·行动派",
    "contrast": 13.26,
-   "sizeKB": 24.5,
+   "sizeKB": 31.3,
    "ok": true,
    "bad": []
   },
@@ -315,7 +315,7 @@
    "archetype": "classic",
    "style": "律所经典·石柱灰",
    "contrast": 14.09,
-   "sizeKB": 25.0,
+   "sizeKB": 31.9,
    "ok": true,
    "bad": []
   },
@@ -324,7 +324,7 @@
    "archetype": "fintech-dark",
    "style": "财富稳健·深绿金",
    "contrast": 14.13,
-   "sizeKB": 24.7,
+   "sizeKB": 31.5,
    "ok": true,
    "bad": []
   },
@@ -333,7 +333,7 @@
    "archetype": "aurora",
    "style": "星尘预告·紫色极光",
    "contrast": 15.27,
-   "sizeKB": 24.4,
+   "sizeKB": 31.3,
    "ok": true,
    "bad": []
   },
@@ -342,7 +342,7 @@
    "archetype": "playful",
    "style": "迷路趣味·大数字",
    "contrast": 14.61,
-   "sizeKB": 24.4,
+   "sizeKB": 31.2,
    "ok": true,
    "bad": []
   },
@@ -351,7 +351,7 @@
    "archetype": "minimal",
    "style": "极简登录·苹果式留白",
    "contrast": 15.46,
-   "sizeKB": 24.6,
+   "sizeKB": 31.4,
    "ok": true,
    "bad": []
   },
@@ -360,7 +360,7 @@
    "archetype": "glass-pink",
    "style": "浮层玻璃·粉色",
    "contrast": 12.87,
-   "sizeKB": 24.4,
+   "sizeKB": 31.3,
    "ok": true,
    "bad": []
   },
@@ -369,7 +369,7 @@
    "archetype": "console-light",
    "style": "状态监控·绿点",
    "contrast": 12.69,
-   "sizeKB": 24.1,
+   "sizeKB": 31.0,
    "ok": true,
    "bad": []
   },
@@ -378,7 +378,7 @@
    "archetype": "ai-chat",
    "style": "回声等待·深靛",
    "contrast": 16.23,
-   "sizeKB": 24.4,
+   "sizeKB": 31.3,
    "ok": true,
    "bad": []
   },
@@ -387,7 +387,7 @@
    "archetype": "newsletter",
    "style": "独立周刊·报纸栏",
    "contrast": 14.14,
-   "sizeKB": 24.1,
+   "sizeKB": 31.0,
    "ok": true,
    "bad": []
   },
@@ -396,7 +396,7 @@
    "archetype": "terminal",
    "style": "技术博客·深色代码",
    "contrast": 16.02,
-   "sizeKB": 24.0,
+   "sizeKB": 30.9,
    "ok": true,
    "bad": []
   },
@@ -405,7 +405,7 @@
    "archetype": "bento-dev",
    "style": "开发者Bento·网格",
    "contrast": 15.0,
-   "sizeKB": 24.4,
+   "sizeKB": 31.3,
    "ok": true,
    "bad": []
   },
@@ -414,7 +414,7 @@
    "archetype": "web3",
    "style": "Web3链上·青色辉光",
    "contrast": 16.36,
-   "sizeKB": 24.8,
+   "sizeKB": 31.6,
    "ok": true,
    "bad": []
   },
@@ -423,7 +423,7 @@
    "archetype": "brutal-warm",
    "style": "增长机构·橙色野兽派",
    "contrast": 15.27,
-   "sizeKB": 24.4,
+   "sizeKB": 31.3,
    "ok": true,
    "bad": []
   },
@@ -432,7 +432,7 @@
    "archetype": "gov",
    "style": "政务门户·红蓝庄重",
    "contrast": 14.09,
-   "sizeKB": 25.1,
+   "sizeKB": 32.0,
    "ok": true,
    "bad": []
   },
@@ -441,7 +441,7 @@
    "archetype": "forum",
    "style": "社区论坛·信息流",
    "contrast": 13.97,
-   "sizeKB": 24.7,
+   "sizeKB": 31.6,
    "ok": true,
    "bad": []
   },
@@ -450,7 +450,7 @@
    "archetype": "newspaper",
    "style": "新闻门户·报头红",
    "contrast": 18.42,
-   "sizeKB": 24.1,
+   "sizeKB": 31.0,
    "ok": true,
    "bad": []
   },
@@ -459,7 +459,7 @@
    "archetype": "pricing",
    "style": "定价页·对比突出",
    "contrast": 14.94,
-   "sizeKB": 25.5,
+   "sizeKB": 32.4,
    "ok": true,
    "bad": []
   },
@@ -468,7 +468,7 @@
    "archetype": "game",
    "style": "独立游戏·像素原野",
    "contrast": 14.46,
-   "sizeKB": 24.3,
+   "sizeKB": 31.2,
    "ok": true,
    "bad": []
   },
@@ -477,7 +477,7 @@
    "archetype": "music",
    "style": "乐队夜航·紫色舞台",
    "contrast": 16.17,
-   "sizeKB": 24.1,
+   "sizeKB": 31.0,
    "ok": true,
    "bad": []
   },
@@ -486,7 +486,7 @@
    "archetype": "auto",
    "style": "汽车经销·速度红",
    "contrast": 14.67,
-   "sizeKB": 24.3,
+   "sizeKB": 31.2,
    "ok": true,
    "bad": []
   },
@@ -495,7 +495,7 @@
    "archetype": "home",
    "style": "家居原木·暖调陈列",
    "contrast": 12.91,
-   "sizeKB": 24.2,
+   "sizeKB": 31.0,
    "ok": true,
    "bad": []
   },
@@ -504,7 +504,7 @@
    "archetype": "kids",
    "style": "少儿成长·糖果圆点",
    "contrast": 12.71,
-   "sizeKB": 24.2,
+   "sizeKB": 31.2,
    "ok": true,
    "bad": []
   },
@@ -513,7 +513,7 @@
    "archetype": "digital",
    "style": "数码商城·科技蓝",
    "contrast": 14.84,
-   "sizeKB": 25.5,
+   "sizeKB": 32.4,
    "ok": true,
    "bad": []
   },
@@ -522,7 +522,7 @@
    "archetype": "food",
    "style": "外卖快送·橙色速度",
    "contrast": 14.95,
-   "sizeKB": 24.0,
+   "sizeKB": 30.9,
    "ok": true,
    "bad": []
   },
@@ -531,7 +531,7 @@
    "archetype": "camp",
    "style": "星野露营·夜空绿",
    "contrast": 14.73,
-   "sizeKB": 24.1,
+   "sizeKB": 31.0,
    "ok": true,
    "bad": []
   },
@@ -540,7 +540,7 @@
    "archetype": "analytics",
    "style": "数据洞察·靛蓝图表",
    "contrast": 14.92,
-   "sizeKB": 25.4,
+   "sizeKB": 32.3,
    "ok": true,
    "bad": []
   },
@@ -549,7 +549,7 @@
    "archetype": "field",
    "style": "田野合作社·麦穗绿",
    "contrast": 12.39,
-   "sizeKB": 24.6,
+   "sizeKB": 31.4,
    "ok": true,
    "bad": []
   },
@@ -558,7 +558,7 @@
    "archetype": "ev",
    "style": "新能源体验·电光蓝",
    "contrast": 15.78,
-   "sizeKB": 24.5,
+   "sizeKB": 31.4,
    "ok": true,
    "bad": []
   },
@@ -567,7 +567,7 @@
    "archetype": "spicy",
    "style": "山城热辣·红椒橙",
    "contrast": 15.2,
-   "sizeKB": 24.4,
+   "sizeKB": 31.3,
    "ok": true,
    "bad": []
   },
@@ -576,7 +576,7 @@
    "archetype": "nursery",
    "style": "托育暖阳·圆润橙",
    "contrast": 12.78,
-   "sizeKB": 24.5,
+   "sizeKB": 31.4,
    "ok": true,
    "bad": []
   },
@@ -585,7 +585,7 @@
    "archetype": "blueprint-warm",
    "style": "工地蓝图·安全橙",
    "contrast": 14.07,
-   "sizeKB": 24.6,
+   "sizeKB": 31.5,
    "ok": true,
    "bad": []
   },
@@ -594,7 +594,7 @@
    "archetype": "office",
    "style": "联合办公·玻璃蓝",
    "contrast": 13.52,
-   "sizeKB": 24.6,
+   "sizeKB": 31.5,
    "ok": true,
    "bad": []
   },
@@ -603,7 +603,7 @@
    "archetype": "serene",
    "style": "康养宁静·松鹤绿",
    "contrast": 12.74,
-   "sizeKB": 24.6,
+   "sizeKB": 31.5,
    "ok": true,
    "bad": []
   },
@@ -612,7 +612,7 @@
    "archetype": "museum",
    "style": "博物馆·展厅黑金",
    "contrast": 15.06,
-   "sizeKB": 24.2,
+   "sizeKB": 31.1,
    "ok": true,
    "bad": []
   },
@@ -621,7 +621,7 @@
    "archetype": "fashion",
    "style": "时尚志·封面玫红",
    "contrast": 18.42,
-   "sizeKB": 24.1,
+   "sizeKB": 31.0,
    "ok": true,
    "bad": []
   },
@@ -630,7 +630,7 @@
    "archetype": "studio",
    "style": "游戏工作室·纸鸢橙",
    "contrast": 15.5,
-   "sizeKB": 24.3,
+   "sizeKB": 31.2,
    "ok": true,
    "bad": []
   },
@@ -639,7 +639,7 @@
    "archetype": "soft-home",
    "style": "软装自然·栖木棕",
    "contrast": 12.98,
-   "sizeKB": 24.0,
+   "sizeKB": 30.9,
    "ok": true,
    "bad": []
   },
@@ -648,7 +648,7 @@
    "archetype": "jobs",
    "style": "招聘平台·职通青",
    "contrast": 12.91,
-   "sizeKB": 24.6,
+   "sizeKB": 31.4,
    "ok": true,
    "bad": []
   },
@@ -657,7 +657,7 @@
    "archetype": "column",
    "style": "知识专栏·书卷棕",
    "contrast": 13.61,
-   "sizeKB": 24.1,
+   "sizeKB": 31.1,
    "ok": true,
    "bad": []
   },
@@ -666,7 +666,7 @@
    "archetype": "neighbor",
    "style": "邻里服务·暖橙卡",
    "contrast": 12.82,
-   "sizeKB": 24.7,
+   "sizeKB": 31.6,
    "ok": true,
    "bad": []
   },
@@ -675,7 +675,7 @@
    "archetype": "freight",
    "style": "货运专线·翼通黄",
    "contrast": 14.51,
-   "sizeKB": 25.0,
+   "sizeKB": 31.9,
    "ok": true,
    "bad": []
   },
@@ -684,7 +684,7 @@
    "archetype": "used",
    "style": "二手市集·闲置绿",
    "contrast": 13.1,
-   "sizeKB": 25.7,
+   "sizeKB": 32.6,
    "ok": true,
    "bad": []
   },
@@ -693,7 +693,7 @@
    "archetype": "artist",
    "style": "独立音乐人·晚晴紫",
    "contrast": 15.3,
-   "sizeKB": 23.8,
+   "sizeKB": 30.7,
    "ok": true,
    "bad": []
   },
@@ -702,7 +702,7 @@
    "archetype": "gallery",
    "style": "摄影图库·暗房金",
    "contrast": 15.58,
-   "sizeKB": 24.0,
+   "sizeKB": 30.9,
    "ok": true,
    "bad": []
   },
@@ -711,7 +711,7 @@
    "archetype": "podcast",
    "style": "播客声浪·深紫波",
    "contrast": 15.43,
-   "sizeKB": 24.2,
+   "sizeKB": 31.1,
    "ok": true,
    "bad": []
   },
@@ -720,7 +720,7 @@
    "archetype": "sports",
    "style": "体育俱乐部·锐驰绿",
    "contrast": 15.12,
-   "sizeKB": 24.5,
+   "sizeKB": 31.4,
    "ok": true,
    "bad": []
   },
@@ -729,7 +729,7 @@
    "archetype": "video",
    "style": "视频频道·幕间红",
    "contrast": 16.7,
-   "sizeKB": 24.2,
+   "sizeKB": 31.0,
    "ok": true,
    "bad": []
   },
@@ -738,7 +738,7 @@
    "archetype": "tier-ladder",
    "style": "七级阶梯·权限矩阵",
    "contrast": 14.3,
-   "sizeKB": 26.1,
+   "sizeKB": 33.0,
    "ok": true,
    "bad": []
   }

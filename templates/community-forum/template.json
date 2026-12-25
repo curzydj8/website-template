@@ -5,7 +5,7 @@
  "brand": "邻里圈",
  "tagline": "同城邻里，互帮互助",
  "description": "二手闲置、拼单团购与社区活动。",
- "version": "2.1.0",
+ "version": "2.2.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -36,7 +36,8 @@
   "wcag-focus",
   "print",
   "cookie-consent",
-  "form-honeypot"
+  "form-honeypot",
+  "auth-roles-7level"
  ],
  "compatibility": {
   "framework": "HTML/CSS/JS",
@@ -70,7 +71,7 @@
    "status": "included-spec",
    "detail": "REST API 规格见 templates/STACK.md",
    "api": "/api/items /api/inquiries /api/auth",
-   "auth": "PBKDF2+HttpOnly session+CSRF+RBAC",
+   "auth": "七级注册分级（guest→super_admin），后端逐接口校验",
    "business": "内容/订单/咨询处理与状态流转",
    "jobs": "定时备份、通知发送、数据导出"
   },
@@ -85,7 +86,7 @@
   "admin": {
    "status": "included-spec",
    "detail": "管理后台规格见 STACK.md",
-   "users": "账号/角色/权限",
+   "users": "用户列表/等级调整/停用/投稿审核队列",
    "content": "内容与页面编辑、版本回滚",
    "data": "统计看板/导出",
    "settings": "站点/主题/导航设置"
@@ -246,5 +247,26 @@
  },
  "download": "downloads/community-forum.zip",
  "thumbnail": "thumbs/community-forum.svg",
- "screenshot": "thumbs/community-forum.png"
+ "screenshot": "thumbs/community-forum.png",
+ "authRoles": {
+  "levels": [
+   "L0 guest 游客",
+   "L1 user 注册用户",
+   "L2 member 活跃会员",
+   "L3 contributor 贡献者",
+   "L4 editor 编辑",
+   "L5 admin 管理员",
+   "L6 super_admin 超级管理员"
+  ],
+  "adapted": {
+   "guest": "浏览公开帖子",
+   "user": "发帖、评论、收藏、关注",
+   "member": "内测板块与活动优先报名",
+   "contributor": "精华投稿、编辑自己的帖子",
+   "editor": "帖子审核、版务与评论管理"
+  },
+  "registerEntry": "#roles-register",
+  "backend": "POST /api/register · GET /api/roles · GET /api/me",
+  "paid": false
+ }
 }

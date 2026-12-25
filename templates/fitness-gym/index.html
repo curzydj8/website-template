@@ -81,7 +81,7 @@ body{font-family:'PingFang SC','Microsoft YaHei','Heiti SC',sans-serif}
 @media(prefers-reduced-motion:reduce){.dx-marquee{animation:none}}
 </style></head>
 <body><a class="skip" href="#main">跳到正文</a><div class="wrap"><nav aria-label="主导航"><div class="logo">力场健身<i>.</i></div>
-<div class="links"><a href="#about" data-i18n="nav.about">关于</a><a href="#items" data-i18n="nav.items">推荐</a><a href="#process" data-i18n="nav.process">流程</a><a href="#reviews" data-i18n="nav.reviews">评价</a><a href="#faq" data-i18n="nav.faq">问答</a><a href="#contact" data-i18n="nav.contact">联系</a><a href="../index.html" data-i18n="nav.lib">模板库</a><button class="toolbtn" id="themeBtn" aria-label="切换深色模式">深色</button> <button class="toolbtn" id="langBtn" aria-label="Switch language">EN</button></div></nav>
+<div class="links"><a href="#about" data-i18n="nav.about">关于</a><a href="#items" data-i18n="nav.items">推荐</a><a href="#process" data-i18n="nav.process">流程</a><a href="#reviews" data-i18n="nav.reviews">评价</a><a href="#faq" data-i18n="nav.faq">问答</a><a href="#contact" data-i18n="nav.contact">联系</a><a href="../index.html" data-i18n="nav.lib">模板库</a><button class="toolbtn" id="themeBtn" aria-label="切换深色模式">深色</button> <button class="toolbtn" id="langBtn" aria-label="Switch language">EN</button></div><a href="#roles">注册分级</a></nav>
 <main id="main"><div class="dx-banner" aria-hidden="true"><div class="dx-glyph">力</div><div><div class="dx-style">运动力量·斜切 · v2.1 原创设计</div><div class="dx-marquee">月卡灵活 · 私教课程 · 团课预约 · 运动力量·斜切 · 月卡灵活 · 私教课程 · 团课预约 · 运动力量·斜切</div></div></div><div class="hero"><span class="tag">行业服务站 › 健身美容 › 健身房</span><h1>练一次，算一次</h1><p>月卡灵活，私教与团课齐全。</p><a class="btn" href="#items" data-i18n="cta.start">立即开始</a> <a class="btn ghost" href="#contact" data-i18n="cta.contact">联系我们</a><div class="stats"><span>器械齐全</span><span>淋浴更衣</span><span>营业至 23:00</span></div></div>
 <section aria-label="核心服务"><h2><span data-i18n="sec.why" data-suffix="力场健身">为什么选择力场健身</span></h2><p class="sub">核心服务与能力</p><div class="grid"><div class="card"><h3>月卡灵活</h3><p class="meta">围绕「月卡灵活」提供完整服务：月卡灵活，私教与团课齐全。具体范围与标准在确认方案时逐项说明。</p></div><div class="card"><h3>私教课程</h3><p class="meta">「私教课程」是力场健身的核心能力之一，流程透明、进度可查，交付有明确验收标准。</p></div><div class="card"><h3>团课预约</h3><p class="meta">选择力场健身的团课预约，省去反复沟通：一次确认，全程跟进，结果可验证。</p></div></div></section>
 <section id="about" aria-label="关于我们"><h2 data-i18n="sec.about">关于我们</h2><p class="sub">力场健身 · 健身房</p>
@@ -100,7 +100,49 @@ body{font-family:'PingFang SC','Microsoft YaHei','Heiti SC',sans-serif}
 <label class="consent"><input type="checkbox" name="consent" required><span>我同意将联系方式用于回复本次咨询（隐私说明见页脚）。</span></label>
 <p class="formmsg" role="status" aria-live="polite"></p>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="btn" data-i18n="form.submit">提交</button></form></section><section aria-label="五层构成"><h2>五层构成（frontend）</h2><p class="sub">前端 / 后端 / 数据库 / 管理后台 / 部署运维 · 三端同步：桌面 &gt;1024 · 平板 641-1024 · 手机 ≤640 · 内容层级 8 级（基准 8 级）：L1 分类定位 / L2 页面结构 / L3 区块组件 / L4 组件变体 / L5 样式主题 / L6 交互状态 / L7 数据与接口 / L8 管理与运维</p><div class="grid"><div class="card"><h3>前端 Frontend</h3><p class="meta">included</p><p class="meta">本模板单文件页面（三端响应式）</p></div><div class="card"><h3>后端 Backend</h3><p class="meta">optional</p><p class="meta">可选：表单接口或 Headless CMS</p></div><div class="card"><h3>数据库 Database</h3><p class="meta">optional</p><p class="meta">可选：contents/inquiries/users（SQLite 起步）</p></div><div class="card"><h3>管理后台 Admin</h3><p class="meta">optional</p><p class="meta">可选：复用仓库后台 /admin</p></div><div class="card"><h3>部署运维 Deploy</h3><p class="meta">included-spec</p><p class="meta">任意静态托管直接部署</p></div></div></section><footer class="foot" aria-label="页脚">
+<button class="btn" data-i18n="form.submit">提交</button></form></section><!-- roles7:start -->
+<section id="roles" aria-label="注册分级与权限">
+<style>
+.r7grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.r7card{border:1px solid var(--ac);border-radius:12px;padding:14px;background:var(--bg)}
+.r7badge{display:inline-block;background:var(--ac2);color:var(--ink);border:1px solid var(--ac);border-radius:999px;padding:2px 10px;font-size:.82em;font-weight:700}
+.r7btn{margin-top:8px;cursor:pointer;background:var(--ac2);color:var(--ink);border:1px solid var(--ac);border-radius:8px;padding:6px 12px}
+.r7wrap{overflow-x:auto;margin:14px 0}
+.r7table{border-collapse:collapse;min-width:640px;width:100%}
+.r7table th,.r7table td{border:1px solid var(--ac);padding:8px;text-align:center}
+.r7table th[scope=row]{text-align:left}
+.r7form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.r7form label{display:flex;flex-direction:column;gap:4px}
+.r7form input{padding:9px 12px;border:1px solid var(--ac);border-radius:8px;background:var(--bg);color:var(--ink)}
+</style>
+<h2>注册分级与权限</h2>
+<p class="sub">力场健身（健身房）七级分级：游客 → 注册用户 → 活跃会员 → 贡献者 → 编辑 → 管理员 → 超级管理员。纯开源免费，荣誉与贡献驱动，不收费、无付费会员；积分自动升级，高权限人工授予。</p>
+<p>当前等级标识：<span class="r7badge" id="r7current">L0 游客（guest）</span>
+<a class="r7btn" href="#roles-register">注册</a> <a class="r7btn" href="#roles-register">登录</a></p>
+<div class="r7grid"><div class="r7card"><span class="r7badge">L0 · guest</span><h3>游客</h3><p class="meta">浏览公开内容</p><p class="meta">获得方式：未登录默认</p><button type="button" class="r7btn" data-role="L0 游客（guest）">以此等级预览</button></div><div class="r7card"><span class="r7badge">L1 · user</span><h3>注册用户</h3><p class="meta">收藏、评分、评论、改资料</p><p class="meta">获得方式：自助注册</p><button type="button" class="r7btn" data-role="L1 注册用户（user）">以此等级预览</button></div><div class="r7card"><span class="r7badge">L2 · member</span><h3>活跃会员</h3><p class="meta">内测内容与投稿资格</p><p class="meta">获得方式：积分 ≥ 100 自动升级</p><button type="button" class="r7btn" data-role="L2 活跃会员（member）">以此等级预览</button></div><div class="r7card"><span class="r7badge">L3 · contributor</span><h3>贡献者</h3><p class="meta">投稿、编辑自己的投稿</p><p class="meta">获得方式：投稿审核通过自动升级</p><button type="button" class="r7btn" data-role="L3 贡献者（contributor）">以此等级预览</button></div><div class="r7card"><span class="r7badge">L4 · editor</span><h3>编辑</h3><p class="meta">内容审核与发布管理</p><p class="meta">获得方式：管理员人工授予</p><button type="button" class="r7btn" data-role="L4 编辑（editor）">以此等级预览</button></div><div class="r7card"><span class="r7badge">L5 · admin</span><h3>管理员</h3><p class="meta">编辑全部权限 + 用户管理、内容删除</p><p class="meta">获得方式：仅超级管理员授予</p><button type="button" class="r7btn" data-role="L5 管理员（admin）">以此等级预览</button></div><div class="r7card"><span class="r7badge">L6 · super_admin</span><h3>超级管理员</h3><p class="meta">全部权限，含授予管理员/超级管理员</p><p class="meta">获得方式：仅超级管理员授予</p><button type="button" class="r7btn" data-role="L6 超级管理员（super_admin）">以此等级预览</button></div></div>
+<div class="r7wrap"><table class="r7table" aria-label="权限矩阵">
+<thead><tr><th scope="col">权限 \ 等级</th><th>L0<br>游客</th><th>L1<br>注册用户</th><th>L2<br>活跃会员</th><th>L3<br>贡献者</th><th>L4<br>编辑</th><th>L5<br>管理员</th><th>L6<br>超级管理员</th></tr></thead><tbody><tr><th scope="row">浏览公开内容</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">收藏、评分、评论、改资料</th><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">内测内容与投稿资格</th><td>—</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">投稿、编辑自己的投稿</th><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">内容审核与发布管理</th><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">用户管理、内容删除</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr><tr><th scope="row">授予管理员/超级管理员、系统级配置</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr></tbody></table></div>
+<p class="meta">升级路径：收藏 +2 分、首次评分 +5 分、投稿审核通过 +50 分；积分 ≥ 100 自动升活跃会员，投稿通过自动升贡献者；编辑及以上人工授予，管理员与超级管理员只能由超级管理员授予。停用账号立即失效并禁止登录，权限在后端逐接口校验，不靠前端隐藏按钮。</p>
+<form class="r7form" id="roles-register" aria-label="注册登录入口（演示）">
+<label>用户名<input name="r7user" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_-]+" autocomplete="username" placeholder="3-32 位字母/数字/下划线"></label>
+<label>密码<input name="r7pass" type="password" required minlength="8" autocomplete="new-password" placeholder="≥8 位，含字母和数字"></label>
+<button type="submit" class="r7btn">注册并登录（演示）</button>
+<span class="meta" id="r7msg" aria-live="polite">演示入口：只在本机校验并标记等级，不上传；正式接入仓库后端 POST /api/register 与 /api/roles。</span>
+</form>
+<script>
+(function(){
+var cur=document.getElementById('r7current'),msg=document.getElementById('r7msg');
+document.querySelectorAll('[data-role]').forEach(function(b){b.addEventListener('click',function(){cur.textContent=b.dataset.role;msg.textContent='已切换预览等级：'+b.dataset.role;});});
+document.getElementById('roles-register').addEventListener('submit',function(e){e.preventDefault();
+var u=this.r7user.value.trim(),p=this.r7pass.value;
+if(!/^[A-Za-z0-9_-]{3,32}$/.test(u)){msg.textContent='用户名需 3-32 位字母/数字/下划线/连字符。';return;}
+if(p.length<8||!/[A-Za-z]/.test(p)||!/[0-9]/.test(p)){msg.textContent='密码需 ≥8 位且含字母和数字。';return;}
+cur.textContent='L1 注册用户（user）· '+u;msg.textContent='演示注册成功，当前等级 L1 注册用户；正式环境由后端创建账号并下发会话。';});
+})();
+</script>
+</section>
+<!-- roles7:end -->
+<section aria-label="五层构成"><h2>五层构成（frontend）</h2><p class="sub">前端 / 后端 / 数据库 / 管理后台 / 部署运维 · 三端同步：桌面 &gt;1024 · 平板 641-1024 · 手机 ≤640 · 内容层级 8 级（基准 8 级）：L1 分类定位 / L2 页面结构 / L3 区块组件 / L4 组件变体 / L5 样式主题 / L6 交互状态 / L7 数据与接口 / L8 管理与运维</p><div class="grid"><div class="card"><h3>前端 Frontend</h3><p class="meta">included</p><p class="meta">本模板单文件页面（三端响应式）</p></div><div class="card"><h3>后端 Backend</h3><p class="meta">optional</p><p class="meta">可选：表单接口或 Headless CMS</p></div><div class="card"><h3>数据库 Database</h3><p class="meta">optional</p><p class="meta">可选：contents/inquiries/users（SQLite 起步）</p></div><div class="card"><h3>管理后台 Admin</h3><p class="meta">optional</p><p class="meta">可选：复用仓库后台 /admin</p></div><div class="card"><h3>部署运维 Deploy</h3><p class="meta">included-spec</p><p class="meta">任意静态托管直接部署</p></div></div></section><footer class="foot" aria-label="页脚">
 <div><div class="logo">力场健身<i>.</i></div><p>月卡灵活，私教与团课齐全。</p><p>练一次，算一次</p></div>
 <div><h3>快速导航</h3><a href="#about">关于我们</a><a href="#items">精选推荐</a><a href="#process">服务流程</a><a href="#reviews">客户评价</a><a href="#faq">常见问题</a></div>
 <div><h3>核心服务</h3><a href="#items">月卡灵活</a><a href="#items">私教课程</a><a href="#items">团课预约</a><a href="#contact">联系我们</a></div>
