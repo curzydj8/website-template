@@ -1,0 +1,54 @@
+{
+ "id": "tpl-edu-courses",
+ "slug": "edu-courses",
+ "name": "在线课程",
+ "brand": "青禾课堂",
+ "tagline": "把难的，讲简单",
+ "description": "编程、设计与职场技能的系统课程。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "教育",
+  "tertiary": "在线课程"
+ },
+ "style": "Bento Grid",
+ "layout": 5,
+ "accent": "#1d8a4e",
+ "tags": [
+  "教育",
+  "在线课程",
+  "行业服务站",
+  "系统课程",
+  "作业点评",
+  "结业证书"
+ ],
+ "features": [
+  "系统课程",
+  "作业点评",
+  "结业证书",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 93,
+  "qualityGrade": "A",
+  "complexity": "Medium"
+ },
+ "preview": "edu-courses/index.html",
+ "metaFile": "edu-courses/template.json",
+ "updatedAt": "2026-12-25"
+}
