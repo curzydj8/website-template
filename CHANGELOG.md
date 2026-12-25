@@ -13,5 +13,7 @@
 - `scripts/validate_templates.py` 逐模板验收（完整/清晰/专业）。
 - 三端同步：桌面/平板/手机断点适配，`templates/preview.html` 三端尺寸切换预览。
 - 五层组织与细分：前端/后端/数据库/管理后台/部署运维，元数据与 STACK.md 按细分标注。
+- 细分再下钻：完整多级分类树 TAXONOMY.md + catalog taxonomyTree/detail 最细粒度标注。
+- 内容层级：正常 8 级基准，复杂更多（后台 11/电商·SaaS 10），简单更少（工具 6/落地·作品集 7）。
 ### Fixed
 - 3 处生成文案乱码。
