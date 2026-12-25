@@ -1,438 +1,2898 @@
 {
- "count": 36,
+ "schemaVersion": "2.0",
+ "count": 51,
  "license": "MIT",
+ "taxonomy": {
+  "SaaS 官网": [
+   "SaaS"
+  ],
+  "个人作品集": [
+   "作品集"
+  ],
+  "博客资讯": [
+   "博客"
+  ],
+  "后台控制台": [
+   "后台"
+  ],
+  "工具状态页": [
+   "工具页"
+  ],
+  "政务门户": [
+   "政务"
+  ],
+  "文档帮助": [
+   "文档"
+  ],
+  "电商独立站": [
+   "电商"
+  ],
+  "社区门户": [
+   "社区"
+  ],
+  "营销官网": [
+   "企业站"
+  ],
+  "营销落地页": [
+   "落地页"
+  ],
+  "行业服务站": [
+   "健身美容",
+   "医疗",
+   "宠物",
+   "房产",
+   "教育",
+   "旅行酒店",
+   "法律金融",
+   "活动",
+   "非营利",
+   "餐厅"
+  ]
+ },
+ "synonyms": {
+  "价格": [
+   "定价",
+   "收费",
+   "套餐",
+   "pricing"
+  ],
+  "登录": [
+   "注册",
+   "账户",
+   "auth",
+   "login"
+  ],
+  "博客": [
+   "文章",
+   "资讯",
+   "blog"
+  ],
+  "电商": [
+   "商城",
+   "购物",
+   "shop",
+   "store"
+  ],
+  "后台": [
+   "控制台",
+   "dashboard",
+   "admin"
+  ],
+  "作品集": [
+   "简历",
+   "portfolio"
+  ],
+  "餐厅": [
+   "餐饮",
+   "咖啡",
+   "美食"
+  ],
+  "医疗": [
+   "诊所",
+   "牙科",
+   "健康"
+  ],
+  "教育": [
+   "课程",
+   "学校",
+   "培训"
+  ],
+  "房产": [
+   "租房",
+   "买房",
+   "公寓"
+  ],
+  "活动": [
+   "会议",
+   "婚礼",
+   "峰会"
+  ],
+  "宠物": [
+   "猫",
+   "狗",
+   "动物"
+  ],
+  "法律": [
+   "律所",
+   "律师"
+  ],
+  "金融": [
+   "理财",
+   "财务",
+   "web3"
+  ],
+  "工具": [
+   "404",
+   "状态",
+   "即将上线"
+  ],
+  "政务": [
+   "政府",
+   "办事"
+  ],
+  "社区": [
+   "论坛",
+   "邻里"
+  ],
+  "新闻": [
+   "门户",
+   "资讯"
+  ]
+ },
  "templates": [
   {
+   "id": "tpl-corp-consulting",
    "slug": "corp-consulting",
-   "category": "企业站",
    "name": "咨询企业",
    "brand": "衡策咨询",
    "tagline": "把复杂问题，拆成可执行的下一步",
    "description": "为成长型企业提供战略、运营与数字化咨询，陪跑到结果落地。",
-   "accent": "#b3541e",
-   "preview": "corp-consulting/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "营销官网",
+    "secondary": "企业站",
+    "tertiary": "咨询企业"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#b3541e",
+   "tags": [
+    "企业站",
+    "咨询企业",
+    "营销官网",
+    "战略诊断",
+    "运营陪跑",
+    "数字化落地"
+   ],
+   "features": [
+    "战略诊断",
+    "运营陪跑",
+    "数字化落地",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "corp-consulting/index.html",
+   "metaFile": "corp-consulting/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-corp-manufacturing",
    "slug": "corp-manufacturing",
-   "category": "企业站",
    "name": "制造企业",
    "brand": "澄屿制造",
    "tagline": "精密制造，交付确定性",
    "description": "专注精密零部件与整机装配，服务新能源、医疗与工业自动化客户。",
-   "accent": "#0f6f8f",
-   "preview": "corp-manufacturing/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "营销官网",
+    "secondary": "企业站",
+    "tertiary": "制造企业"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#0f6f8f",
+   "tags": [
+    "企业站",
+    "制造企业",
+    "营销官网",
+    "精密加工",
+    "整机装配",
+    "质量追溯"
+   ],
+   "features": [
+    "精密加工",
+    "整机装配",
+    "质量追溯",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "corp-manufacturing/index.html",
+   "metaFile": "corp-manufacturing/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-blog-personal",
    "slug": "blog-personal",
-   "category": "博客",
    "name": "个人博客",
    "brand": "慢读手记",
    "tagline": "慢慢读，认真写",
    "description": "记录技术、阅读与日常观察的个人博客，每周更新两篇。",
-   "accent": "#8a5a2b",
-   "preview": "blog-personal/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "博客资讯",
+    "secondary": "博客",
+    "tertiary": "个人博客"
+   },
+   "style": "杂志 Editorial",
+   "layout": 4,
+   "accent": "#8a5a2b",
+   "tags": [
+    "博客",
+    "个人博客",
+    "博客资讯",
+    "专栏文章",
+    "阅读清单",
+    "周刊订阅"
+   ],
+   "features": [
+    "专栏文章",
+    "阅读清单",
+    "周刊订阅",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "blog-personal/index.html",
+   "metaFile": "blog-personal/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-blog-magazine",
    "slug": "blog-magazine",
-   "category": "博客",
    "name": "杂志资讯",
    "brand": "棱镜周刊",
    "tagline": "一周大事，一次看清",
    "description": "科技、商业与文化的深度报道与数据图解。",
-   "accent": "#c8102e",
-   "preview": "blog-magazine/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "博客资讯",
+    "secondary": "博客",
+    "tertiary": "杂志资讯"
+   },
+   "style": "杂志 Editorial",
+   "layout": 4,
+   "accent": "#c8102e",
+   "tags": [
+    "博客",
+    "杂志资讯",
+    "博客资讯",
+    "深度报道",
+    "数据图解",
+    "专题策划"
+   ],
+   "features": [
+    "深度报道",
+    "数据图解",
+    "专题策划",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "blog-magazine/index.html",
+   "metaFile": "blog-magazine/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-shop-fashion",
    "slug": "shop-fashion",
-   "category": "电商",
    "name": "时尚电商",
    "brand": "集盒选物",
    "tagline": "日常之物，认真挑选",
    "description": "小批量设计师服饰与生活用品，每周上新。",
-   "accent": "#a03d2d",
-   "preview": "shop-fashion/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "电商独立站",
+    "secondary": "电商",
+    "tertiary": "时尚电商"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#a03d2d",
+   "tags": [
+    "电商",
+    "时尚电商",
+    "电商独立站",
+    "每周上新",
+    "会员价",
+    "七天退换"
+   ],
+   "features": [
+    "每周上新",
+    "会员价",
+    "七天退换",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "shop-fashion/index.html",
+   "metaFile": "shop-fashion/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-shop-grocery",
    "slug": "shop-grocery",
-   "category": "电商",
    "name": "生鲜电商",
    "brand": "青禾市集",
    "tagline": "今早摘的，今晚到家",
    "description": "同城生鲜直达，产地直采，坏果包赔。",
-   "accent": "#4d7c0f",
-   "preview": "shop-grocery/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "电商独立站",
+    "secondary": "电商",
+    "tertiary": "生鲜电商"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#4d7c0f",
+   "tags": [
+    "电商",
+    "生鲜电商",
+    "电商独立站",
+    "同城半日达",
+    "产地直采",
+    "坏果包赔"
+   ],
+   "features": [
+    "同城半日达",
+    "产地直采",
+    "坏果包赔",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "shop-grocery/index.html",
+   "metaFile": "shop-grocery/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-portfolio-designer",
    "slug": "portfolio-designer",
-   "category": "作品集",
    "name": "设计师作品集",
    "brand": "方圆工作室",
    "tagline": "品牌与界面，一次做对",
    "description": "独立设计工作室，专注品牌识别与数字产品界面。",
-   "accent": "#d8ff3e",
-   "preview": "portfolio-designer/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "个人作品集",
+    "secondary": "作品集",
+    "tertiary": "设计师作品集"
+   },
+   "style": "深色 Dark",
+   "layout": 2,
+   "accent": "#d8ff3e",
+   "tags": [
+    "作品集",
+    "设计师作品集",
+    "个人作品集",
+    "品牌识别",
+    "界面设计",
+    "设计系统"
+   ],
+   "features": [
+    "品牌识别",
+    "界面设计",
+    "设计系统",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "portfolio-designer/index.html",
+   "metaFile": "portfolio-designer/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-portfolio-photographer",
    "slug": "portfolio-photographer",
-   "category": "作品集",
    "name": "摄影作品集",
    "brand": "光影集",
    "tagline": "用光，留住瞬间",
    "description": "人像、婚礼与商业摄影，档期开放预约。",
-   "accent": "#c9a227",
-   "preview": "portfolio-photographer/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "个人作品集",
+    "secondary": "作品集",
+    "tertiary": "摄影作品集"
+   },
+   "style": "深色 Dark",
+   "layout": 2,
+   "accent": "#c9a227",
+   "tags": [
+    "作品集",
+    "摄影作品集",
+    "个人作品集",
+    "人像写真",
+    "婚礼跟拍",
+    "商业拍摄"
+   ],
+   "features": [
+    "人像写真",
+    "婚礼跟拍",
+    "商业拍摄",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "portfolio-photographer/index.html",
+   "metaFile": "portfolio-photographer/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-landing-saas",
    "slug": "landing-saas",
-   "category": "落地页",
    "name": "SaaS 落地页",
    "brand": "云启 Cloudrise",
    "tagline": "团队协作，快人一步",
    "description": "任务、文档与会议纪要在一个工作台，免费开始。",
-   "accent": "#2563eb",
-   "preview": "landing-saas/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "营销落地页",
+    "secondary": "落地页",
+    "tertiary": "SaaS 落地页"
+   },
+   "style": "居中 Center",
+   "layout": 1,
+   "accent": "#2563eb",
+   "tags": [
+    "落地页",
+    "SaaS 落地页",
+    "营销落地页",
+    "任务看板",
+    "文档协作",
+    "AI 纪要"
+   ],
+   "features": [
+    "任务看板",
+    "文档协作",
+    "AI 纪要",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "landing-saas/index.html",
+   "metaFile": "landing-saas/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-landing-app",
    "slug": "landing-app",
-   "category": "落地页",
    "name": "App 落地页",
    "brand": "步履",
    "tagline": "每天走一万步，奖励自己",
    "description": "步数挑战与好友排行，把运动变成游戏。",
-   "accent": "#ea580c",
-   "preview": "landing-app/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "营销落地页",
+    "secondary": "落地页",
+    "tertiary": "App 落地页"
+   },
+   "style": "居中 Center",
+   "layout": 1,
+   "accent": "#ea580c",
+   "tags": [
+    "落地页",
+    "App 落地页",
+    "营销落地页",
+    "步数挑战",
+    "好友排行",
+    "徽章收集"
+   ],
+   "features": [
+    "步数挑战",
+    "好友排行",
+    "徽章收集",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "landing-app/index.html",
+   "metaFile": "landing-app/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-admin-analytics",
    "slug": "admin-analytics",
-   "category": "后台",
    "name": "数据后台",
    "brand": "数衡控制台",
    "tagline": "业务数据，一屏看清",
    "description": "销售、用户与库存的实时指标与异常提醒。",
-   "accent": "#4f46e5",
-   "preview": "admin-analytics/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "后台控制台",
+    "secondary": "后台",
+    "tertiary": "数据后台"
+   },
+   "style": "侧边栏 Sidebar",
+   "layout": 3,
+   "accent": "#4f46e5",
+   "tags": [
+    "后台",
+    "数据后台",
+    "后台控制台",
+    "实时指标",
+    "异常提醒",
+    "报表导出"
+   ],
+   "features": [
+    "实时指标",
+    "异常提醒",
+    "报表导出",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "admin-analytics/index.html",
+   "metaFile": "admin-analytics/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-admin-crm",
    "slug": "admin-crm",
-   "category": "后台",
    "name": "CRM 后台",
    "brand": "客达 CRM",
    "tagline": "客户跟进，不再漏单",
    "description": "线索、商机与回访提醒的一体化客户管理。",
-   "accent": "#3f7d2c",
-   "preview": "admin-crm/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "后台控制台",
+    "secondary": "后台",
+    "tertiary": "CRM 后台"
+   },
+   "style": "侧边栏 Sidebar",
+   "layout": 3,
+   "accent": "#3f7d2c",
+   "tags": [
+    "后台",
+    "CRM 后台",
+    "后台控制台",
+    "线索管理",
+    "商机阶段",
+    "回访提醒"
+   ],
+   "features": [
+    "线索管理",
+    "商机阶段",
+    "回访提醒",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "admin-crm/index.html",
+   "metaFile": "admin-crm/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-docs-dev",
    "slug": "docs-dev",
-   "category": "文档",
    "name": "开发文档",
    "brand": "DevDocs 示例",
    "tagline": "五分钟接入，稳定上线",
    "description": "API 参考、快速开始与最佳实践文档站。",
-   "accent": "#0e7490",
-   "preview": "docs-dev/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "文档帮助",
+    "secondary": "文档",
+    "tertiary": "开发文档"
+   },
+   "style": "侧边栏 Sidebar",
+   "layout": 3,
+   "accent": "#0e7490",
+   "tags": [
+    "文档",
+    "开发文档",
+    "文档帮助",
+    "快速开始",
+    "API 参考",
+    "更新日志"
+   ],
+   "features": [
+    "快速开始",
+    "API 参考",
+    "更新日志",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "docs-dev/index.html",
+   "metaFile": "docs-dev/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-docs-help",
    "slug": "docs-help",
-   "category": "文档",
    "name": "帮助中心",
    "brand": "帮助中心",
    "tagline": "问题答案，先搜这里",
    "description": "账户、订单与售后的自助服务中心。",
-   "accent": "#0369a1",
-   "preview": "docs-help/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "文档帮助",
+    "secondary": "文档",
+    "tertiary": "帮助中心"
+   },
+   "style": "居中 Center",
+   "layout": 1,
+   "accent": "#0369a1",
+   "tags": [
+    "文档",
+    "帮助中心",
+    "文档帮助",
+    "自助查询",
+    "工单提交",
+    "服务状态"
+   ],
+   "features": [
+    "自助查询",
+    "工单提交",
+    "服务状态",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "docs-help/index.html",
+   "metaFile": "docs-help/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-restaurant-bistro",
    "slug": "restaurant-bistro",
-   "category": "餐厅",
    "name": "社区餐厅",
    "brand": "江南小馆",
    "tagline": "家常味道，认真做菜",
    "description": "社区小馆，每日鲜市，当季菜单。",
-   "accent": "#b45309",
-   "preview": "restaurant-bistro/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "餐厅",
+    "tertiary": "社区餐厅"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#b45309",
+   "tags": [
+    "餐厅",
+    "社区餐厅",
+    "行业服务站",
+    "在线订座",
+    "当季菜单",
+    "包间预订"
+   ],
+   "features": [
+    "在线订座",
+    "当季菜单",
+    "包间预订",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "restaurant-bistro/index.html",
+   "metaFile": "restaurant-bistro/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-restaurant-cafe",
    "slug": "restaurant-cafe",
-   "category": "餐厅",
    "name": "咖啡馆",
    "brand": "山外咖啡",
    "tagline": "一杯好咖啡，半日慢时光",
    "description": "自家烘焙豆，手冲与意式，宠物友好。",
-   "accent": "#7c4a21",
-   "preview": "restaurant-cafe/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "餐厅",
+    "tertiary": "咖啡馆"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#7c4a21",
+   "tags": [
+    "餐厅",
+    "咖啡馆",
+    "行业服务站",
+    "自家烘焙",
+    "手冲吧台",
+    "豆子订阅"
+   ],
+   "features": [
+    "自家烘焙",
+    "手冲吧台",
+    "豆子订阅",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "restaurant-cafe/index.html",
+   "metaFile": "restaurant-cafe/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-edu-courses",
    "slug": "edu-courses",
-   "category": "教育",
    "name": "在线课程",
    "brand": "青禾课堂",
    "tagline": "把难的，讲简单",
    "description": "编程、设计与职场技能的系统课程。",
-   "accent": "#1d8a4e",
-   "preview": "edu-courses/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "教育",
+    "tertiary": "在线课程"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#1d8a4e",
+   "tags": [
+    "教育",
+    "在线课程",
+    "行业服务站",
+    "系统课程",
+    "作业点评",
+    "结业证书"
+   ],
+   "features": [
+    "系统课程",
+    "作业点评",
+    "结业证书",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "edu-courses/index.html",
+   "metaFile": "edu-courses/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-edu-school",
    "slug": "edu-school",
-   "category": "教育",
    "name": "学校官网",
    "brand": "明德学校",
    "tagline": "明德至善，知行合一",
    "description": "十二年一贯制学校，招生进行中。",
-   "accent": "#1e40af",
-   "preview": "edu-school/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "教育",
+    "tertiary": "学校官网"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#1e40af",
+   "tags": [
+    "教育",
+    "学校官网",
+    "行业服务站",
+    "招生信息",
+    "校园生活",
+    "师资介绍"
+   ],
+   "features": [
+    "招生信息",
+    "校园生活",
+    "师资介绍",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "edu-school/index.html",
+   "metaFile": "edu-school/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-medical-clinic",
    "slug": "medical-clinic",
-   "category": "医疗",
    "name": "诊所",
    "brand": "白塔诊所",
    "tagline": "小病不出社区",
    "description": "全科、儿科与慢病管理，预约就诊。",
-   "accent": "#0f766e",
-   "preview": "medical-clinic/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "医疗",
+    "tertiary": "诊所"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#0f766e",
+   "tags": [
+    "医疗",
+    "诊所",
+    "行业服务站",
+    "在线预约",
+    "慢病管理",
+    "体检套餐"
+   ],
+   "features": [
+    "在线预约",
+    "慢病管理",
+    "体检套餐",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "medical-clinic/index.html",
+   "metaFile": "medical-clinic/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-medical-dental",
    "slug": "medical-dental",
-   "category": "医疗",
    "name": "牙科",
    "brand": "皓齿口腔",
    "tagline": "让笑容更自信",
    "description": "种植、正畸与美学修复，数字化诊疗。",
-   "accent": "#0284c7",
-   "preview": "medical-dental/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "医疗",
+    "tertiary": "牙科"
+   },
+   "style": "居中 Center",
+   "layout": 1,
+   "accent": "#0284c7",
+   "tags": [
+    "医疗",
+    "牙科",
+    "行业服务站",
+    "种植牙",
+    "隐形正畸",
+    "美学修复"
+   ],
+   "features": [
+    "种植牙",
+    "隐形正畸",
+    "美学修复",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "medical-dental/index.html",
+   "metaFile": "medical-dental/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-estate-agency",
    "slug": "estate-agency",
-   "category": "房产",
    "name": "房产中介",
    "brand": "安屿地产",
    "tagline": "找房，先看清再决定",
    "description": "真房源、实拍图与成交价透明查询。",
-   "accent": "#96660f",
-   "preview": "estate-agency/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "房产",
+    "tertiary": "房产中介"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#96660f",
+   "tags": [
+    "房产",
+    "房产中介",
+    "行业服务站",
+    "真房源核验",
+    "成交价查询",
+    "带看预约"
+   ],
+   "features": [
+    "真房源核验",
+    "成交价查询",
+    "带看预约",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "estate-agency/index.html",
+   "metaFile": "estate-agency/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-estate-rental",
    "slug": "estate-rental",
-   "category": "房产",
    "name": "长租公寓",
    "brand": "栖迟公寓",
    "tagline": "拎包入住，长住优惠",
    "description": "青年长租公寓，月付押一，管家服务。",
-   "accent": "#6d28d9",
-   "preview": "estate-rental/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "房产",
+    "tertiary": "长租公寓"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#6d28d9",
+   "tags": [
+    "房产",
+    "长租公寓",
+    "行业服务站",
+    "月付押一",
+    "管家服务",
+    "公共空间"
+   ],
+   "features": [
+    "月付押一",
+    "管家服务",
+    "公共空间",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "estate-rental/index.html",
+   "metaFile": "estate-rental/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-event-conference",
    "slug": "event-conference",
-   "category": "活动",
    "name": "会议活动",
    "brand": "未来峰会 2027",
    "tagline": "与行业同行，面对面",
    "description": "两天议程、40 位讲者与展区交流。",
-   "accent": "#7c6cff",
-   "preview": "event-conference/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "活动",
+    "tertiary": "会议活动"
+   },
+   "style": "深色 Dark",
+   "layout": 2,
+   "accent": "#7c6cff",
+   "tags": [
+    "活动",
+    "会议活动",
+    "行业服务站",
+    "议程日程",
+    "讲者阵容",
+    "早鸟票"
+   ],
+   "features": [
+    "议程日程",
+    "讲者阵容",
+    "早鸟票",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "event-conference/index.html",
+   "metaFile": "event-conference/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-event-wedding",
    "slug": "event-wedding",
-   "category": "活动",
    "name": "婚庆活动",
    "brand": "拾光婚礼",
    "tagline": "把日子，过成纪念",
    "description": "婚礼策划、摄影与场地一站式服务。",
-   "accent": "#be5a6b",
-   "preview": "event-wedding/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "活动",
+    "tertiary": "婚庆活动"
+   },
+   "style": "杂志 Editorial",
+   "layout": 4,
+   "accent": "#be5a6b",
+   "tags": [
+    "活动",
+    "婚庆活动",
+    "行业服务站",
+    "婚礼策划",
+    "摄影摄像",
+    "场地推荐"
+   ],
+   "features": [
+    "婚礼策划",
+    "摄影摄像",
+    "场地推荐",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "event-wedding/index.html",
+   "metaFile": "event-wedding/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-saas-ai",
    "slug": "saas-ai",
-   "category": "SaaS",
    "name": "AI 产品",
    "brand": "智答 AI",
    "tagline": "客服答得快，客户更满意",
    "description": "接入知识库的智能客服，准确率可查。",
-   "accent": "#38bdf8",
-   "preview": "saas-ai/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "SaaS 官网",
+    "secondary": "SaaS",
+    "tertiary": "AI 产品"
+   },
+   "style": "深色 Dark",
+   "layout": 2,
+   "accent": "#38bdf8",
+   "tags": [
+    "SaaS",
+    "AI 产品",
+    "SaaS 官网",
+    "知识库接入",
+    "准确率报表",
+    "人工转接"
+   ],
+   "features": [
+    "知识库接入",
+    "准确率报表",
+    "人工转接",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "saas-ai/index.html",
+   "metaFile": "saas-ai/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-saas-finance",
    "slug": "saas-finance",
-   "category": "SaaS",
    "name": "财务 SaaS",
    "brand": "账清云",
    "tagline": "小微企业的账，一目了然",
    "description": "记账、开票与报表自动生成。",
-   "accent": "#15803d",
-   "preview": "saas-finance/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "SaaS 官网",
+    "secondary": "SaaS",
+    "tertiary": "财务 SaaS"
+   },
+   "style": "居中 Center",
+   "layout": 1,
+   "accent": "#15803d",
+   "tags": [
+    "SaaS",
+    "财务 SaaS",
+    "SaaS 官网",
+    "自动记账",
+    "电子开票",
+    "税务提醒"
+   ],
+   "features": [
+    "自动记账",
+    "电子开票",
+    "税务提醒",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "saas-finance/index.html",
+   "metaFile": "saas-finance/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-travel-hotel",
    "slug": "travel-hotel",
-   "category": "旅行酒店",
    "name": "民宿酒店",
    "brand": "山外民宿",
    "tagline": "住进山里，睡个好觉",
    "description": "山间民宿，温泉、徒步与在地早餐。",
-   "accent": "#5b7553",
-   "preview": "travel-hotel/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "旅行酒店",
+    "tertiary": "民宿酒店"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#5b7553",
+   "tags": [
+    "旅行酒店",
+    "民宿酒店",
+    "行业服务站",
+    "在线订房",
+    "温泉泡池",
+    "徒步向导"
+   ],
+   "features": [
+    "在线订房",
+    "温泉泡池",
+    "徒步向导",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "travel-hotel/index.html",
+   "metaFile": "travel-hotel/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-travel-agency",
    "slug": "travel-agency",
-   "category": "旅行酒店",
    "name": "旅行社",
    "brand": "远行假期",
    "tagline": "路线有人替你踩过",
    "description": "小团定制与自由行打包服务。",
-   "accent": "#0369a1",
-   "preview": "travel-agency/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "旅行酒店",
+    "tertiary": "旅行社"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#0369a1",
+   "tags": [
+    "旅行酒店",
+    "旅行社",
+    "行业服务站",
+    "小团定制",
+    "自由行打包",
+    "签证代办"
+   ],
+   "features": [
+    "小团定制",
+    "自由行打包",
+    "签证代办",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "travel-agency/index.html",
+   "metaFile": "travel-agency/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-fitness-gym",
    "slug": "fitness-gym",
-   "category": "健身美容",
    "name": "健身房",
    "brand": "力场健身",
    "tagline": "练一次，算一次",
    "description": "月卡灵活，私教与团课齐全。",
-   "accent": "#84cc16",
-   "preview": "fitness-gym/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "健身美容",
+    "tertiary": "健身房"
+   },
+   "style": "深色 Dark",
+   "layout": 2,
+   "accent": "#84cc16",
+   "tags": [
+    "健身美容",
+    "健身房",
+    "行业服务站",
+    "月卡灵活",
+    "私教课程",
+    "团课预约"
+   ],
+   "features": [
+    "月卡灵活",
+    "私教课程",
+    "团课预约",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "fitness-gym/index.html",
+   "metaFile": "fitness-gym/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-beauty-salon",
    "slug": "beauty-salon",
-   "category": "健身美容",
    "name": "美容沙龙",
    "brand": "花间集",
    "tagline": "把状态，养回来",
    "description": "皮肤管理、美甲与造型预约。",
-   "accent": "#c2417a",
-   "preview": "beauty-salon/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "健身美容",
+    "tertiary": "美容沙龙"
+   },
+   "style": "杂志 Editorial",
+   "layout": 4,
+   "accent": "#c2417a",
+   "tags": [
+    "健身美容",
+    "美容沙龙",
+    "行业服务站",
+    "皮肤管理",
+    "美甲造型",
+    "会员储值"
+   ],
+   "features": [
+    "皮肤管理",
+    "美甲造型",
+    "会员储值",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "beauty-salon/index.html",
+   "metaFile": "beauty-salon/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-pet-service",
    "slug": "pet-service",
-   "category": "宠物",
    "name": "宠物服务",
    "brand": "毛球生活馆",
    "tagline": "毛孩子的第二个家",
    "description": "洗护、寄养与宠物用品一站式。",
-   "accent": "#d97706",
-   "preview": "pet-service/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "宠物",
+    "tertiary": "宠物服务"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#d97706",
+   "tags": [
+    "宠物",
+    "宠物服务",
+    "行业服务站",
+    "洗护美容",
+    "寄养托管",
+    "用品商城"
+   ],
+   "features": [
+    "洗护美容",
+    "寄养托管",
+    "用品商城",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "pet-service/index.html",
+   "metaFile": "pet-service/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-nonprofit-charity",
    "slug": "nonprofit-charity",
-   "category": "非营利",
    "name": "公益慈善",
    "brand": "微光基金会",
    "tagline": "每一份善意，都有回音",
    "description": "助学与乡村图书项目，财务公开。",
-   "accent": "#b7791f",
-   "preview": "nonprofit-charity/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "非营利",
+    "tertiary": "公益慈善"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#b7791f",
+   "tags": [
+    "非营利",
+    "公益慈善",
+    "行业服务站",
+    "项目进展",
+    "财务公开",
+    "志愿者招募"
+   ],
+   "features": [
+    "项目进展",
+    "财务公开",
+    "志愿者招募",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "nonprofit-charity/index.html",
+   "metaFile": "nonprofit-charity/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-pet-clinic",
    "slug": "pet-clinic",
-   "category": "宠物",
    "name": "宠物医院",
    "brand": "安宠动物医院",
    "tagline": "毛孩子的健康管家",
    "description": "疫苗、绝育与内科诊疗，24 小时急诊。",
-   "accent": "#2e7d5b",
-   "preview": "pet-clinic/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "宠物",
+    "tertiary": "宠物医院"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#2e7d5b",
+   "tags": [
+    "宠物",
+    "宠物医院",
+    "行业服务站",
+    "疫苗免疫",
+    "绝育手术",
+    "24 小时急诊"
+   ],
+   "features": [
+    "疫苗免疫",
+    "绝育手术",
+    "24 小时急诊",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "pet-clinic/index.html",
+   "metaFile": "pet-clinic/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-nonprofit-volunteer",
    "slug": "nonprofit-volunteer",
-   "category": "非营利",
    "name": "志愿者组织",
    "brand": "城市守护者",
    "tagline": "周末两小时，改变一点点",
    "description": "社区服务、环保行动与支教志愿者招募。",
-   "accent": "#c07a12",
-   "preview": "nonprofit-volunteer/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "非营利",
+    "tertiary": "志愿者组织"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#c07a12",
+   "tags": [
+    "非营利",
+    "志愿者组织",
+    "行业服务站",
+    "志愿活动",
+    "培训认证",
+    "时长记录"
+   ],
+   "features": [
+    "志愿活动",
+    "培训认证",
+    "时长记录",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "nonprofit-volunteer/index.html",
+   "metaFile": "nonprofit-volunteer/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-legal-lawfirm",
    "slug": "legal-lawfirm",
-   "category": "法律金融",
    "name": "律所",
    "brand": "正衡律师事务所",
    "tagline": "专业的事，交给专业的人",
    "description": "公司、劳动与婚姻家事法律服务。",
-   "accent": "#334155",
-   "preview": "legal-lawfirm/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "法律金融",
+    "tertiary": "律所"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#334155",
+   "tags": [
+    "法律金融",
+    "律所",
+    "行业服务站",
+    "在线咨询",
+    "案件评估",
+    "企业顾问"
+   ],
+   "features": [
+    "在线咨询",
+    "案件评估",
+    "企业顾问",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "legal-lawfirm/index.html",
+   "metaFile": "legal-lawfirm/template.json",
+   "updatedAt": "2026-12-25"
   },
   {
+   "id": "tpl-finance-advisor",
    "slug": "finance-advisor",
-   "category": "法律金融",
    "name": "理财顾问",
    "brand": "稳进财富",
    "tagline": "先保本，再增值",
    "description": "家庭资产配置与保险规划咨询。",
-   "accent": "#0f766e",
-   "preview": "finance-advisor/index.html",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
    "license": "MIT",
-   "original": true
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "法律金融",
+    "tertiary": "理财顾问"
+   },
+   "style": "居中 Center",
+   "layout": 1,
+   "accent": "#0f766e",
+   "tags": [
+    "法律金融",
+    "理财顾问",
+    "行业服务站",
+    "资产配置",
+    "保险规划",
+    "退休规划"
+   ],
+   "features": [
+    "资产配置",
+    "保险规划",
+    "退休规划",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "finance-advisor/index.html",
+   "metaFile": "finance-advisor/template.json",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "tpl-utility-coming-soon",
+   "slug": "utility-coming-soon",
+   "name": "即将上线",
+   "brand": "星尘工坊",
+   "tagline": "新产品，正在路上",
+   "description": "留下邮箱，上线第一时间通知你。",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "工具状态页",
+    "secondary": "工具页",
+    "tertiary": "即将上线"
+   },
+   "style": "居中 Center",
+   "layout": 1,
+   "accent": "#7c3aed",
+   "tags": [
+    "工具页",
+    "即将上线",
+    "工具状态页",
+    "上线通知",
+    "进度展示",
+    "种子用户"
+   ],
+   "features": [
+    "上线通知",
+    "进度展示",
+    "种子用户",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "utility-coming-soon/index.html",
+   "metaFile": "utility-coming-soon/template.json",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "tpl-utility-404",
+   "slug": "utility-404",
+   "name": "404 错误页",
+   "brand": "迷路站",
+   "tagline": "这一页，走丢了",
+   "description": "链接可能已失效，回到首页或搜索你想找的内容。",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "工具状态页",
+    "secondary": "工具页",
+    "tertiary": "404 错误页"
+   },
+   "style": "居中 Center",
+   "layout": 1,
+   "accent": "#ea580c",
+   "tags": [
+    "工具页",
+    "404 错误页",
+    "工具状态页",
+    "返回首页",
+    "站内搜索",
+    "热门推荐"
+   ],
+   "features": [
+    "返回首页",
+    "站内搜索",
+    "热门推荐",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "utility-404/index.html",
+   "metaFile": "utility-404/template.json",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "tpl-auth-login",
+   "slug": "auth-login",
+   "name": "登录注册",
+   "brand": "云启账户",
+   "tagline": "欢迎回来",
+   "description": "登录后继续你的工作，支持邮箱与手机号。",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "工具状态页",
+    "secondary": "工具页",
+    "tertiary": "登录注册"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#2563eb",
+   "tags": [
+    "工具页",
+    "登录注册",
+    "工具状态页",
+    "邮箱登录",
+    "手机号验证码",
+    "第三方登录"
+   ],
+   "features": [
+    "邮箱登录",
+    "手机号验证码",
+    "第三方登录",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "auth-login/index.html",
+   "metaFile": "auth-login/template.json",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "tpl-auth-modal",
+   "slug": "auth-modal",
+   "name": "登录弹窗",
+   "brand": "浮层账户",
+   "tagline": "一分钟完成注册",
+   "description": "不离开当前页面，弹窗内完成登录注册。",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "工具状态页",
+    "secondary": "工具页",
+    "tertiary": "登录弹窗"
+   },
+   "style": "居中 Center",
+   "layout": 1,
+   "accent": "#db2777",
+   "tags": [
+    "工具页",
+    "登录弹窗",
+    "工具状态页",
+    "弹窗登录",
+    "注册切换",
+    "验证码"
+   ],
+   "features": [
+    "弹窗登录",
+    "注册切换",
+    "验证码",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "auth-modal/index.html",
+   "metaFile": "auth-modal/template.json",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "tpl-saas-status",
+   "slug": "saas-status",
+   "name": "服务状态页",
+   "brand": "云启状态",
+   "tagline": "服务运行状态，一目了然",
+   "description": "实时可用率、故障公告与维护计划。",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "工具状态页",
+    "secondary": "工具页",
+    "tertiary": "服务状态页"
+   },
+   "style": "侧边栏 Sidebar",
+   "layout": 3,
+   "accent": "#0f766e",
+   "tags": [
+    "工具页",
+    "服务状态页",
+    "工具状态页",
+    "可用率",
+    "故障公告",
+    "维护计划"
+   ],
+   "features": [
+    "可用率",
+    "故障公告",
+    "维护计划",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "saas-status/index.html",
+   "metaFile": "saas-status/template.json",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "tpl-landing-waitlist",
+   "slug": "landing-waitlist",
+   "name": "等待名单",
+   "brand": "回声 Echo",
+   "tagline": "把会议，变成可搜索的记忆",
+   "description": "加入等待名单，首批开放时优先邀请。",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "营销落地页",
+    "secondary": "落地页",
+    "tertiary": "等待名单"
+   },
+   "style": "居中 Center",
+   "layout": 1,
+   "accent": "#818cf8",
+   "tags": [
+    "落地页",
+    "等待名单",
+    "营销落地页",
+    "等待名单",
+    "邀请码",
+    "产品预告"
+   ],
+   "features": [
+    "等待名单",
+    "邀请码",
+    "产品预告",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "landing-waitlist/index.html",
+   "metaFile": "landing-waitlist/template.json",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "tpl-creator-newsletter",
+   "slug": "creator-newsletter",
+   "name": "创作者周刊",
+   "brand": "独立周刊",
+   "tagline": "每周一封，讲清一个问题",
+   "description": "商业、技术与个人成长的独立写作。",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "博客资讯",
+    "secondary": "博客",
+    "tertiary": "创作者周刊"
+   },
+   "style": "杂志 Editorial",
+   "layout": 4,
+   "accent": "#b45309",
+   "tags": [
+    "博客",
+    "创作者周刊",
+    "博客资讯",
+    "邮件订阅",
+    "往期归档",
+    "付费专栏"
+   ],
+   "features": [
+    "邮件订阅",
+    "往期归档",
+    "付费专栏",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "creator-newsletter/index.html",
+   "metaFile": "creator-newsletter/template.json",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "tpl-blog-tech",
+   "slug": "blog-tech",
+   "name": "技术博客",
+   "brand": "码农手记",
+   "tagline": "代码之外，还有生活",
+   "description": "工程实践、工具与开源项目记录。",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "博客资讯",
+    "secondary": "博客",
+    "tertiary": "技术博客"
+   },
+   "style": "杂志 Editorial",
+   "layout": 4,
+   "accent": "#3fb950",
+   "tags": [
+    "博客",
+    "技术博客",
+    "博客资讯",
+    "技术文章",
+    "开源项目",
+    "工具推荐"
+   ],
+   "features": [
+    "技术文章",
+    "开源项目",
+    "工具推荐",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "blog-tech/index.html",
+   "metaFile": "blog-tech/template.json",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "tpl-portfolio-developer",
+   "slug": "portfolio-developer",
+   "name": "开发者作品集",
+   "brand": "林澈 · 全栈开发",
+   "tagline": "把想法，做成产品",
+   "description": "全栈工程师，专注 Web 应用与自动化工具。",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "个人作品集",
+    "secondary": "作品集",
+    "tertiary": "开发者作品集"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#2563eb",
+   "tags": [
+    "作品集",
+    "开发者作品集",
+    "个人作品集",
+    "项目案例",
+    "技术栈",
+    "简历下载"
+   ],
+   "features": [
+    "项目案例",
+    "技术栈",
+    "简历下载",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "portfolio-developer/index.html",
+   "metaFile": "portfolio-developer/template.json",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "tpl-crypto-web3",
+   "slug": "crypto-web3",
+   "name": "Web3 产品",
+   "brand": "链衡 Chain",
+   "tagline": "资产上链，规则透明",
+   "description": "数字资产托管与合规审计工具。",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "行业服务站",
+    "secondary": "法律金融",
+    "tertiary": "Web3 产品"
+   },
+   "style": "深色 Dark",
+   "layout": 2,
+   "accent": "#22d3ee",
+   "tags": [
+    "法律金融",
+    "Web3 产品",
+    "行业服务站",
+    "资产托管",
+    "合规审计",
+    "多签管理"
+   ],
+   "features": [
+    "资产托管",
+    "合规审计",
+    "多签管理",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "crypto-web3/index.html",
+   "metaFile": "crypto-web3/template.json",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "tpl-marketing-agency",
+   "slug": "marketing-agency",
+   "name": "营销机构",
+   "brand": "增长工坊",
+   "tagline": "让好产品，被更多人看见",
+   "description": "品牌、内容与投放的一体化增长服务。",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "营销官网",
+    "secondary": "企业站",
+    "tertiary": "营销机构"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#c2410c",
+   "tags": [
+    "企业站",
+    "营销机构",
+    "营销官网",
+    "品牌策略",
+    "内容营销",
+    "效果投放"
+   ],
+   "features": [
+    "品牌策略",
+    "内容营销",
+    "效果投放",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "marketing-agency/index.html",
+   "metaFile": "marketing-agency/template.json",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "tpl-gov-portal",
+   "slug": "gov-portal",
+   "name": "政务门户",
+   "brand": "临江市政务服务",
+   "tagline": "办事，一次办好",
+   "description": "政务公开、在线办事与便民服务入口。",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "政务门户",
+    "secondary": "政务",
+    "tertiary": "政务门户"
+   },
+   "style": "分栏 Split",
+   "layout": 0,
+   "accent": "#1d4ed8",
+   "tags": [
+    "政务",
+    "政务门户",
+    "政务门户",
+    "在线办事",
+    "政务公开",
+    "便民查询"
+   ],
+   "features": [
+    "在线办事",
+    "政务公开",
+    "便民查询",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "gov-portal/index.html",
+   "metaFile": "gov-portal/template.json",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "tpl-community-forum",
+   "slug": "community-forum",
+   "name": "社区论坛",
+   "brand": "邻里圈",
+   "tagline": "同城邻里，互帮互助",
+   "description": "二手闲置、拼单团购与社区活动。",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "社区门户",
+    "secondary": "社区",
+    "tertiary": "社区论坛"
+   },
+   "style": "Bento Grid",
+   "layout": 5,
+   "accent": "#65a30d",
+   "tags": [
+    "社区",
+    "社区论坛",
+    "社区门户",
+    "闲置交易",
+    "拼单团购",
+    "社区活动"
+   ],
+   "features": [
+    "闲置交易",
+    "拼单团购",
+    "社区活动",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 93,
+    "qualityGrade": "A",
+    "complexity": "Medium"
+   },
+   "preview": "community-forum/index.html",
+   "metaFile": "community-forum/template.json",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "tpl-news-portal",
+   "slug": "news-portal",
+   "name": "新闻门户",
+   "brand": "江城新闻",
+   "tagline": "本地大事，第一时间",
+   "description": "本地新闻、民生服务与专题报道。",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "博客资讯",
+    "secondary": "博客",
+    "tertiary": "新闻门户"
+   },
+   "style": "杂志 Editorial",
+   "layout": 4,
+   "accent": "#b91c1c",
+   "tags": [
+    "博客",
+    "新闻门户",
+    "博客资讯",
+    "本地新闻",
+    "民生服务",
+    "专题报道"
+   ],
+   "features": [
+    "本地新闻",
+    "民生服务",
+    "专题报道",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 92,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "news-portal/index.html",
+   "metaFile": "news-portal/template.json",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": "tpl-saas-pricing",
+   "slug": "saas-pricing",
+   "name": "定价页",
+   "brand": "云启定价",
+   "tagline": "按需付费，透明无坑",
+   "description": "月付年付灵活切换，随时升降级。",
+   "version": "1.1.0",
+   "author": "Zhang Dawei / curzydj8",
+   "license": "MIT",
+   "original": true,
+   "category": {
+    "primary": "SaaS 官网",
+    "secondary": "SaaS",
+    "tertiary": "定价页"
+   },
+   "style": "居中 Center",
+   "layout": 1,
+   "accent": "#2563eb",
+   "tags": [
+    "SaaS",
+    "定价页",
+    "SaaS 官网",
+    "月付年付",
+    "功能对比",
+    "企业定制"
+   ],
+   "features": [
+    "月付年付",
+    "功能对比",
+    "企业定制",
+    "responsive",
+    "dark-mode",
+    "i18n-zh-en",
+    "seo-jsonld",
+    "wcag-focus",
+    "print",
+    "cookie-consent",
+    "form-honeypot"
+   ],
+   "compatibility": {
+    "framework": "HTML/CSS/JS",
+    "styling": "inline CSS",
+    "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+   },
+   "metrics": {
+    "qualityScore": 91,
+    "qualityGrade": "B",
+    "complexity": "Low"
+   },
+   "preview": "saas-pricing/index.html",
+   "metaFile": "saas-pricing/template.json",
+   "updatedAt": "2026-12-25"
   }
  ]
 }
