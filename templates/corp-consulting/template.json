@@ -1,0 +1,54 @@
+{
+ "id": "tpl-corp-consulting",
+ "slug": "corp-consulting",
+ "name": "咨询企业",
+ "brand": "衡策咨询",
+ "tagline": "把复杂问题，拆成可执行的下一步",
+ "description": "为成长型企业提供战略、运营与数字化咨询，陪跑到结果落地。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "营销官网",
+  "secondary": "企业站",
+  "tertiary": "咨询企业"
+ },
+ "style": "分栏 Split",
+ "layout": 0,
+ "accent": "#b3541e",
+ "tags": [
+  "企业站",
+  "咨询企业",
+  "营销官网",
+  "战略诊断",
+  "运营陪跑",
+  "数字化落地"
+ ],
+ "features": [
+  "战略诊断",
+  "运营陪跑",
+  "数字化落地",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 92,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "corp-consulting/index.html",
+ "metaFile": "corp-consulting/template.json",
+ "updatedAt": "2026-12-25"
+}
