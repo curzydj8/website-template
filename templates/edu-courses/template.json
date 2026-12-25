@@ -5,7 +5,7 @@
  "brand": "青禾课堂",
  "tagline": "把难的，讲简单",
  "description": "编程、设计与职场技能的系统课程。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "Bento Grid",
  "layout": 5,
- "accent": "#1d8a4e",
+ "accent": "#16a34a",
  "tags": [
   "教育",
   "在线课程",
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "playful",
+  "styleName": "课堂活泼·课程卡",
+  "palette": {
+   "bg": "#eef7f0",
+   "ink": "#17301f",
+   "accent": "#16a34a",
+   "accent2": "#bbf7d0"
+  },
+  "font": "round",
+  "radius": 22,
+  "glyph": "青",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/edu-courses.zip",
+ "thumbnail": "thumbs/edu-courses.svg",
+ "screenshot": "thumbs/edu-courses.png"
 }
