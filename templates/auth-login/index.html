@@ -50,10 +50,24 @@ html.dark{--bg:#101318;--ink:#eef1f6;--ac2:#232a36}
 @media(max-width:640px){.split,.side{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento div:first-child{grid-column:span 1}.grid{grid-template-columns:1fr}.hero{padding:40px 0 32px}nav{flex-direction:column;align-items:flex-start}.links{gap:12px}form{max-width:100%}.btn{display:block;text-align:center;margin:8px 0}.stats span{font-size:13px}section{padding:36px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{nav,footer,.filters,.cookie,.toolbtn{display:none!important}body{background:#fff;color:#000;font-size:12pt}}
+</style><style id="dx-redesign">
+:root{--bg:#f5f5f7;--ink:#1d1d1f;--ac:#0066cc;--ac2:#e8e8ed}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+.card,.visual,input,textarea,select{border-radius:18px}
+.btn{border-radius:18px}
+.dx-banner{display:flex;align-items:center;gap:18px;padding:18px 0 2px;overflow:hidden}
+.dx-glyph{flex:0 0 auto;width:64px;height:64px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;background:var(--ac);border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.dx-marquee{white-space:nowrap;font-weight:800;letter-spacing:.14em;opacity:.55;font-size:13px;animation:dxslide 26s linear infinite}
+@keyframes dxslide{from{transform:translateX(0)}to{transform:translateX(-46%)}}
+.dx-style{font-size:12px;font-weight:700;letter-spacing:.18em;opacity:.65;text-transform:uppercase}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px)}
+.hero{text-align:center;padding:130px 0 90px} .hero h1{font-weight:600;letter-spacing:-.02em;font-size:clamp(40px,6vw,68px)} .hero p{margin-inline:auto;font-size:21px} .card{background:#fff;border:0} form{margin-inline:auto;background:#fff;padding:28px;border-radius:22px} .stats{justify-content:center}
+@media(prefers-reduced-motion:reduce){.dx-marquee{animation:none}}
 </style></head>
 <body><a class="skip" href="#main">跳到正文</a><div class="wrap"><nav aria-label="主导航"><div class="logo">云启账户<i>.</i></div>
 <div class="links"><a href="#items" data-i18n="nav.items">推荐</a><a href="#contact" data-i18n="nav.contact">联系</a><a href="../index.html" data-i18n="nav.lib">模板库</a><button class="toolbtn" id="themeBtn" aria-label="切换深色模式">深色</button> <button class="toolbtn" id="langBtn" aria-label="Switch language">EN</button></div></nav>
-<main id="main"><div class="hero split"><div><span class="tag">工具状态页 › 工具页 › 登录注册</span><h1>欢迎回来</h1><p>登录后继续你的工作，支持邮箱与手机号。</p><a class="btn" href="#items" data-i18n="cta.start">立即开始</a> <a class="btn ghost" href="#contact" data-i18n="cta.contact">联系我们</a><div class="stats"><span>安全加密</span><span>多端同步</span><span>登录保护</span></div></div><div class="visual" role="img" aria-label="云启账户"><b>云启账户<br>欢迎回来</b></div></div>
+<main id="main"><div class="dx-banner" aria-hidden="true"><div class="dx-glyph">云</div><div><div class="dx-style">极简登录·苹果式留白 · v2.0 原创设计</div><div class="dx-marquee">邮箱登录 · 手机号验证码 · 第三方登录 · 极简登录·苹果式留白 · 邮箱登录 · 手机号验证码 · 第三方登录 · 极简登录·苹果式留白</div></div></div><div class="hero split"><div><span class="tag">工具状态页 › 工具页 › 登录注册</span><h1>欢迎回来</h1><p>登录后继续你的工作，支持邮箱与手机号。</p><a class="btn" href="#items" data-i18n="cta.start">立即开始</a> <a class="btn ghost" href="#contact" data-i18n="cta.contact">联系我们</a><div class="stats"><span>安全加密</span><span>多端同步</span><span>登录保护</span></div></div><div class="visual" role="img" aria-label="云启账户"><b>云启账户<br>欢迎回来</b></div></div>
 <section aria-label="核心服务"><h2><span data-i18n="sec.why" data-suffix="云启账户">为什么选择云启账户</span></h2><p class="sub">核心服务与能力</p><div class="grid"><div class="card"><h3>邮箱登录</h3><p class="meta">登录后继续你的工作，支持邮箱与手机号。</p></div><div class="card"><h3>手机号验证码</h3><p class="meta">登录后继续你的工作，支持邮箱与手机号。</p></div><div class="card"><h3>第三方登录</h3><p class="meta">登录后继续你的工作，支持邮箱与手机号。</p></div></div></section>
 <section id="items" aria-label="精选推荐"><h2 data-i18n="sec.items">精选推荐</h2><p class="sub">可按分类筛选</p><div class="filters" role="group" aria-label="筛选"><button class="on" data-f="all">全部</button><button data-f="精选">精选</button><button data-f="热门">热门</button><button data-f="新品">新品</button><button data-f="推荐">推荐</button></div><div class="grid"><div class="card" data-cat="精选"><h3>邮箱登录</h3><p class="meta">密码 · 精选</p><p class="price">标准</p></div><div class="card" data-cat="热门"><h3>短信登录</h3><p class="meta">验证码 · 热门</p><p class="price">快捷</p></div><div class="card" data-cat="新品"><h3>扫码登录</h3><p class="meta">App · 新品</p><p class="price">安全</p></div><div class="card" data-cat="推荐"><h3>找回密码</h3><p class="meta">自助 · 推荐</p><p class="price">24 小时</p></div></div></section>
 <section class="faq" aria-label="常见问题"><h2 data-i18n="sec.faq">常见问题</h2><p class="sub">下单或预约前先看这里</p>
