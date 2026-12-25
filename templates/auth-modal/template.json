@@ -1,0 +1,54 @@
+{
+ "id": "tpl-auth-modal",
+ "slug": "auth-modal",
+ "name": "登录弹窗",
+ "brand": "浮层账户",
+ "tagline": "一分钟完成注册",
+ "description": "不离开当前页面，弹窗内完成登录注册。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "工具状态页",
+  "secondary": "工具页",
+  "tertiary": "登录弹窗"
+ },
+ "style": "居中 Center",
+ "layout": 1,
+ "accent": "#db2777",
+ "tags": [
+  "工具页",
+  "登录弹窗",
+  "工具状态页",
+  "弹窗登录",
+  "注册切换",
+  "验证码"
+ ],
+ "features": [
+  "弹窗登录",
+  "注册切换",
+  "验证码",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 91,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "auth-modal/index.html",
+ "metaFile": "auth-modal/template.json",
+ "updatedAt": "2026-12-25"
+}
