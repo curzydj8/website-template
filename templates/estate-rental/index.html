@@ -50,10 +50,24 @@ html.dark{--bg:#101318;--ink:#eef1f6;--ac2:#232a36}
 @media(max-width:640px){.split,.side{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento div:first-child{grid-column:span 1}.grid{grid-template-columns:1fr}.hero{padding:40px 0 32px}nav{flex-direction:column;align-items:flex-start}.links{gap:12px}form{max-width:100%}.btn{display:block;text-align:center;margin:8px 0}.stats span{font-size:13px}section{padding:36px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{nav,footer,.filters,.cookie,.toolbtn{display:none!important}body{background:#fff;color:#000;font-size:12pt}}
+</style><style id="dx-redesign">
+:root{--bg:#f4f1fb;--ink:#241d3a;--ac:#7c3aed;--ac2:#ddd0f7}
+body{font-family:'Yuanti SC','YouYuan','PingFang SC',sans-serif}
+.card,.visual,input,textarea,select{border-radius:26px}
+.btn{border-radius:26px}
+.dx-banner{display:flex;align-items:center;gap:18px;padding:18px 0 2px;overflow:hidden}
+.dx-glyph{flex:0 0 auto;width:64px;height:64px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;background:var(--ac);border-radius:26px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.dx-marquee{white-space:nowrap;font-weight:800;letter-spacing:.14em;opacity:.55;font-size:13px;animation:dxslide 26s linear infinite}
+@keyframes dxslide{from{transform:translateX(0)}to{transform:translateX(-46%)}}
+.dx-style{font-size:12px;font-weight:700;letter-spacing:.18em;opacity:.65;text-transform:uppercase}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px)}
+.card{background:#fff;border:0;box-shadow:0 14px 34px rgba(124,58,237,.13)} .visual{border-radius:44px} .hero h1{font-weight:800}
+@media(prefers-reduced-motion:reduce){.dx-marquee{animation:none}}
 </style></head>
 <body><a class="skip" href="#main">跳到正文</a><div class="wrap"><nav aria-label="主导航"><div class="logo">栖迟公寓<i>.</i></div>
 <div class="links"><a href="#items" data-i18n="nav.items">推荐</a><a href="#contact" data-i18n="nav.contact">联系</a><a href="../index.html" data-i18n="nav.lib">模板库</a><button class="toolbtn" id="themeBtn" aria-label="切换深色模式">深色</button> <button class="toolbtn" id="langBtn" aria-label="Switch language">EN</button></div></nav>
-<main id="main"><div class="hero split"><div><span class="tag">行业服务站 › 房产 › 长租公寓</span><h1>拎包入住，长住优惠</h1><p>青年长租公寓，月付押一，管家服务。</p><a class="btn" href="#items" data-i18n="cta.start">立即开始</a> <a class="btn ghost" href="#contact" data-i18n="cta.contact">联系我们</a><div class="stats"><span>近地铁</span><span>健身房免费</span><span>宠物友好</span></div></div><div class="visual" role="img" aria-label="栖迟公寓"><b>栖迟公寓<br>拎包入住，长住优惠</b></div></div>
+<main id="main"><div class="dx-banner" aria-hidden="true"><div class="dx-glyph">栖</div><div><div class="dx-style">公寓柔和·紫调圆角 · v2.0 原创设计</div><div class="dx-marquee">月付押一 · 管家服务 · 公共空间 · 公寓柔和·紫调圆角 · 月付押一 · 管家服务 · 公共空间 · 公寓柔和·紫调圆角</div></div></div><div class="hero split"><div><span class="tag">行业服务站 › 房产 › 长租公寓</span><h1>拎包入住，长住优惠</h1><p>青年长租公寓，月付押一，管家服务。</p><a class="btn" href="#items" data-i18n="cta.start">立即开始</a> <a class="btn ghost" href="#contact" data-i18n="cta.contact">联系我们</a><div class="stats"><span>近地铁</span><span>健身房免费</span><span>宠物友好</span></div></div><div class="visual" role="img" aria-label="栖迟公寓"><b>栖迟公寓<br>拎包入住，长住优惠</b></div></div>
 <section aria-label="核心服务"><h2><span data-i18n="sec.why" data-suffix="栖迟公寓">为什么选择栖迟公寓</span></h2><p class="sub">核心服务与能力</p><div class="grid"><div class="card"><h3>月付押一</h3><p class="meta">青年长租公寓，月付押一，管家服务。</p></div><div class="card"><h3>管家服务</h3><p class="meta">青年长租公寓，月付押一，管家服务。</p></div><div class="card"><h3>公共空间</h3><p class="meta">青年长租公寓，月付押一，管家服务。</p></div></div></section>
 <section id="items" aria-label="精选推荐"><h2 data-i18n="sec.items">精选推荐</h2><p class="sub">可按分类筛选</p><div class="filters" role="group" aria-label="筛选"><button class="on" data-f="all">全部</button><button data-f="精选">精选</button><button data-f="热门">热门</button><button data-f="新品">新品</button><button data-f="推荐">推荐</button></div><div class="grid"><div class="card" data-cat="精选"><h3>阳光单间</h3><p class="meta">25㎡ · 精选</p><p class="price">¥1,800/月</p></div><div class="card" data-cat="热门"><h3>一居室</h3><p class="meta">38㎡ · 热门</p><p class="price">¥2,600/月</p></div><div class="card" data-cat="新品"><h3>两居合租</h3><p class="meta">55㎡ · 新品</p><p class="price">¥3,400/月</p></div><div class="card" data-cat="推荐"><h3>Loft</h3><p class="meta">45㎡ · 推荐</p><p class="price">¥3,200/月</p></div></div></section>
 <section class="faq" aria-label="常见问题"><h2 data-i18n="sec.faq">常见问题</h2><p class="sub">下单或预约前先看这里</p>
