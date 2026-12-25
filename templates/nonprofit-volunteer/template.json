@@ -1,0 +1,54 @@
+{
+ "id": "tpl-nonprofit-volunteer",
+ "slug": "nonprofit-volunteer",
+ "name": "志愿者组织",
+ "brand": "城市守护者",
+ "tagline": "周末两小时，改变一点点",
+ "description": "社区服务、环保行动与支教志愿者招募。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "非营利",
+  "tertiary": "志愿者组织"
+ },
+ "style": "Bento Grid",
+ "layout": 5,
+ "accent": "#c07a12",
+ "tags": [
+  "非营利",
+  "志愿者组织",
+  "行业服务站",
+  "志愿活动",
+  "培训认证",
+  "时长记录"
+ ],
+ "features": [
+  "志愿活动",
+  "培训认证",
+  "时长记录",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 93,
+  "qualityGrade": "A",
+  "complexity": "Medium"
+ },
+ "preview": "nonprofit-volunteer/index.html",
+ "metaFile": "nonprofit-volunteer/template.json",
+ "updatedAt": "2026-12-25"
+}
