@@ -123,6 +123,23 @@ class H(BaseHTTPRequestHandler):
                                'upgrade': {'user->member': f'积分>={MEMBER_POINTS} 自动升级',
                                            '->contributor': '投稿审核通过自动升级',
                                            '->editor/admin/super_admin': '管理员人工授予'}})
+        if p == '/api/comments':
+            slug = q.get('slug', [''])[0][:80]
+            if not slug: return self.sendj({'error': 'slug required'}, 400)
+            rows = [dict(r) for r in c.execute(
+                "select id,user,slug,body,created from comments where slug=? and status='visible' order by id desc limit 100", (slug,))]
+            return self.sendj(rows)
+        if p == '/api/me/export':
+            u = self.require(c)
+            if not u: return
+            me = c.execute('select name,email,role,status,points,created_at,last_login_at from users where name=?', (u['name'],)).fetchone()
+            data = {'profile': dict(me),
+                    'favorites': [dict(r) for r in c.execute('select slug,created from favorites where user=?', (u['name'],))],
+                    'ratings': [dict(r) for r in c.execute('select slug,score,created from ratings where user=?', (u['name'],))],
+                    'comments': [dict(r) for r in c.execute('select id,slug,body,status,created from comments where user=?', (u['name'],))],
+                    'submissions': [dict(r) for r in c.execute('select id,title,slug,status,created from submissions where user=?', (u['name'],))]}
+            audit(c, u['name'], 'me.export', u['name']); c.commit()
+            return self.sendj(data, headers={'Content-Disposition': 'attachment; filename="my-data.json"'})
         if p == '/api/submissions':
             u = self.require(c, 'submission.create')
             if not u: return
@@ -351,11 +368,12 @@ class H(BaseHTTPRequestHandler):
             perm = {'/api/upload': 'media.upload', '/api/posts': 'content.update', '/api/publish': 'release.publish',
                     '/api/export': 'release.publish', '/api/backup': 'release.publish',
                     '/api/favorites': 'template.favorite', '/api/ratings': 'template.rating',
-                    '/api/submissions': 'submission.create'}.get(p, 'content.update')
+                    '/api/submissions': 'submission.create', '/api/comments': 'comment.create'}.get(p, 'content.update')
             if p.startswith('/api/submissions/') and p.endswith('/review'): perm = 'submission.review'
             if p.startswith('/api/users/') and p.endswith('/status'): perm = 'user.manage'
             if p.startswith('/api/components/'): perm = 'page.update'
-            if p.startswith('/api/users') or p == '/api/password': perm = None
+            if p.startswith('/api/users') or p in ('/api/password', '/api/me/delete'): perm = None
+            if p.startswith('/api/comments/') and p.endswith('/moderate'): perm = 'comment.moderate'
             u = self.guard_write(c, perm)
             if not u: return
             if p == '/api/logout':
@@ -385,6 +403,37 @@ class H(BaseHTTPRequestHandler):
                           (d['name'], salt, h, d['role']))
                 audit(c, u['name'], 'user.upsert', d['name'], d['role']); c.commit()
                 return self.sendj({'ok': True, 'name': d['name'], 'role': d['role']})
+            if p == '/api/comments':
+                d = self.body(); slug = str(d.get('slug', '')).strip()[:80]; text = str(d.get('body', '')).strip()
+                if d.get('website'): return self.sendj({'error': '评论被拒绝'}, 400)
+                if not slug or not (1 <= len(text) <= 1000):
+                    return self.sendj({'error': 'slug 必填，评论需 1-1000 字'}, 400)
+                n = c.execute("select count(*) from comments where user=? and created>datetime('now','-1 hour')", (u['name'],)).fetchone()[0]
+                if n >= 20: return self.sendj({'error': '评论太频繁，1小时后再试'}, 429)
+                cur = c.execute("insert into comments(user,slug,body,status,created) values(?,?,?,'visible',datetime('now'))",
+                                (u['name'], slug, text))
+                audit(c, u['name'], 'comment.create', slug); c.commit()
+                return self.sendj({'ok': True, 'id': cur.lastrowid, 'status': 'visible'})
+            if p.startswith('/api/comments/') and p.endswith('/moderate'):
+                cid = p.split('/')[-2]; d = self.body(); status = d.get('status')
+                if status not in ('visible', 'hidden'): return self.sendj({'error': 'bad status'}, 400)
+                cur = c.execute('update comments set status=? where id=?', (status, cid))
+                if not cur.rowcount: return self.sendj({'error': '评论不存在'}, 404)
+                audit(c, u['name'], 'comment.moderate', cid, status); c.commit()
+                return self.sendj({'ok': True, 'id': int(cid), 'status': status})
+            if p == '/api/me/delete':
+                d = self.body()
+                if u['role'] == 'super_admin':
+                    n = c.execute("select count(*) from users where role='super_admin'").fetchone()[0]
+                    if n <= 1: return self.sendj({'error': '最后一个超级管理员不能自助删除，请先授予他人'}, 400)
+                row = c.execute('select salt,hash from users where name=?', (u['name'],)).fetchone()
+                if not row or hashpw(str(d.get('password', '')), row['salt'])[1] != row['hash']:
+                    return self.sendj({'error': '密码不正确'}, 401)
+                for tbl in ('favorites', 'ratings', 'comments', 'submissions', 'sessions'):
+                    c.execute(f'delete from {tbl} where {"name" if tbl=="sessions" else "user"}=?', (u['name'],))
+                c.execute('delete from users where name=?', (u['name'],))
+                audit(c, u['name'], 'me.delete', u['name']); c.commit()
+                return self.sendj({'ok': True}, headers={'Set-Cookie': 'session=; HttpOnly; Path=/; Max-Age=0'})
             if p == '/api/favorites':
                 d = self.body(); slug = str(d.get('slug', ''))[:80]
                 if not slug: return self.sendj({'error': 'slug required'}, 400)

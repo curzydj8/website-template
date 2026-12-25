@@ -163,5 +163,30 @@ class TestHTTP(unittest.TestCase):
         self.assertEqual(req('POST', '/api/login', {'name': 'tieruser', 'password': 'pass1234'})[0], 403)
         req('POST', '/api/users/tieruser/status', {'status': 'active'}, self.cookie, self.csrf)
 
+    def test_comments_and_self_service_data(self):
+        code, b, h = req('POST', '/api/register', {'name': 'commenter', 'password': 'pass1234'})
+        self.assertEqual(code, 200)
+        uc = h.get('Set-Cookie').split(';')[0]
+        _, b, _ = req('GET', '/api/csrf', cookie=uc); uc += '; csrf=' + b['csrf']; ucsrf = b['csrf']
+        self.assertEqual(req('POST', '/api/comments', {'slug': 'auth-roles', 'body': ''}, uc, ucsrf)[0], 400)
+        code, b, _ = req('POST', '/api/comments', {'slug': 'auth-roles', 'body': '不错 <script>x</script>'}, uc, ucsrf)
+        self.assertEqual(code, 200); cid = b['id']
+        rows = req('GET', '/api/comments?slug=auth-roles')[1]
+        self.assertTrue(any(r['id'] == cid for r in rows))
+        # plain user cannot moderate; admin can hide and it disappears publicly
+        self.assertEqual(req('POST', f'/api/comments/{cid}/moderate', {'status': 'hidden'}, uc, ucsrf)[0], 403)
+        self.assertEqual(req('POST', f'/api/comments/{cid}/moderate', {'status': 'hidden'}, self.cookie, self.csrf)[0], 200)
+        self.assertFalse(any(r['id'] == cid for r in req('GET', '/api/comments?slug=auth-roles')[1]))
+        # export contains own comment (hidden included), no password hash
+        code, data, _ = req('GET', '/api/me/export', cookie=uc)
+        self.assertEqual(code, 200)
+        self.assertEqual(data['profile']['name'], 'commenter')
+        self.assertNotIn('hash', data['profile']); self.assertNotIn('salt', data['profile'])
+        self.assertTrue(any(r['id'] == cid for r in data['comments']))
+        # delete requires correct password, then login fails
+        self.assertEqual(req('POST', '/api/me/delete', {'password': 'wrong123'}, uc, ucsrf)[0], 401)
+        self.assertEqual(req('POST', '/api/me/delete', {'password': 'pass1234'}, uc, ucsrf)[0], 200)
+        self.assertEqual(req('POST', '/api/login', {'name': 'commenter', 'password': 'pass1234'})[0], 401)
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
