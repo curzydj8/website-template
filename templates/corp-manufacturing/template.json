@@ -5,7 +5,7 @@
  "brand": "澄屿制造",
  "tagline": "精密制造，交付确定性",
  "description": "专注精密零部件与整机装配，服务新能源、医疗与工业自动化客户。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "Bento Grid",
  "layout": 5,
- "accent": "#0f6f8f",
+ "accent": "#38bdf8",
  "tags": [
   "企业站",
   "制造企业",
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "industrial",
+  "styleName": "工业蓝图·网格图纸",
+  "palette": {
+   "bg": "#0e2a3f",
+   "ink": "#e8f2f8",
+   "accent": "#38bdf8",
+   "accent2": "#16405e"
+  },
+  "font": "mono",
+  "radius": 2,
+  "glyph": "澄",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/corp-manufacturing.zip",
+ "thumbnail": "thumbs/corp-manufacturing.svg",
+ "screenshot": "thumbs/corp-manufacturing.png"
 }
