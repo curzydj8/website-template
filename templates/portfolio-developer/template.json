@@ -1,0 +1,54 @@
+{
+ "id": "tpl-portfolio-developer",
+ "slug": "portfolio-developer",
+ "name": "开发者作品集",
+ "brand": "林澈 · 全栈开发",
+ "tagline": "把想法，做成产品",
+ "description": "全栈工程师，专注 Web 应用与自动化工具。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "个人作品集",
+  "secondary": "作品集",
+  "tertiary": "开发者作品集"
+ },
+ "style": "Bento Grid",
+ "layout": 5,
+ "accent": "#2563eb",
+ "tags": [
+  "作品集",
+  "开发者作品集",
+  "个人作品集",
+  "项目案例",
+  "技术栈",
+  "简历下载"
+ ],
+ "features": [
+  "项目案例",
+  "技术栈",
+  "简历下载",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 93,
+  "qualityGrade": "A",
+  "complexity": "Medium"
+ },
+ "preview": "portfolio-developer/index.html",
+ "metaFile": "portfolio-developer/template.json",
+ "updatedAt": "2026-12-25"
+}
