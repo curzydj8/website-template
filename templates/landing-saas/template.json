@@ -1,0 +1,54 @@
+{
+ "id": "tpl-landing-saas",
+ "slug": "landing-saas",
+ "name": "SaaS 落地页",
+ "brand": "云启 Cloudrise",
+ "tagline": "团队协作，快人一步",
+ "description": "任务、文档与会议纪要在一个工作台，免费开始。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "营销落地页",
+  "secondary": "落地页",
+  "tertiary": "SaaS 落地页"
+ },
+ "style": "居中 Center",
+ "layout": 1,
+ "accent": "#2563eb",
+ "tags": [
+  "落地页",
+  "SaaS 落地页",
+  "营销落地页",
+  "任务看板",
+  "文档协作",
+  "AI 纪要"
+ ],
+ "features": [
+  "任务看板",
+  "文档协作",
+  "AI 纪要",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 91,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "landing-saas/index.html",
+ "metaFile": "landing-saas/template.json",
+ "updatedAt": "2026-12-25"
+}
