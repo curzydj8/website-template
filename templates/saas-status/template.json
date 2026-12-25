@@ -1,0 +1,54 @@
+{
+ "id": "tpl-saas-status",
+ "slug": "saas-status",
+ "name": "服务状态页",
+ "brand": "云启状态",
+ "tagline": "服务运行状态，一目了然",
+ "description": "实时可用率、故障公告与维护计划。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "工具状态页",
+  "secondary": "工具页",
+  "tertiary": "服务状态页"
+ },
+ "style": "侧边栏 Sidebar",
+ "layout": 3,
+ "accent": "#0f766e",
+ "tags": [
+  "工具页",
+  "服务状态页",
+  "工具状态页",
+  "可用率",
+  "故障公告",
+  "维护计划"
+ ],
+ "features": [
+  "可用率",
+  "故障公告",
+  "维护计划",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 93,
+  "qualityGrade": "A",
+  "complexity": "Medium"
+ },
+ "preview": "saas-status/index.html",
+ "metaFile": "saas-status/template.json",
+ "updatedAt": "2026-12-25"
+}
