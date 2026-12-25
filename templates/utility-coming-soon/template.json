@@ -1,0 +1,54 @@
+{
+ "id": "tpl-utility-coming-soon",
+ "slug": "utility-coming-soon",
+ "name": "即将上线",
+ "brand": "星尘工坊",
+ "tagline": "新产品，正在路上",
+ "description": "留下邮箱，上线第一时间通知你。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "工具状态页",
+  "secondary": "工具页",
+  "tertiary": "即将上线"
+ },
+ "style": "居中 Center",
+ "layout": 1,
+ "accent": "#7c3aed",
+ "tags": [
+  "工具页",
+  "即将上线",
+  "工具状态页",
+  "上线通知",
+  "进度展示",
+  "种子用户"
+ ],
+ "features": [
+  "上线通知",
+  "进度展示",
+  "种子用户",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 91,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "utility-coming-soon/index.html",
+ "metaFile": "utility-coming-soon/template.json",
+ "updatedAt": "2026-12-25"
+}
