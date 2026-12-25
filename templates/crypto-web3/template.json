@@ -5,7 +5,7 @@
  "brand": "链衡 Chain",
  "tagline": "资产上链，规则透明",
  "description": "数字资产托管与合规审计工具。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -228,5 +228,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "web3",
+  "styleName": "Web3链上·青色辉光",
+  "palette": {
+   "bg": "#070d1a",
+   "ink": "#e6ebff",
+   "accent": "#22d3ee",
+   "accent2": "#12203c"
+  },
+  "font": "mono",
+  "radius": 14,
+  "glyph": "链",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/crypto-web3.zip",
+ "thumbnail": "thumbs/crypto-web3.svg",
+ "screenshot": "thumbs/crypto-web3.png"
 }
