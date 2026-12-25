@@ -1,0 +1,54 @@
+{
+ "id": "tpl-restaurant-bistro",
+ "slug": "restaurant-bistro",
+ "name": "社区餐厅",
+ "brand": "江南小馆",
+ "tagline": "家常味道，认真做菜",
+ "description": "社区小馆，每日鲜市，当季菜单。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "餐厅",
+  "tertiary": "社区餐厅"
+ },
+ "style": "分栏 Split",
+ "layout": 0,
+ "accent": "#b45309",
+ "tags": [
+  "餐厅",
+  "社区餐厅",
+  "行业服务站",
+  "在线订座",
+  "当季菜单",
+  "包间预订"
+ ],
+ "features": [
+  "在线订座",
+  "当季菜单",
+  "包间预订",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 92,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "restaurant-bistro/index.html",
+ "metaFile": "restaurant-bistro/template.json",
+ "updatedAt": "2026-12-25"
+}
