@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>三端预览 · 开源模板库</title>
+<style>body{font-family:-apple-system,'PingFang SC',sans-serif;margin:0;background:#eceae4;color:#1c2430}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 18px;background:#fff;border-bottom:1px solid #ddd}
+.bar b{margin-right:8px}.bar button{border:1.5px solid #b3541e;background:#fff;padding:8px 18px;border-radius:999px;cursor:pointer;font-weight:700}
+.bar button.on{background:#b3541e;color:#fff}.stage{display:flex;justify-content:center;padding:22px 10px}
+iframe{border:1px solid #ccc;border-radius:14px;background:#fff;height:82vh;transition:width .25s;max-width:100%}
+a{color:#b3541e;font-weight:700}</style></head><body>
+<div class="bar"><b id="title">三端预览</b>
+<button data-w="1280" class="on">桌面 1280</button><button data-w="820">平板 820</button><button data-w="390">手机 390</button>
+<a href="index.html">← 返回模板库</a><a id="direct" href="#">直接打开模板</a></div>
+<div class="stage"><iframe id="frame" title="模板三端预览" width="1280"></iframe></div>
+<script>
+var slug=new URLSearchParams(location.search).get('slug')||'';
+fetch('catalog.json').then(function(r){return r.json()}).then(function(cat){
+var t=cat.templates.filter(function(x){return x.slug===slug})[0];
+if(!t){document.getElementById('title').textContent='未找到模板：'+slug;return}
+document.getElementById('title').textContent=t.name+' · '+t.brand+'（'+t.category.primary+' › '+t.category.secondary+'）';
+var f=document.getElementById('frame');f.src=t.preview;
+document.getElementById('direct').href=t.preview;
+});
+document.querySelectorAll('.bar button').forEach(function(b){b.onclick=function(){
+document.querySelectorAll('.bar button').forEach(function(x){x.classList.remove('on')});
+b.classList.add('on');document.getElementById('frame').width=b.dataset.w}});
+</script></body></html>
