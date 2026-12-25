@@ -34,7 +34,7 @@ class TestDomain(unittest.TestCase):
         c = db(); r = impact(c, 'token:color.blue.600'); c.close()
         self.assertIn('home', r['affectedPages'])
     def test_migrations_idempotent(self):
-        c = db(); self.assertEqual(migrate(c), [1, 2, 3]); self.assertEqual(migrate(c), [1, 2, 3]); c.close()
+        c = db(); self.assertEqual(migrate(c), [1, 2, 3, 4]); self.assertEqual(migrate(c), [1, 2, 3, 4]); c.close()
 
 BASE = 'http://127.0.0.1:8897'
 def req(method, path, body=None, cookie='', csrf=None):
@@ -63,7 +63,7 @@ class TestHTTP(unittest.TestCase):
     @classmethod
     def tearDownClass(cls): cls.srv.shutdown()
     def test_health_selfcheck(self):
-        self.assertEqual(req('GET', '/api/health')[1]['migrations'], [1, 2, 3])
+        self.assertEqual(req('GET', '/api/health')[1]['migrations'], [1, 2, 3, 4])
         self.assertTrue(req('GET', '/api/selfcheck')[1]['ok'])
     def test_csrf_required(self):
         code, _, _ = req('PUT', '/api/settings', {}, cookie=self.cookie)  # no csrf header
@@ -112,6 +112,48 @@ class TestHTTP(unittest.TestCase):
         self.assertTrue(any(a['action'] == 'export' for a in audit))
         changes = req('GET', '/api/changes', cookie=self.cookie)[1]
         self.assertTrue({'A', 'B', 'C', 'D'} <= {c_['kind'] for c_ in changes})
+
+    def test_user_tiers_registration_and_upgrade(self):
+        # guest matrix + register weak password rejected, strong ok
+        roles = req('GET', '/api/roles')[1]
+        self.assertEqual(roles['levels']['super_admin'], 6)
+        self.assertIn('submission.create', roles['permissions']['member'])
+        self.assertNotIn('user.manage', roles['permissions']['editor'])
+        code, _, _ = req('POST', '/api/register', {'name': 'tieruser', 'password': 'weak'})
+        self.assertEqual(code, 400)
+        code, b, h = req('POST', '/api/register', {'name': 'tieruser', 'email': 't@example.com', 'password': 'pass1234'})
+        self.assertEqual((code, b['role']), (200, 'user'))
+        uc = h.get('Set-Cookie').split(';')[0]
+        _, b, _ = req('GET', '/api/csrf', cookie=uc); uc += '; csrf=' + b['csrf']; ucsrf = b['csrf']
+        me = req('GET', '/api/me', cookie=uc)[1]
+        self.assertEqual((me['role'], me['level']), ('user', 1))
+        # user cannot submit (member+) nor manage users
+        self.assertEqual(req('POST', '/api/submissions', {'title': 'x', 'slug': 'x-tpl'}, uc, ucsrf)[0], 403)
+        self.assertEqual(req('GET', '/api/users', cookie=uc)[0], 403)
+        # favorite+rating points, duplicate register 409
+        self.assertTrue(req('POST', '/api/favorites', {'slug': 'auth-roles'}, uc, ucsrf)[1]['favorited'])
+        self.assertEqual(req('POST', '/api/ratings', {'slug': 'auth-roles', 'score': 5}, uc, ucsrf)[1]['points'], 7)
+        self.assertEqual(req('POST', '/api/register', {'name': 'tieruser', 'password': 'pass1234'})[0], 409)
+        # admin(super) promotes to member, submission approved -> contributor
+        req('POST', '/api/users', {'name': 'tieruser', 'password': 'pass1234', 'role': 'member'}, self.cookie, self.csrf)
+        _, _, h = req('POST', '/api/login', {'name': 'tieruser', 'password': 'pass1234'})
+        uc = h.get('Set-Cookie').split(';')[0]
+        _, b, _ = req('GET', '/api/csrf', cookie=uc); uc += '; csrf=' + b['csrf']; ucsrf = b['csrf']
+        code, b, _ = req('POST', '/api/submissions', {'title': '我的模板', 'slug': 'my-tpl'}, uc, ucsrf)
+        self.assertEqual(code, 200)
+        code, b, _ = req('POST', f"/api/submissions/{b['id']}/review", {'approve': True}, self.cookie, self.csrf)
+        self.assertEqual(b['authorPromoted'], 'contributor')
+        self.assertEqual(req('GET', '/api/me', cookie=uc)[1]['role'], 'contributor')
+        # cannot grant super_admin as plain admin; cannot demote last super / self
+        req('POST', '/api/users', {'name': 'plainadmin', 'password': 'admin1234', 'role': 'admin'}, self.cookie, self.csrf)
+        _, _, h = req('POST', '/api/login', {'name': 'plainadmin', 'password': 'admin1234'})
+        ac = h.get('Set-Cookie').split(';')[0]
+        _, b, _ = req('GET', '/api/csrf', cookie=ac); ac += '; csrf=' + b['csrf']
+        self.assertEqual(req('POST', '/api/users', {'name': 'evil', 'password': 'pass1234', 'role': 'super_admin'}, ac, b['csrf'])[0], 403)
+        # suspend blocks login
+        req('POST', '/api/users/tieruser/status', {'status': 'suspended'}, self.cookie, self.csrf)
+        self.assertEqual(req('POST', '/api/login', {'name': 'tieruser', 'password': 'pass1234'})[0], 403)
+        req('POST', '/api/users/tieruser/status', {'status': 'active'}, self.cookie, self.csrf)
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

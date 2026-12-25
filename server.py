@@ -3,7 +3,8 @@
 import json, os, re, secrets, time, mimetypes, zipfile, io
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs, unquote
-from app.db import ROOT, DB, UP, db, hashpw, seed, get_site, audit, emit, record_change, migrate
+from app.db import (ROOT, DB, UP, db, hashpw, seed, get_site, audit, emit, record_change, migrate,
+                    PERMISSIONS, ROLE_LEVELS, ROLE_LABELS, POINTS, MEMBER_POINTS)
 from app.domain import (COMPONENT_DEFS, validate_page, prop_diff, resolve_tokens, resolved_config,
                         deep_merge, build_graph, find_cycle, impact, references_to)
 from app.render import esc, shell, render_page, render_cached, published_posts, build_component, export_release
@@ -36,7 +37,7 @@ class H(BaseHTTPRequestHandler):
     def user_row(self, c):
         tok = self.cookie('session')
         if not tok: return None
-        return c.execute('select u.name,u.role from sessions s join users u on u.name=s.name where s.token=? and s.expires>?',
+        return c.execute('select u.name,u.role,u.email,u.status,u.points from sessions s join users u on u.name=s.name where s.token=? and s.expires>?',
                          (tok, int(time.time()))).fetchone()
     def can(self, c, perm):
         u = self.user_row(c)
@@ -58,6 +59,17 @@ class H(BaseHTTPRequestHandler):
         if not self.csrf_ok():
             self.sendj({'error': 'csrf token missing/invalid'}, 403); return None
         return u
+
+    def perms_of(self, c, role):
+        return sorted({r[0] for r in c.execute('select permission from role_permissions where role=?', (role,))})
+    def award(self, c, name, pts, why):
+        c.execute('update users set points=coalesce(points,0)+? where name=?', (pts, name))
+        row = c.execute('select role,points from users where name=?', (name,)).fetchone()
+        promoted = None
+        if row['role'] == 'user' and row['points'] >= MEMBER_POINTS:
+            c.execute("update users set role='member' where name=?", (name,)); promoted = 'member'
+        audit(c, name, 'points.award', why, f'+{pts} total={row["points"]}' + (f' promoted={promoted}' if promoted else ''))
+        return row['points'], promoted
 
     # ---------- GET ----------
     def do_GET(self):
@@ -89,7 +101,26 @@ class H(BaseHTTPRequestHandler):
             built = {r['name']: dict(r) for r in c.execute('select name,version,built_hash,updated from component_defs')}
             return self.sendj({'defs': COMPONENT_DEFS, 'built': built})
         if p == '/api/me':
-            u = self.user_row(c); return self.sendj({'user': u['name'] if u else None, 'role': u['role'] if u else None})
+            u = self.user_row(c)
+            if not u: return self.sendj({'user': None, 'role': 'guest', 'label': ROLE_LABELS['guest'], 'level': 0,
+                                         'permissions': PERMISSIONS['guest']})
+            return self.sendj({'user': u['name'], 'role': u['role'], 'label': ROLE_LABELS.get(u['role'], u['role']),
+                               'level': ROLE_LEVELS.get(u['role'], 0), 'points': u['points'] or 0,
+                               'status': u['status'], 'permissions': self.perms_of(c, u['role'])})
+        if p == '/api/roles':
+            return self.sendj({'levels': ROLE_LEVELS, 'labels': ROLE_LABELS, 'permissions': PERMISSIONS,
+                               'points': POINTS, 'memberPoints': MEMBER_POINTS,
+                               'upgrade': {'user->member': f'积分>={MEMBER_POINTS} 自动升级',
+                                           '->contributor': '投稿审核通过自动升级',
+                                           '->editor/admin/super_admin': '管理员人工授予'}})
+        if p == '/api/submissions':
+            u = self.require(c, 'submission.create')
+            if not u: return
+            if self.can(c, 'submission.review'):
+                rows = [dict(r) for r in c.execute('select * from submissions order by id desc limit 100')]
+            else:
+                rows = [dict(r) for r in c.execute('select * from submissions where user=? order by id desc', (u['name'],))]
+            return self.sendj(rows)
         if p.startswith('/api/pages/') and p.endswith('/draft'):
             if not self.require(c, 'content.read'): return
             slug = p.split('/')[-2]
@@ -124,9 +155,9 @@ class H(BaseHTTPRequestHandler):
             if not self.require(c, 'content.read'): return
             return self.sendj([dict(r) for r in c.execute('select * from change_records order by id desc limit 100')])
         if p == '/api/users':
-            if not self.require(c): return
-            if not self.can(c, '*'): return self.sendj({'error': 'forbidden'}, 403)
-            return self.sendj([dict(r) for r in c.execute('select name,role from users')])
+            if not self.require(c, 'user.manage'): return
+            return self.sendj([dict(r) for r in c.execute(
+                'select name,email,role,status,points,created_at,last_login_at from users order by name')])
         if p == '/api/versions':
             if not self.require(c, 'content.read'): return
             return self.sendj([dict(r) for r in c.execute('select id,note,created from versions order by id desc')])
@@ -155,9 +186,14 @@ class H(BaseHTTPRequestHandler):
         if p == '/robots.txt':
             return self.sendhtml('User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n')
         if p == '/login': return self.sendf(os.path.join(ROOT, 'public', 'login.html'))
+        if p == '/roles': return self.sendf(os.path.join(ROOT, 'public', 'roles.html'))
         if p in ('/admin', '/editor'):
-            if not self.user_row(c):
+            u = self.user_row(c)
+            if not u:
                 self.send_response(302); self.send_header('Location', '/login'); self.end_headers(); return
+            if ROLE_LEVELS.get(u['role'], 0) < ROLE_LEVELS['editor']:
+                return self.sendhtml(shell(c, resolved_config(c),
+                    '<h1>权限不足</h1><p>管理后台需编辑(editor)及以上等级。查看分级与升级路径：<a href="/roles">用户分级</a></p>'), 403)
             return self.sendf(os.path.join(ROOT, 'public', p[1:] + '.html'))
         if p.startswith('/uploads/'):
             f = os.path.join(UP, os.path.basename(unquote(p)))
@@ -255,6 +291,30 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         p = urlparse(self.path).path; c = db()
         try:
+            if p == '/api/register':
+                ip = self.client_address[0]; now = int(time.time()); d = self.body()
+                if d.get('website'): return self.sendj({'error': '注册被拒绝'}, 400)  # 蜜罐
+                c.execute('delete from auth_attempts where ts<?', (now - 3600,))
+                if c.execute("select count(*) from auth_attempts where ip=? and action='register'", (ip,)).fetchone()[0] >= 5:
+                    return self.sendj({'error': '注册尝试过多，1小时后再试'}, 429)
+                name = str(d.get('name', '')).strip(); email = str(d.get('email', '')).strip().lower(); pw = str(d.get('password', ''))
+                if not re.fullmatch(r'[A-Za-z0-9_\-]{3,32}', name): return self.sendj({'error': '用户名需3-32位字母/数字/下划线'}, 400)
+                if email and not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', email): return self.sendj({'error': '邮箱格式不正确'}, 400)
+                if len(pw) < 8 or not re.search(r'[A-Za-z]', pw) or not re.search(r'\d', pw):
+                    return self.sendj({'error': '密码需至少8位且含字母和数字'}, 400)
+                if c.execute('select 1 from users where name=?', (name,)).fetchone():
+                    return self.sendj({'error': '用户名已存在'}, 409)
+                if email and c.execute('select 1 from users where email=?', (email,)).fetchone():
+                    return self.sendj({'error': '邮箱已注册'}, 409)
+                c.execute('insert into auth_attempts values(?,?,?)', (ip, 'register', now))
+                salt, h = hashpw(pw)
+                c.execute("insert into users(name,salt,hash,role,email,status,points,created_at) values(?,?,?,'user',?,'active',0,datetime('now'))",
+                          (name, salt, h, email))
+                tok = secrets.token_hex(32)
+                c.execute('insert into sessions values(?,?,?)', (tok, name, now + 7 * 86400))
+                audit(c, name, 'register', ip); c.commit()
+                return self.sendj({'ok': True, 'user': name, 'role': 'user', 'label': ROLE_LABELS['user']}, headers={
+                    'Set-Cookie': f'session={tok}; HttpOnly; Path=/; SameSite=Lax; Max-Age=604800'})
             if p == '/api/login':
                 ip = self.client_address[0]; now = int(time.time())
                 c.execute('delete from login_attempts where ts<?', (now - 300,))
@@ -264,6 +324,10 @@ class H(BaseHTTPRequestHandler):
                 if not r or hashpw(d.get('password', ''), r['salt'])[1] != r['hash']:
                     c.execute('insert into login_attempts values(?,?)', (ip, now)); c.commit()
                     return self.sendj({'error': '账号或密码错误'}, 401)
+                if (r['status'] or 'active') != 'active':
+                    audit(c, r['name'], 'login.blocked', r['status']); c.commit()
+                    return self.sendj({'error': '账号已被停用，请联系管理员'}, 403)
+                c.execute("update users set last_login_at=datetime('now') where name=?", (r['name'],))
                 tok = secrets.token_hex(32); csrf = secrets.token_hex(16)
                 c.execute('insert into sessions values(?,?,?)', (tok, r['name'], now + 7 * 86400))
                 audit(c, r['name'], 'login', ip); c.commit()
@@ -274,7 +338,11 @@ class H(BaseHTTPRequestHandler):
                 return self.sendj({'cycle': find_cycle(edges)})
             # all remaining writes: auth + CSRF (csrf cookie issued below via /api/csrf)
             perm = {'/api/upload': 'media.upload', '/api/posts': 'content.update', '/api/publish': 'release.publish',
-                    '/api/export': 'release.publish', '/api/backup': 'release.publish'}.get(p, 'content.update')
+                    '/api/export': 'release.publish', '/api/backup': 'release.publish',
+                    '/api/favorites': 'template.favorite', '/api/ratings': 'template.rating',
+                    '/api/submissions': 'submission.create'}.get(p, 'content.update')
+            if p.startswith('/api/submissions/') and p.endswith('/review'): perm = 'submission.review'
+            if p.startswith('/api/users/') and p.endswith('/status'): perm = 'user.manage'
             if p.startswith('/api/components/'): perm = 'page.update'
             if p.startswith('/api/users') or p == '/api/password': perm = None
             u = self.guard_write(c, perm)
@@ -288,13 +356,74 @@ class H(BaseHTTPRequestHandler):
                 c.execute('update users set salt=?,hash=? where name=?', (salt, h, u['name']))
                 audit(c, u['name'], 'password.change', u['name']); c.commit(); return self.sendj({'ok': True})
             if p == '/api/users':
-                if not self.can(c, '*'): return self.sendj({'error': 'forbidden'}, 403)
+                if not self.can(c, 'user.manage'): return self.sendj({'error': 'forbidden'}, 403)
                 d = self.body()
-                if d.get('role') not in ('admin', 'editor', 'viewer'): return self.sendj({'error': 'bad role'}, 400)
+                if d.get('role') not in ROLE_LEVELS or d.get('role') == 'guest':
+                    return self.sendj({'error': 'bad role'}, 400)
+                if d['role'] in ('admin', 'super_admin') and u['role'] != 'super_admin':
+                    return self.sendj({'error': '只有超级管理员可授予管理员/超级管理员'}, 403)
+                if d['name'] == u['name'] and d['role'] != u['role']:
+                    return self.sendj({'error': '不能修改自己的角色'}, 400)
+                existing = c.execute('select role from users where name=?', (d['name'],)).fetchone()
+                if existing and existing['role'] == 'super_admin' and d['role'] != 'super_admin':
+                    n = c.execute("select count(*) from users where role='super_admin'").fetchone()[0]
+                    if n <= 1: return self.sendj({'error': '不能降级最后一个超级管理员'}, 400)
                 salt, h = hashpw(d['password'])
-                c.execute('insert or replace into users(name,salt,hash,role) values(?,?,?,?)', (d['name'], salt, h, d['role']))
+                c.execute('''insert into users(name,salt,hash,role,created_at) values(?,?,?,?,datetime('now'))
+                             on conflict(name) do update set salt=excluded.salt,hash=excluded.hash,role=excluded.role''',
+                          (d['name'], salt, h, d['role']))
                 audit(c, u['name'], 'user.upsert', d['name'], d['role']); c.commit()
                 return self.sendj({'ok': True, 'name': d['name'], 'role': d['role']})
+            if p == '/api/favorites':
+                d = self.body(); slug = str(d.get('slug', ''))[:80]
+                if not slug: return self.sendj({'error': 'slug required'}, 400)
+                if c.execute('select 1 from favorites where user=? and slug=?', (u['name'], slug)).fetchone():
+                    c.execute('delete from favorites where user=? and slug=?', (u['name'], slug)); c.commit()
+                    return self.sendj({'ok': True, 'favorited': False})
+                c.execute("insert into favorites values(?,?,datetime('now'))", (u['name'], slug))
+                pts, prom = self.award(c, u['name'], POINTS['favorite'], f'favorite:{slug}'); c.commit()
+                return self.sendj({'ok': True, 'favorited': True, 'points': pts, 'promoted': prom})
+            if p == '/api/ratings':
+                d = self.body(); slug = str(d.get('slug', ''))[:80]; score = d.get('score')
+                if not slug or score not in (1, 2, 3, 4, 5): return self.sendj({'error': 'score 1-5'}, 400)
+                first = not c.execute('select 1 from ratings where user=? and slug=?', (u['name'], slug)).fetchone()
+                c.execute("insert or replace into ratings values(?,?,?,datetime('now'))", (u['name'], slug, score))
+                pts, prom = (self.award(c, u['name'], POINTS['rating'], f'rating:{slug}') if first else (u['points'] or 0, None))
+                c.commit(); return self.sendj({'ok': True, 'points': pts, 'promoted': prom})
+            if p == '/api/submissions':
+                d = self.body(); title = str(d.get('title', '')).strip()[:120]; slug = str(d.get('slug', '')).strip()[:80]
+                if not title or not re.fullmatch(r'[a-z0-9\-]{2,80}', slug):
+                    return self.sendj({'error': '标题必填，slug 需小写字母/数字/连字符'}, 400)
+                cur = c.execute("insert into submissions(user,title,slug,created) values(?,?,?,datetime('now'))",
+                                (u['name'], title, slug))
+                audit(c, u['name'], 'submission.create', slug); c.commit()
+                return self.sendj({'ok': True, 'id': cur.lastrowid, 'status': 'pending'})
+            if p.startswith('/api/submissions/') and p.endswith('/review'):
+                sid = p.split('/')[-2]; d = self.body(); approve = bool(d.get('approve'))
+                r = c.execute('select * from submissions where id=?', (sid,)).fetchone()
+                if not r or r['status'] != 'pending': return self.sendj({'error': '投稿不存在或已审核'}, 404)
+                c.execute('update submissions set status=?,reviewed_by=? where id=?',
+                          ('approved' if approve else 'rejected', u['name'], sid))
+                prom = None
+                if approve:
+                    _, prom = self.award(c, r['user'], POINTS['submission_approved'], f'submission:{r["slug"]}')
+                    author = c.execute('select role from users where name=?', (r['user'],)).fetchone()
+                    if author and ROLE_LEVELS.get(author['role'], 0) < ROLE_LEVELS['contributor']:
+                        c.execute("update users set role='contributor' where name=?", (r['user'],)); prom = 'contributor'
+                audit(c, u['name'], 'submission.review', sid, 'approved' if approve else 'rejected'); c.commit()
+                return self.sendj({'ok': True, 'status': 'approved' if approve else 'rejected', 'authorPromoted': prom})
+            if p.startswith('/api/users/') and p.endswith('/status'):
+                target = unquote(p.split('/')[-2]); d = self.body(); status = d.get('status')
+                if status not in ('active', 'suspended', 'banned'): return self.sendj({'error': 'bad status'}, 400)
+                if target == u['name']: return self.sendj({'error': '不能停用自己'}, 400)
+                t = c.execute('select role from users where name=?', (target,)).fetchone()
+                if not t: return self.sendj({'error': '用户不存在'}, 404)
+                if t['role'] == 'super_admin' and u['role'] != 'super_admin':
+                    return self.sendj({'error': '只有超级管理员可操作超级管理员'}, 403)
+                c.execute('update users set status=? where name=?', (status, target))
+                if status != 'active': c.execute('delete from sessions where name=?', (target,))
+                audit(c, u['name'], 'user.status', target, status); c.commit()
+                return self.sendj({'ok': True, 'name': target, 'status': status})
             if p == '/api/upload':
                 return self._upload(c, u)
             d = self.body() if int(self.headers.get('Content-Length', 0)) else {}

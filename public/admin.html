@@ -18,8 +18,12 @@
 <button class="btn" onclick="buildComp('button')">构建 button 组件</button>
 <button class="btn" onclick="selfcheck()">系统自检</button>
 <div><input id="uname" placeholder="新用户名"><input id="upw" type="password" placeholder="密码">
-<select id="urole"><option>editor</option><option>viewer</option><option>admin</option></select>
-<button class="btn" onclick="addUser()">创建/更新用户(RBAC)</button></div>
+<select id="urole"><option>user</option><option>member</option><option>contributor</option><option>editor</option><option>admin</option><option>super_admin</option><option>viewer</option></select>
+<button class="btn" onclick="addUser()">创建/更新用户(分级RBAC)</button>
+<button class="btn" onclick="loadUsers()">用户列表(等级/状态/积分)</button>
+<input id="ustatus_name" placeholder="用户名"><select id="ustatus"><option>active</option><option>suspended</option><option>banned</option></select>
+<button class="btn" onclick="setStatus()">设置状态</button>
+<button class="btn" onclick="loadSubs()">投稿审核队列</button><div id="subs"></div></div>
 <script>
 async function loadTokens(){out.textContent=JSON.stringify(await(await fetch('/api/tokens')).json(),null,2)}
 async function loadAudit(){out.textContent=JSON.stringify(await(await fetch('/api/audit')).json(),null,2)}
@@ -27,6 +31,10 @@ async function loadChanges(){out.textContent=JSON.stringify(await(await fetch('/
 async function backup(){out.textContent=JSON.stringify(await(await fetch('/api/backup',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).json())}
 async function buildComp(n){out.textContent=JSON.stringify(await(await fetch('/api/components/'+n+'/build',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).json())}
 async function selfcheck(){out.textContent=JSON.stringify(await(await fetch('/api/selfcheck')).json(),null,2)}
+async function loadUsers(){out.textContent=JSON.stringify(await(await fetch('/api/users')).json(),null,2)}
+async function setStatus(){out.textContent=JSON.stringify(await(await fetch('/api/users/'+encodeURIComponent(ustatus_name.value)+'/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:ustatus.value})})).json())}
+async function loadSubs(){const ss=await(await fetch('/api/submissions')).json();subs.innerHTML=Array.isArray(ss)?ss.map(x=>`<div class="block">#${x.id} ${x.title} (${x.slug}) by ${x.user} · ${x.status} ${x.status=='pending'?`<button onclick="review(${x.id},true)">通过</button><button onclick="review(${x.id},false)">拒绝</button>`:''}</div>`).join('')||'暂无投稿':JSON.stringify(ss)}
+async function review(id,ok){out.textContent=JSON.stringify(await(await fetch('/api/submissions/'+id+'/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({approve:ok})})).json());loadSubs()}
 async function addUser(){out.textContent=JSON.stringify(await(await fetch('/api/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:uname.value,password:upw.value,role:urole.value})})).json())}
 </script></main><footer></footer><script src="/static/csrf.js"></script><script>
 let s;const $=id=>document.getElementById(id);

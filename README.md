@@ -31,6 +31,11 @@ python3 server.py        # http://127.0.0.1:8899
 写操作需登录+CSRF（前端 csrf.js 自动带）；RBAC admin/editor/viewer。
 测试：python3 -m unittest discover -s tests -v（13 项）
 
+## 用户注册分级（七级，纯免费）
+
+游客 → 注册用户 → 活跃会员（积分≥100 自动）→ 贡献者（投稿审核通过）→ 编辑 → 管理员 → 超级管理员。
+演示页 `/roles`，规格 [docs/USER_ROLES.md](docs/USER_ROLES.md)；16 阶段路线图对照 [docs/ROADMAP_16_STAGES.md](docs/ROADMAP_16_STAGES.md)。
+
 ## 在 GitHub 上测试
 
 - 在线预览（已发布）：https://curzydj8.github.io/website-template/
@@ -52,9 +57,9 @@ python3 server.py        # http://127.0.0.1:8899
   打开 http://127.0.0.1:8899 ，后台 http://127.0.0.1:8899/admin ，
   编辑器 http://127.0.0.1:8899/editor 。默认账号 admin / admin123，上线前务必改密。
 
-## 开源模板库（81 个原创模板）
+## 开源模板库（82 个原创模板）
 
-`templates/` 下有 81 个原创网站模板，多级分类（一级 12 大类 → 二级 34 类
+`templates/` 下有 82 个原创网站模板，多级分类（一级 12 大类 → 二级 34 类
 → 三级模板），全部原创实现、MIT 许可。每模板带 `template.json` 元数据
 （分类/标签/版本/质量分级），`catalog.json` 为 schema v2 总目录。
 

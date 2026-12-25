@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 用户注册分级 + 16 阶段路线图
+
+- 七级注册分级（guest/user/member/contributor/editor/admin/super_admin）：注册 API、积分升级、投稿审核、停用踢 session、后台用户管理、/roles 演示页；规格 docs/USER_ROLES.md（三家 API 咨询综合：Astra/AMD/Gemini）。
+- 新增模板 auth-roles（注册分级权限），模板库 81 → 82。
+- docs/ROADMAP_16_STAGES.md：P0–P15 逐阶段交付物/状态/证据/缺口。
+- 纯开源免费（MIT），无收费项。
+
 ## 2026-12-25 内容完整度升级 v2.1（全部 81 个模板）
 
 - 每模板补齐：关于我们、核心服务（逐项不同文案）、精选推荐（详情+咨询入口）、服务流程四步、客户评价、保障承诺、FAQ 6 条（按分类）、完整联系表单（意向选择+隐私同意+格式校验+aria-live）、多列页脚。

@@ -1,6 +1,6 @@
 {
- "templates": 81,
- "archetypes": 72,
+ "templates": 82,
+ "archetypes": 73,
  "hubs": 12,
  "fails": [],
  "rows": [
@@ -730,6 +730,15 @@
    "style": "视频频道·幕间红",
    "contrast": 16.7,
    "sizeKB": 24.2,
+   "ok": true,
+   "bad": []
+  },
+  {
+   "slug": "auth-roles",
+   "archetype": "tier-ladder",
+   "style": "七级阶梯·权限矩阵",
+   "contrast": 14.3,
+   "sizeKB": 26.1,
    "ok": true,
    "bad": []
   }

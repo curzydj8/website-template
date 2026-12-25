@@ -58,6 +58,19 @@ def m3(c):
     CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_logs(created);
     CREATE INDEX IF NOT EXISTS idx_posts_status ON posts(status,publish_at);""")
 
+@migration(4, 'user-tiers-registration')
+def m4(c):
+    _add(c,'users','email',"TEXT DEFAULT ''"); _add(c,'users','status',"TEXT DEFAULT 'active'")
+    _add(c,'users','points','INTEGER DEFAULT 0'); _add(c,'users','created_at','TEXT')
+    _add(c,'users','last_login_at','TEXT')
+    c.executescript("""CREATE TABLE IF NOT EXISTS favorites(user TEXT,slug TEXT,created TEXT,PRIMARY KEY(user,slug));
+    CREATE TABLE IF NOT EXISTS ratings(user TEXT,slug TEXT,score INTEGER,created TEXT,PRIMARY KEY(user,slug));
+    CREATE TABLE IF NOT EXISTS comments(id INTEGER PRIMARY KEY,user TEXT,slug TEXT,body TEXT,status TEXT DEFAULT 'visible',created TEXT);
+    CREATE TABLE IF NOT EXISTS submissions(id INTEGER PRIMARY KEY,user TEXT,title TEXT,slug TEXT,status TEXT DEFAULT 'pending',created TEXT,reviewed_by TEXT);
+    CREATE TABLE IF NOT EXISTS auth_attempts(ip TEXT,action TEXT,ts INTEGER);
+    CREATE INDEX IF NOT EXISTS idx_submissions_status ON submissions(status,created);
+    CREATE INDEX IF NOT EXISTS idx_users_role_status ON users(role,status);""")
+
 def migrate(c):
     c.execute("""CREATE TABLE IF NOT EXISTS schema_migrations(version INTEGER PRIMARY KEY,name TEXT,checksum TEXT,applied_at TEXT,status TEXT)""")
     applied = {r['version']: r['checksum'] for r in c.execute('select * from schema_migrations')}
@@ -91,17 +104,30 @@ TOKENS = [  # three layers: primitive -> semantic -> component
  ('color.text.default','semantic','color','#111827'),('radius.md','primitive','radius','12px'),
  ('button.bg','component','color','{color.brand.primary}'),('button.radius','component','radius','{radius.md}'),
  ('space.md','primitive','spacing','24px'),('font.size.base','primitive','typography','16px')]
-PERMISSIONS = {
- 'admin': ['*'],
- 'editor': ['content.read','content.update','page.update','config.update','token.update','media.upload','release.publish'],
- 'viewer': ['content.read']}
+# 注册分级: guest(未登录) < user < member < contributor < editor < admin < super_admin; viewer 为旧版兼容角色
+ROLE_LEVELS = {'guest':0,'viewer':1,'user':1,'member':2,'contributor':3,'editor':4,'admin':5,'super_admin':6}
+ROLE_LABELS = {'guest':'游客','viewer':'只读用户(旧)','user':'注册用户','member':'活跃会员','contributor':'贡献者','editor':'编辑','admin':'管理员','super_admin':'超级管理员'}
+_BASE = ['template.browse','template.preview','content.read']
+_USER = _BASE + ['template.download','template.favorite','template.rating','comment.create','profile.update']
+_MEMBER = _USER + ['template.beta','submission.create']
+_CONTRIB = _MEMBER + ['submission.edit_own','badge.contributor']
+_EDITOR = _CONTRIB + ['content.update','page.update','config.update','token.update','media.upload','release.publish','submission.review','comment.moderate','audit.read']
+_ADMIN = _EDITOR + ['user.manage','content.delete']
+PERMISSIONS = {'guest':_BASE,'viewer':['content.read'],'user':_USER,'member':_MEMBER,
+ 'contributor':_CONTRIB,'editor':_EDITOR,'admin':_ADMIN,'super_admin':['*']}
+# 升级门槛(免费, 荣誉+贡献驱动): user->member 积分>=100 自动; 投稿审核通过 -> contributor; editor/admin/super_admin 人工授予
+POINTS = {'favorite':2,'rating':5,'submission_approved':50}
+MEMBER_POINTS = 100
 def seed():
     c = db(); migrate(c)
     if not c.execute("select 1 from users where name='admin'").fetchone():
         salt, h = hashpw(os.environ.get('ADMIN_PASSWORD', 'admin123'))
         c.execute("insert into users(name,salt,hash,role) values('admin',?,?,'admin')", (salt, h))
+    c.execute('delete from role_permissions')  # PERMISSIONS 为权威矩阵, 同步清理旧权限
     for role, perms in PERMISSIONS.items():
         for p in perms: c.execute('insert or ignore into role_permissions values(?,?)', (role, p))
+    # 旧版默认 admin 账号升为 super_admin(保留全权), 新建 admin 为受限管理员
+    c.execute("update users set role='super_admin' where name='admin' and role='admin'")
     if not c.execute("select 1 from settings where k='site'").fetchone():
         c.execute("insert into settings(k,v,version) values('site',?,1)", (json.dumps(DEFAULT_SITE, ensure_ascii=False),))
         c.execute("insert into pages(slug,title,schema,updated,schema_version,document_version) values('home','首页',?,datetime('now'),1,1)",

@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh"><head><meta charset="utf-8"><title>登录</title><link rel="stylesheet" href="/static/style.css"></head>
-<body><main style="max-width:420px"><h1>管理员登录</h1>
+<body><main style="max-width:420px"><h1>登录</h1><p>没有账号？<a href="/roles">注册并查看用户分级</a></p>
 <label>账号</label><input id="name" value="admin"><label>密码</label><input id="pw" type="password">
 <button class="btn" onclick="login()">登录</button><pre id="out"></pre></main><script>
 async function login(){const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name.value,password:pw.value})});
-if(r.ok)location='/admin';else out.textContent=(await r.json()).error}
+if(r.ok){const j=await r.clone().json().catch(()=>({}));location=['editor','admin','super_admin'].includes(j.role)?'/admin':'/roles'};else out.textContent=(await r.json()).error}
 pw.onkeydown=e=>{if(e.key=='Enter')login()}
 </script></body></html>
