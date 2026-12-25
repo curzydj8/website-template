@@ -5,7 +5,7 @@
  "brand": "微光基金会",
  "tagline": "每一份善意，都有回音",
  "description": "助学与乡村图书项目，财务公开。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "warm",
+  "styleName": "公益温暖·微光",
+  "palette": {
+   "bg": "#f7f5ee",
+   "ink": "#2f2a1c",
+   "accent": "#b7791f",
+   "accent2": "#ecdfc0"
+  },
+  "font": "serif",
+  "radius": 16,
+  "glyph": "微",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/nonprofit-charity.zip",
+ "thumbnail": "thumbs/nonprofit-charity.svg",
+ "screenshot": "thumbs/nonprofit-charity.png"
 }
