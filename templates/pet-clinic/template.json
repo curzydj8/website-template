@@ -5,7 +5,7 @@
  "brand": "安宠动物医院",
  "tagline": "毛孩子的健康管家",
  "description": "疫苗、绝育与内科诊疗，24 小时急诊。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "clinical",
+  "styleName": "宠物医院·安心绿",
+  "palette": {
+   "bg": "#eef7f2",
+   "ink": "#1d3026",
+   "accent": "#2e7d5b",
+   "accent2": "#cfe8da"
+  },
+  "font": "round",
+  "radius": 20,
+  "glyph": "安",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/pet-clinic.zip",
+ "thumbnail": "thumbs/pet-clinic.svg",
+ "screenshot": "thumbs/pet-clinic.png"
 }
