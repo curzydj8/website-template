@@ -5,7 +5,7 @@
  "brand": "稳进财富",
  "tagline": "先保本，再增值",
  "description": "家庭资产配置与保险规划咨询。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -16,7 +16,7 @@
  },
  "style": "居中 Center",
  "layout": 1,
- "accent": "#0f766e",
+ "accent": "#d4af37",
  "tags": [
   "法律金融",
   "理财顾问",
@@ -228,5 +228,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "fintech-dark",
+  "styleName": "财富稳健·深绿金",
+  "palette": {
+   "bg": "#0f2420",
+   "ink": "#e6f2ec",
+   "accent": "#d4af37",
+   "accent2": "#1a3831"
+  },
+  "font": "serif",
+  "radius": 8,
+  "glyph": "稳",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/finance-advisor.zip",
+ "thumbnail": "thumbs/finance-advisor.svg",
+ "screenshot": "thumbs/finance-advisor.png"
 }
