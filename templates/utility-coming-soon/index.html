@@ -50,10 +50,24 @@ html.dark{--bg:#101318;--ink:#eef1f6;--ac2:#232a36}
 @media(max-width:640px){.split,.side{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento div:first-child{grid-column:span 1}.grid{grid-template-columns:1fr}.hero{padding:40px 0 32px}nav{flex-direction:column;align-items:flex-start}.links{gap:12px}form{max-width:100%}.btn{display:block;text-align:center;margin:8px 0}.stats span{font-size:13px}section{padding:36px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{nav,footer,.filters,.cookie,.toolbtn{display:none!important}body{background:#fff;color:#000;font-size:12pt}}
+</style><style id="dx-redesign">
+:root{--bg:#171233;--ink:#efeaff;--ac:#a78bfa;--ac2:#2a2060}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+.card,.visual,input,textarea,select{border-radius:24px}
+.btn{border-radius:24px}
+.dx-banner{display:flex;align-items:center;gap:18px;padding:18px 0 2px;overflow:hidden}
+.dx-glyph{flex:0 0 auto;width:64px;height:64px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;background:var(--ac);border-radius:24px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.dx-marquee{white-space:nowrap;font-weight:800;letter-spacing:.14em;opacity:.55;font-size:13px;animation:dxslide 26s linear infinite}
+@keyframes dxslide{from{transform:translateX(0)}to{transform:translateX(-46%)}}
+.dx-style{font-size:12px;font-weight:700;letter-spacing:.18em;opacity:.65;text-transform:uppercase}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px)}
+body{background:radial-gradient(900px 500px at 15% -5%,#c7d2fe,transparent),radial-gradient(800px 480px at 90% 0,#bae6fd,transparent),var(--bg)} .card{background:rgba(255,255,255,.62);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 40px rgba(79,70,229,.14)} .hero{text-align:center} .hero p{margin-inline:auto} .center .stats,.stats{justify-content:center}
+@media(prefers-reduced-motion:reduce){.dx-marquee{animation:none}}
 </style></head>
 <body><a class="skip" href="#main">跳到正文</a><div class="wrap"><nav aria-label="主导航"><div class="logo">星尘工坊<i>.</i></div>
 <div class="links"><a href="#items" data-i18n="nav.items">推荐</a><a href="#contact" data-i18n="nav.contact">联系</a><a href="../index.html" data-i18n="nav.lib">模板库</a><button class="toolbtn" id="themeBtn" aria-label="切换深色模式">深色</button> <button class="toolbtn" id="langBtn" aria-label="Switch language">EN</button></div></nav>
-<main id="main"><div class="hero center"><span class="tag">工具状态页 › 工具页 › 即将上线</span><h1>新产品，正在路上</h1><p>留下邮箱，上线第一时间通知你。</p><a class="btn" href="#items" data-i18n="cta.start">立即开始</a> <a class="btn ghost" href="#contact" data-i18n="cta.contact">联系我们</a><div class="stats"><span>内测进行中</span><span>预计下季度上线</span><span>种子用户招募</span></div></div>
+<main id="main"><div class="dx-banner" aria-hidden="true"><div class="dx-glyph">星</div><div><div class="dx-style">星尘预告·紫色极光 · v2.0 原创设计</div><div class="dx-marquee">上线通知 · 进度展示 · 种子用户 · 星尘预告·紫色极光 · 上线通知 · 进度展示 · 种子用户 · 星尘预告·紫色极光</div></div></div><div class="hero center"><span class="tag">工具状态页 › 工具页 › 即将上线</span><h1>新产品，正在路上</h1><p>留下邮箱，上线第一时间通知你。</p><a class="btn" href="#items" data-i18n="cta.start">立即开始</a> <a class="btn ghost" href="#contact" data-i18n="cta.contact">联系我们</a><div class="stats"><span>内测进行中</span><span>预计下季度上线</span><span>种子用户招募</span></div></div>
 <section aria-label="核心服务"><h2><span data-i18n="sec.why" data-suffix="星尘工坊">为什么选择星尘工坊</span></h2><p class="sub">核心服务与能力</p><div class="grid"><div class="card"><h3>上线通知</h3><p class="meta">留下邮箱，上线第一时间通知你。</p></div><div class="card"><h3>进度展示</h3><p class="meta">留下邮箱，上线第一时间通知你。</p></div><div class="card"><h3>种子用户</h3><p class="meta">留下邮箱，上线第一时间通知你。</p></div></div></section>
 <section id="items" aria-label="精选推荐"><h2 data-i18n="sec.items">精选推荐</h2><p class="sub">可按分类筛选</p><div class="filters" role="group" aria-label="筛选"><button class="on" data-f="all">全部</button><button data-f="精选">精选</button><button data-f="热门">热门</button><button data-f="新品">新品</button><button data-f="推荐">推荐</button></div><div class="grid"><div class="card" data-cat="精选"><h3>种子用户招募</h3><p class="meta">首批名额 · 精选</p><p class="price">200 个</p></div><div class="card" data-cat="热门"><h3>内测申请</h3><p class="meta">问卷 · 热门</p><p class="price">开放中</p></div><div class="card" data-cat="新品"><h3>产品路线图</h3><p class="meta">公开 · 新品</p><p class="price">季度更新</p></div><div class="card" data-cat="推荐"><h3>媒体资料包</h3><p class="meta">下载 · 推荐</p><p class="price">PDF</p></div></div></section>
 <section class="faq" aria-label="常见问题"><h2 data-i18n="sec.faq">常见问题</h2><p class="sub">下单或预约前先看这里</p>
