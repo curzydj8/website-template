@@ -5,7 +5,7 @@
  "brand": "独立周刊",
  "tagline": "每周一封，讲清一个问题",
  "description": "商业、技术与个人成长的独立写作。",
- "version": "1.1.0",
+ "version": "2.0.0",
  "author": "Zhang Dawei / curzydj8",
  "license": "MIT",
  "original": true,
@@ -227,5 +227,23 @@
    ]
   }
  },
- "updatedAt": "2026-12-25"
+ "updatedAt": "2026-12-25",
+ "design": {
+  "archetype": "newsletter",
+  "styleName": "独立周刊·报纸栏",
+  "palette": {
+   "bg": "#fbf8f2",
+   "ink": "#2b2620",
+   "accent": "#b45309",
+   "accent2": "#ead9c2"
+  },
+  "font": "serif",
+  "radius": 4,
+  "glyph": "独",
+  "reference": "style direction only, inspired by site categories on crozz.me/globalhub; original implementation",
+  "version": "2.0.0"
+ },
+ "download": "downloads/creator-newsletter.zip",
+ "thumbnail": "thumbs/creator-newsletter.svg",
+ "screenshot": "thumbs/creator-newsletter.png"
 }
