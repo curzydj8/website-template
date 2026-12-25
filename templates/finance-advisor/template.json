@@ -1,0 +1,54 @@
+{
+ "id": "tpl-finance-advisor",
+ "slug": "finance-advisor",
+ "name": "理财顾问",
+ "brand": "稳进财富",
+ "tagline": "先保本，再增值",
+ "description": "家庭资产配置与保险规划咨询。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "行业服务站",
+  "secondary": "法律金融",
+  "tertiary": "理财顾问"
+ },
+ "style": "居中 Center",
+ "layout": 1,
+ "accent": "#0f766e",
+ "tags": [
+  "法律金融",
+  "理财顾问",
+  "行业服务站",
+  "资产配置",
+  "保险规划",
+  "退休规划"
+ ],
+ "features": [
+  "资产配置",
+  "保险规划",
+  "退休规划",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 91,
+  "qualityGrade": "B",
+  "complexity": "Low"
+ },
+ "preview": "finance-advisor/index.html",
+ "metaFile": "finance-advisor/template.json",
+ "updatedAt": "2026-12-25"
+}
