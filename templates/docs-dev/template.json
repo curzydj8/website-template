@@ -1,0 +1,54 @@
+{
+ "id": "tpl-docs-dev",
+ "slug": "docs-dev",
+ "name": "开发文档",
+ "brand": "DevDocs 示例",
+ "tagline": "五分钟接入，稳定上线",
+ "description": "API 参考、快速开始与最佳实践文档站。",
+ "version": "1.1.0",
+ "author": "Zhang Dawei / curzydj8",
+ "license": "MIT",
+ "original": true,
+ "category": {
+  "primary": "文档帮助",
+  "secondary": "文档",
+  "tertiary": "开发文档"
+ },
+ "style": "侧边栏 Sidebar",
+ "layout": 3,
+ "accent": "#0e7490",
+ "tags": [
+  "文档",
+  "开发文档",
+  "文档帮助",
+  "快速开始",
+  "API 参考",
+  "更新日志"
+ ],
+ "features": [
+  "快速开始",
+  "API 参考",
+  "更新日志",
+  "responsive",
+  "dark-mode",
+  "i18n-zh-en",
+  "seo-jsonld",
+  "wcag-focus",
+  "print",
+  "cookie-consent",
+  "form-honeypot"
+ ],
+ "compatibility": {
+  "framework": "HTML/CSS/JS",
+  "styling": "inline CSS",
+  "browsers": "Chrome/Safari/Firefox/Edge latest 2"
+ },
+ "metrics": {
+  "qualityScore": 93,
+  "qualityGrade": "A",
+  "complexity": "Medium"
+ },
+ "preview": "docs-dev/index.html",
+ "metaFile": "docs-dev/template.json",
+ "updatedAt": "2026-12-25"
+}
