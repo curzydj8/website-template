@@ -65,9 +65,16 @@ cache.set("k", {"a": 1}, ttl=60); cache.get("k")
 
 ## 已知缺口（如实标注）
 
-- PG/Redis 未做真实服务联调：本机无 Docker、未装 redis-py；PG 驱动本机有
-  psycopg2 但无 PG 服务。已验：PG 方言 SQL/DDL 生成、无驱动报错路径（mock）、
-  Redis 不可达回退。真连通需在有 PG/Redis 的环境再验一轮。
+- PG/Redis 已于 2026-12-26 在服务器真实联调通过：PostgreSQL 16.15
+  （psycopg 3.3.11）health/建表/插入/JSONB 查询；Redis 7（redis-py 8.2.1）
+  set/get/incr/TTL 过期/delete/get_or_set，backend 如实为 redis。
+  ORM 同轮真跑 PG：建表/save/filter/order_by/update/unique 冲突/delete；
+  抓出并修复 BoolField 给 PG BOOLEAN 传 1/0 的 DatatypeMismatch
+  （to_db 按方言转换）。微服务 compose 同日在服务器真跑：
+  gateway 聚合 auth/catalog(82)/analytics 健康全 ok，验后已 down -v。
+  OAuth 同日在服务器以自建真实 HTTP provider 验授权码+PKCE+state+
+  token 交换+userinfo 全链路；GitHub/Google 真实凭证未实测
+  （服务器无 OAuth 应用凭证，需站长创建后填入 .env 再验）。
 - ORM 为骨架级：无关系字段（FK/多对多）、无迁移生成、无连接池
   （PG 单连接+锁）、无事务上下文管理器。
 - 微服务无服务发现/分布式事务/跨服务鉴权校验，网关只透传凭证头。
