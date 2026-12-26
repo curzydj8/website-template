@@ -60,7 +60,7 @@ class Field:
             parts.append("UNIQUE")
         return " ".join(parts)
 
-    def to_db(self, value):
+    def to_db(self, value, dialect=None):
         return value
 
     def from_db(self, value):
@@ -98,8 +98,11 @@ class FloatField(Field):
 class BoolField(Field):
     sql_type = {"sqlite": "INTEGER", "postgres": "BOOLEAN"}
 
-    def to_db(self, value):
-        return None if value is None else (1 if value else 0)
+    def to_db(self, value, dialect=None):
+        if value is None:
+            return None
+        # PG BOOLEAN 只收 bool，传 1/0 会 DatatypeMismatch（2026-12-26 真机联调实测）
+        return bool(value) if dialect == "postgres" else (1 if value else 0)
 
     def from_db(self, value):
         return None if value is None else bool(value)
@@ -113,7 +116,7 @@ class DateTimeField(Field):
         super().__init__(**kw)
         self.auto_now_add = auto_now_add
 
-    def to_db(self, value):
+    def to_db(self, value, dialect=None):
         if isinstance(value, datetime):
             return value.isoformat()
         return value
@@ -122,7 +125,7 @@ class DateTimeField(Field):
 class JSONField(Field):
     sql_type = {"sqlite": "TEXT", "postgres": "JSONB"}
 
-    def to_db(self, value):
+    def to_db(self, value, dialect=None):
         if value is None or isinstance(value, str):
             return value
         return json.dumps(value, ensure_ascii=False)
@@ -267,7 +270,7 @@ class Query:
                 return ("1=1" if negate else "1=0"), []
             marks = ",".join([self._ph()] * len(values))
             frag = f"{col} {'NOT ' if negate else ''}IN ({marks})"
-            return frag, [field.to_db(v) for v in values]
+            return frag, [field.to_db(v, self.model._db.dialect) for v in values]
         if value is None and lookup == "exact":
             frag = f"{col} IS {'NOT ' if negate else ''}NULL"
             return frag, []
@@ -275,7 +278,7 @@ class Query:
         frag = f"{col} {op} {self._ph()}"
         if negate:
             frag = f"NOT ({frag})"
-        return frag, [field.to_db(value)]
+        return frag, [field.to_db(value, self.model._db.dialect)]
 
     def filter(self, **kw):
         for k, v in kw.items():
@@ -361,7 +364,7 @@ class Query:
             if k not in self.model._fields:
                 raise ValueError(f"{self.model.__name__} 无字段 {k!r}")
             sets.append(f'"{k}"={self._ph()}')
-            params.append(self.model._fields[k].to_db(v))
+            params.append(self.model._fields[k].to_db(v, self.model._db.dialect))
         where, wparams = self._where_sql()
         cur = self.model._db.execute(
             f'UPDATE "{self.model.table}" SET {",".join(sets)}{where}',
@@ -512,7 +515,7 @@ class Model(metaclass=ModelMeta):
                 if name == pk:
                     continue
                 sets.append(f'"{name}"={self._db.placeholder}')
-                params.append(field.to_db(getattr(self, name)))
+                params.append(field.to_db(getattr(self, name), self._db.dialect))
             params.append(getattr(self, pk))
             self._db.execute(
                 f'UPDATE "{self.table}" SET {",".join(sets)} '
@@ -522,7 +525,7 @@ class Model(metaclass=ModelMeta):
                  if not (n == pk and getattr(self, n) is None)]
         cols = ",".join(f'"{n}"' for n in names)
         marks = ",".join([self._db.placeholder] * len(names))
-        params = [self._fields[n].to_db(getattr(self, n)) for n in names]
+        params = [self._fields[n].to_db(getattr(self, n), self._db.dialect) for n in names]
         sql = f'INSERT INTO "{self.table}" ({cols}) VALUES ({marks})'
         if self._db.dialect == "postgres" and pk:
             sql += f' RETURNING "{pk}"'
