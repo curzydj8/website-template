@@ -51,7 +51,7 @@ class H(BaseHTTPRequestHandler):
     def user_row(self, c):
         tok = self.cookie('session')
         if not tok: return None
-        return c.execute('select u.name,u.role,u.email,u.status,u.points,u.must_change_password,u.email_verified from sessions s join users u on u.name=s.name where s.token=? and s.expires>?',
+        return c.execute("select u.name,u.role,u.email,u.status,u.points,u.must_change_password,u.email_verified from sessions s join users u on u.name=s.name where s.token=? and s.expires>? and coalesce(u.status,'active')='active'",  # 纵深防御: 停用/banned 残留 session 不认
                          (tok, int(time.time()))).fetchone()
     def can(self, c, perm):
         u = self.user_row(c)
@@ -169,6 +169,10 @@ class H(BaseHTTPRequestHandler):
                 salt, h = hashpw(secrets.token_hex(16))
                 c.execute("insert into users(name,salt,hash,role,email,status,points,created_at) values(?,?,?,'user',?,'active',0,datetime('now'))", (name, salt, h, str(info.get('email') or '')))
                 c.execute("insert into oauth_identities values(?,?,?,?,datetime('now'))", (prov_name, subject, name, str(info.get('email') or '')))
+            urow = c.execute('select status from users where name=?', (name,)).fetchone()
+            if not urow or (urow['status'] or 'active') != 'active':
+                audit(c, name, 'oauth.login.blocked', prov_name); c.commit()
+                return self.sendj({'error': '账号已被停用，请联系管理员'}, 403)
             tok2 = secrets.token_hex(32)
             c.execute('insert into sessions values(?,?,?)', (tok2, name, int(time.time()) + 7*86400))
             audit(c, name, 'oauth.login', prov_name); c.commit()
@@ -259,7 +263,10 @@ class H(BaseHTTPRequestHandler):
             return self.sendj(published_posts(c))
         if p.startswith('/api/posts/'):
             r = c.execute('select * from posts where id=?', (p.split('/')[-1],)).fetchone()
-            return self.sendj(dict(r) if r else {'error': 'not found'}, 200 if r else 404)
+            if not r: return self.sendj({'error': 'not found'}, 404)
+            if r['status'] != 'published' or (r['publish_at'] and r['publish_at'] > c.execute("select datetime('now')").fetchone()[0]):  # 草稿/归档/定时未发布仅 content.update 可读, 与 ?all=1 同口径(posts 无 author 列)
+                if not self.require(c, 'content.update'): return
+            return self.sendj(dict(r))
         if p == '/api/impact':
             return self.sendj(impact(c, q.get('node', ['theme.primary'])[0]))
         if p == '/api/deps':
@@ -619,8 +626,11 @@ class H(BaseHTTPRequestHandler):
                              on conflict(name) do update set salt=excluded.salt,hash=excluded.hash,role=excluded.role,
                              must_change_password=excluded.must_change_password''',
                           (d['name'], salt, h, d['role'], must))
-                audit(c, u['name'], 'user.upsert', d['name'], d['role']); c.commit()
-                return self.sendj({'ok': True, 'name': d['name'], 'role': d['role'], 'mustChangePassword': bool(must)})
+                revoked = 0
+                if existing:  # 管理员重置密码/改角色: 吊销目标全部旧会话, 与自助改密/邮件重置同口径
+                    revoked = c.execute('delete from sessions where name=?', (d['name'],)).rowcount
+                audit(c, u['name'], 'user.upsert', d['name'], f"{d['role']} revokedSessions={revoked}"); c.commit()
+                return self.sendj({'ok': True, 'name': d['name'], 'role': d['role'], 'mustChangePassword': bool(must), 'revokedSessions': revoked})
             if p == '/api/comments':
                 d = self.body(); slug = str(d.get('slug', '')).strip()[:80]; text = str(d.get('body', '')).strip()
                 if d.get('website'): return self.sendj({'error': '评论被拒绝'}, 400)
