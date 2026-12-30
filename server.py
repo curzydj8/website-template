@@ -81,6 +81,10 @@ class H(BaseHTTPRequestHandler):
 
     def perms_of(self, c, role):
         return sorted({r[0] for r in c.execute('select permission from role_permissions where role=?', (role,))})
+    def valid_template_slug(self, slug):
+        # 评分/收藏积分只认真实模板目录, 防假 slug 刷分 (Day2 H2)
+        return bool(re.fullmatch(r'[a-z0-9\-]{1,80}', slug or '')) and \
+            os.path.isdir(os.path.join(ROOT, 'templates', slug))
     def award(self, c, name, pts, why):
         c.execute('update users set points=coalesce(points,0)+? where name=?', (pts, name))
         row = c.execute('select role,points from users where name=?', (name,)).fetchone()
@@ -665,20 +669,36 @@ class H(BaseHTTPRequestHandler):
             if p == '/api/favorites':
                 d = self.body(); slug = str(d.get('slug', ''))[:80]
                 if not slug: return self.sendj({'error': 'slug required'}, 400)
-                if c.execute('select 1 from favorites where user=? and slug=?', (u['name'], slug)).fetchone():
-                    c.execute('delete from favorites where user=? and slug=?', (u['name'], slug))
-                    pts, dem = self.deduct(c, u['name'], POINTS['favorite'], f'unfavorite:{slug}'); c.commit()
-                    return self.sendj({'ok': True, 'favorited': False, 'points': pts, 'demoted': dem})
-                c.execute("insert into favorites values(?,?,datetime('now'))", (u['name'], slug))
-                pts, prom = self.award(c, u['name'], POINTS['favorite'], f'favorite:{slug}'); c.commit()
-                return self.sendj({'ok': True, 'favorited': True, 'points': pts, 'promoted': prom})
+                if not self.valid_template_slug(slug): return self.sendj({'error': '模板不存在'}, 400)
+                # BEGIN IMMEDIATE 串行化查+写+奖扣, 防并发 PK 冲突断连/错账 (Day2 H4)
+                c.execute('BEGIN IMMEDIATE')
+                try:
+                    if c.execute('select 1 from favorites where user=? and slug=?', (u['name'], slug)).fetchone():
+                        c.execute('delete from favorites where user=? and slug=?', (u['name'], slug))
+                        pts, dem = self.deduct(c, u['name'], POINTS['favorite'], f'unfavorite:{slug}'); c.commit()
+                        return self.sendj({'ok': True, 'favorited': False, 'points': pts, 'demoted': dem})
+                    cur = c.execute("insert or ignore into favorites values(?,?,datetime('now'))", (u['name'], slug))
+                    if cur.rowcount != 1:  # 并发已收藏: 不重复发奖, 返回当前态
+                        c.commit(); return self.sendj({'ok': True, 'favorited': True, 'points': u['points'] or 0, 'promoted': None})
+                    pts, prom = self.award(c, u['name'], POINTS['favorite'], f'favorite:{slug}'); c.commit()
+                    return self.sendj({'ok': True, 'favorited': True, 'points': pts, 'promoted': prom})
+                except Exception:
+                    c.rollback(); raise
             if p == '/api/ratings':
                 d = self.body(); slug = str(d.get('slug', ''))[:80]; score = d.get('score')
                 if not slug or score not in (1, 2, 3, 4, 5): return self.sendj({'error': 'score 1-5'}, 400)
-                first = not c.execute('select 1 from ratings where user=? and slug=?', (u['name'], slug)).fetchone()
-                c.execute("insert or replace into ratings values(?,?,?,datetime('now'))", (u['name'], slug, score))
-                pts, prom = (self.award(c, u['name'], POINTS['rating'], f'rating:{slug}') if first else (u['points'] or 0, None))
-                c.commit(); return self.sendj({'ok': True, 'points': pts, 'promoted': prom})
+                if not self.valid_template_slug(slug): return self.sendj({'error': '模板不存在'}, 400)
+                # 原子首次判定: insert-or-ignore 的 rowcount 决定是否发奖, 并发同 slug 只奖一次 (Day2 H1)
+                c.execute('BEGIN IMMEDIATE')
+                try:
+                    cur = c.execute("insert or ignore into ratings values(?,?,?,datetime('now'))", (u['name'], slug, score))
+                    first = cur.rowcount == 1
+                    if not first:
+                        c.execute('update ratings set score=? where user=? and slug=?', (score, u['name'], slug))
+                    pts, prom = (self.award(c, u['name'], POINTS['rating'], f'rating:{slug}') if first else (u['points'] or 0, None))
+                    c.commit(); return self.sendj({'ok': True, 'points': pts, 'promoted': prom})
+                except Exception:
+                    c.rollback(); raise
             if p == '/api/submissions':
                 d = self.body(); title = str(d.get('title', '')).strip()[:120]; slug = str(d.get('slug', '')).strip()[:80]
                 if not title or not re.fullmatch(r'[a-z0-9\-]{2,80}', slug):
@@ -690,9 +710,12 @@ class H(BaseHTTPRequestHandler):
             if p.startswith('/api/submissions/') and p.endswith('/review'):
                 sid = p.split('/')[-2]; d = self.body(); approve = bool(d.get('approve'))
                 r = c.execute('select * from submissions where id=?', (sid,)).fetchone()
-                if not r or r['status'] != 'pending': return self.sendj({'error': '投稿不存在或已审核'}, 404)
-                c.execute('update submissions set status=?,reviewed_by=? where id=?',
-                          ('approved' if approve else 'rejected', u['name'], sid))
+                if not r: return self.sendj({'error': '投稿不存在或已审核'}, 404)
+                # 条件更新原子抢占 pending: 并发 approve 只过一次、只奖一次 (Day2 H3)
+                cur = c.execute("update submissions set status=?,reviewed_by=? where id=? and status='pending'",
+                                ('approved' if approve else 'rejected', u['name'], sid))
+                if cur.rowcount != 1:
+                    c.rollback(); return self.sendj({'error': '投稿不存在或已审核'}, 404)
                 prom = None
                 if approve:
                     _, prom = self.award(c, r['user'], POINTS['submission_approved'], f'submission:{r["slug"]}')
