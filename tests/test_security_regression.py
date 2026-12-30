@@ -33,6 +33,8 @@ def verify_state(a, b): return True
 def exchange_code(prov, code, code_verifier=""): return {"access_token": "mock"}
 def fetch_userinfo(prov, access): return {"subject": "banned-subject-1", "login": "banneduser"}
 """)
+        for slug in ("auth-roles", "blog-tech", "blog-personal"):  # 真实模板目录 (slug 校验)
+            os.makedirs(os.path.join(cls.work, "templates", slug), exist_ok=True)
         os.makedirs(os.path.join(cls.work, "data"), exist_ok=True)
         os.makedirs(os.path.join(cls.work, "uploads"), exist_ok=True)
         env = dict(os.environ, SITE_DB=os.path.join(cls.work, "data/site.db"),
@@ -102,6 +104,68 @@ def fetch_userinfo(prov, access): return {"subject": "banned-subject-1", "login"
             code, sc = e.code, (e.headers.get("Set-Cookie", "") if e.headers else "")
         self.assertEqual(code, 403)
         self.assertNotIn("session=", sc)
+
+    # ---- 2026-12-30 Day2 竞态回归 ----
+    def make_user(self, name, role="user"):
+        self.assertEqual(self.write("/api/users",
+            {"name": name, "password": "UserPass123", "role": role})[0], 200)
+        s, _, sc = req("POST", "/api/login", {"name": name, "password": "UserPass123"})
+        self.assertEqual(s, 200)
+        sess = sc.split(";")[0]
+        _, body, _ = req("GET", "/api/csrf", cookie=sess)
+        csrf = json.loads(body)["csrf"]
+        return sess + "; csrf=" + csrf, csrf
+
+    def points_of(self, name):
+        db = sqlite3.connect(os.path.join(self.work, "data/site.db"))
+        v = db.execute("select coalesce(points,0) from users where name=?", (name,)).fetchone()[0]
+        db.close(); return v
+
+    def burst(self, n, fn):
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+        bar = threading.Barrier(n)
+        def run(i):
+            bar.wait(timeout=10); return fn(i)
+        with ThreadPoolExecutor(max_workers=n) as ex:
+            return list(ex.map(run, range(n)))
+
+    def test_fake_slug_no_points(self):
+        ck, cf = self.make_user("fakeuser")
+        for i in range(20):
+            s, _, _ = req("POST", "/api/ratings", {"slug": f"nonexistent-{i}", "score": 5}, ck, cf)
+            self.assertEqual(s, 400)
+            s, _, _ = req("POST", "/api/favorites", {"slug": f"nonexistent-{i}"}, ck, cf)
+            self.assertEqual(s, 400)
+        self.assertEqual(self.points_of("fakeuser"), 0)
+
+    def test_concurrent_rating_awards_once(self):
+        ck, cf = self.make_user("raceuser")
+        res = self.burst(16, lambda i: req("POST", "/api/ratings",
+                                           {"slug": "auth-roles", "score": 5}, ck, cf)[0])
+        self.assertTrue(all(s == 200 for s in res), res)
+        self.assertEqual(self.points_of("raceuser"), 5)
+
+    def test_concurrent_favorite_no_disconnect(self):
+        ck, cf = self.make_user("favrace")
+        res = self.burst(16, lambda i: req("POST", "/api/favorites",
+                                           {"slug": "blog-tech"}, ck, cf)[0])
+        self.assertTrue(all(s == 200 for s in res), res)  # 无连接断开/500
+        db = sqlite3.connect(os.path.join(self.work, "data/site.db"))
+        n = db.execute("select count(*) from favorites where user='favrace'").fetchone()[0]
+        db.close()
+        # toggle 语义: 积分与收藏态一致 (收藏=+2, 未收藏=0)
+        self.assertEqual(self.points_of("favrace"), 2 if n else 0)
+
+    def test_concurrent_review_awards_once(self):
+        ack, acf = self.make_user("author1", "member")
+        s, body, _ = req("POST", "/api/submissions",
+                         {"title": "t", "slug": "author1-tpl"}, ack, acf)
+        self.assertEqual(s, 200); sid = json.loads(body)["id"]
+        res = self.burst(16, lambda i: req("POST", f"/api/submissions/{sid}/review",
+                                           {"approve": True}, self.admin_c, self.csrf)[0])
+        self.assertEqual(res.count(200), 1, res)
+        self.assertEqual(self.points_of("author1"), 50)
 
 if __name__ == "__main__":
     unittest.main()
