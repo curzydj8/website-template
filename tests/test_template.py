@@ -262,24 +262,24 @@ class TestHTTP(unittest.TestCase):
         def set_points(n):
             c = db(); c.execute('update users set points=? where name=?', (n, 'favuser')); c.commit(); c.close()
         set_points(98)
-        code, b, _ = req('POST', '/api/favorites', {'slug': 'sec-fav'}, uc, ucsrf)
+        code, b, _ = req('POST', '/api/favorites', {'slug': 'auth-roles'}, uc, ucsrf)
         self.assertEqual((b['points'], b['promoted']), (100, 'member'))
         self.assertEqual(req('GET', '/api/me', cookie=uc)[1]['role'], 'member')
         # 取消收藏扣回 +2 且跌破 100 降回 user; 再循环一轮净收益为 0(刷不了分)
-        code, b, _ = req('POST', '/api/favorites', {'slug': 'sec-fav'}, uc, ucsrf)
+        code, b, _ = req('POST', '/api/favorites', {'slug': 'auth-roles'}, uc, ucsrf)
         self.assertEqual((b['favorited'], b['points'], b['demoted']), (False, 98, 'user'))
         self.assertEqual(req('GET', '/api/me', cookie=uc)[1]['role'], 'user')
-        req('POST', '/api/favorites', {'slug': 'sec-fav'}, uc, ucsrf)
-        code, b, _ = req('POST', '/api/favorites', {'slug': 'sec-fav'}, uc, ucsrf)
+        req('POST', '/api/favorites', {'slug': 'auth-roles'}, uc, ucsrf)
+        code, b, _ = req('POST', '/api/favorites', {'slug': 'auth-roles'}, uc, ucsrf)
         self.assertEqual(b['points'], 98)
         # 扣回不低于 0
-        req('POST', '/api/favorites', {'slug': 'sec-fav2'}, uc, ucsrf)  # 100 -> member
+        req('POST', '/api/favorites', {'slug': 'blog-tech'}, uc, ucsrf)  # 100 -> member
         set_points(1)
-        code, b, _ = req('POST', '/api/favorites', {'slug': 'sec-fav2'}, uc, ucsrf)
+        code, b, _ = req('POST', '/api/favorites', {'slug': 'blog-tech'}, uc, ucsrf)
         self.assertEqual((b['points'], b['demoted']), (0, 'user'))
         # 评分仍只首次加分
-        self.assertEqual(req('POST', '/api/ratings', {'slug': 'sec-fav', 'score': 5}, uc, ucsrf)[1]['points'], 5)
-        self.assertEqual(req('POST', '/api/ratings', {'slug': 'sec-fav', 'score': 4}, uc, ucsrf)[1]['points'], 5)
+        self.assertEqual(req('POST', '/api/ratings', {'slug': 'auth-roles', 'score': 5}, uc, ucsrf)[1]['points'], 5)
+        self.assertEqual(req('POST', '/api/ratings', {'slug': 'auth-roles', 'score': 4}, uc, ucsrf)[1]['points'], 5)
 
     def test_sec4_seed_super_only_on_first_creation(self):
         import subprocess, sqlite3
