@@ -17,6 +17,7 @@ seed()
 MAXUP = 5 * 1024 * 1024; IMGEXT = {'.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg'}
 
 class H(BaseHTTPRequestHandler):
+    timeout = 30  # socket 超时, 防慢速挂线程 (Day3)
     def log_message(self, *a): pass
     def send_response(self, code, message=None):
         super().send_response(code, message)
@@ -41,15 +42,43 @@ class H(BaseHTTPRequestHandler):
         d = s.encode(); self.send_response(code); self.send_header('Content-Type', 'text/html;charset=utf-8')
         for k, v in (headers or {}).items(): self.send_header(k, v)
         self.send_header('Content-Length', len(d)); self.end_headers(); self.wfile.write(d)
+    MAX_BODY = 1024 * 1024
+    def content_length(self, limit=None):
+        # 统一 CL 校验 (Day3): 重复/TE并存/负数/非法一律 400, 超限 413
+        vals = self.headers.get_all('Content-Length') or []
+        if self.headers.get('Transfer-Encoding') is not None:
+            raise ValueError('transfer-encoding not supported')
+        if len(vals) > 1: raise ValueError('duplicate content-length')
+        if not vals: return 0
+        v = vals[0].strip()
+        if not re.fullmatch(r'(0|[1-9][0-9]*)', v): raise ValueError('bad content-length')
+        n = int(v)
+        if limit is not None and n > limit: raise OverflowError('payload too large')
+        return n
     def body(self):
-        n = int(self.headers.get('Content-Length', 0))
+        n = self.content_length(self.MAX_BODY)
         raw = self.rfile.read(n) if n else b'{}'
+        if len(raw) != n: raise ValueError('truncated body')
         return json.loads(raw or b'{}')
     def cookie(self, name):
-        m = re.search(rf'{name}=([A-Za-z0-9_\-]+)', self.headers.get('Cookie', ''))
-        return m.group(1) if m else None
+        # 分段精确名解析 (Day3): 防 xsession/foo=session= 影子顶替
+        for part in self.headers.get('Cookie', '').split(';'):
+            k, eq, v = part.strip().partition('=')
+            if eq and k == name and re.fullmatch(r'[A-Za-z0-9_\-]+', v): return v
+        return None
+    def secure_cookies(self):
+        env = os.environ.get('COOKIE_SECURE', '')
+        if env in ('1', '0'): return env == '1'
+        return self.headers.get('X-Forwarded-Proto', '').split(',')[0].strip() == 'https'
+    def session_cookie(self, tok, max_age=604800):
+        # https 下 __Host- 前缀+Secure 防子域 tossing; 本地 http 回退普通名
+        if self.secure_cookies():
+            return f'__Host-session={tok}; HttpOnly; Secure; Path=/; SameSite=Lax; Max-Age={max_age}'
+        return f'session={tok}; HttpOnly; Path=/; SameSite=Lax; Max-Age={max_age}'
+    def session_token(self):
+        return self.cookie('__Host-session') if self.secure_cookies() else self.cookie('session')
     def user_row(self, c):
-        tok = self.cookie('session')
+        tok = self.session_token()
         if not tok: return None
         return c.execute("select u.name,u.role,u.email,u.status,u.points,u.must_change_password,u.email_verified from sessions s join users u on u.name=s.name where s.token=? and s.expires>? and coalesce(u.status,'active')='active'",  # 纵深防御: 停用/banned 残留 session 不认
                          (tok, int(time.time()))).fetchone()
@@ -104,6 +133,20 @@ class H(BaseHTTPRequestHandler):
         audit(c, name, 'points.deduct', why, f'-{pts} total={row["points"]}' + (f' demoted={demoted}' if demoted else ''))
         return row['points'], demoted
 
+    def parse_request(self):
+        if not super().parse_request(): return False
+        try: self.content_length(MAXUP + 65536)
+        except OverflowError:
+            self.sendj({'error': 'payload too large'}, 413); return False
+        except ValueError as e:
+            self.sendj({'error': str(e)}, 400); return False
+        return True
+    def handle_one_request(self):
+        try: super().handle_one_request()
+        except (ValueError, OverflowError) as e:
+            try: self.sendj({'error': str(e)}, 413 if isinstance(e, OverflowError) else 400)
+            except Exception: pass
+        except (TimeoutError, ConnectionError): pass
     # ---------- GET ----------
     def do_GET(self):
         u = urlparse(self.path); p = u.path; q = parse_qs(u.query); c = db()
@@ -181,7 +224,7 @@ class H(BaseHTTPRequestHandler):
             c.execute('insert into sessions values(?,?,?)', (tok2, name, int(time.time()) + 7*86400))
             audit(c, name, 'oauth.login', prov_name); c.commit()
             self.send_response(302); self.send_header('Location', '/')
-            self.send_header('Set-Cookie', f'session={tok2}; HttpOnly; Path=/; SameSite=Lax; Max-Age=604800')
+            self.send_header('Set-Cookie', self.session_cookie(tok2))
             self.end_headers(); return
         if p == '/reset-password':
             return self.sendf(os.path.join(ROOT, 'public', 'reset-password.html'))
@@ -431,7 +474,7 @@ class H(BaseHTTPRequestHandler):
         p = urlparse(self.path).path; c = db()
         try:
             if p == '/api/analytics/event':
-                raw_len = int(self.headers.get('Content-Length', 0))
+                raw_len = self.content_length(4096) if False else self.content_length()
                 if raw_len > 4096: return self.sendj({'error': 'payload too large'}, 413)
                 d = self.body()
                 try:
@@ -476,7 +519,7 @@ class H(BaseHTTPRequestHandler):
                               (email, r['mode'], 1 if r['sent'] else 0))
                 c.commit()
                 return self.sendj({'ok': True, 'user': name, 'role': 'user', 'label': ROLE_LABELS['user']}, headers={
-                    'Set-Cookie': f'session={tok}; HttpOnly; Path=/; SameSite=Lax; Max-Age=604800'})
+                    'Set-Cookie': self.session_cookie(tok)})
             if p == '/api/login':
                 if not oauth_mod.password_login_allowed(): return self.sendj({'error': 'forced oauth: password login disabled'}, 403)
                 ip = self.client_address[0]; now = int(time.time())
@@ -496,7 +539,7 @@ class H(BaseHTTPRequestHandler):
                 audit(c, r['name'], 'login', ip); c.commit()
                 return self.sendj({'ok': True, 'user': r['name'], 'role': r['role'],
                                    'mustChangePassword': bool(r['must_change_password'])}, headers={
-                    'Set-Cookie': f'session={tok}; HttpOnly; Path=/; SameSite=Lax; Max-Age=604800'})
+                    'Set-Cookie': self.session_cookie(tok)})
             if p == '/api/email/verify':
                 d = self.body(); token = str(d.get('token', ''))
                 th = hashlib.sha256(token.encode()).hexdigest()
@@ -589,9 +632,9 @@ class H(BaseHTTPRequestHandler):
             u = self.guard_write(c, perm)
             if not u: return
             if p == '/api/logout':
-                tok = self.cookie('session')
+                tok = self.session_token()
                 if tok: c.execute('delete from sessions where token=?', (tok,)); c.commit()
-                return self.sendj({'ok': True}, headers={'Set-Cookie': 'session=; HttpOnly; Path=/; Max-Age=0'})
+                return self.sendj({'ok': True}, headers={'Set-Cookie': self.session_cookie('', 0)})
             if p == '/api/password':
                 d = self.body(); pw = str(d.get('password', ''))
                 old = str(d.get('oldPassword') or d.get('currentPassword') or d.get('old_password') or '')
@@ -665,7 +708,7 @@ class H(BaseHTTPRequestHandler):
                     c.execute(f'delete from {tbl} where {"name" if tbl=="sessions" else "user"}=?', (u['name'],))
                 c.execute('delete from users where name=?', (u['name'],))
                 audit(c, u['name'], 'me.delete', u['name']); c.commit()
-                return self.sendj({'ok': True}, headers={'Set-Cookie': 'session=; HttpOnly; Path=/; Max-Age=0'})
+                return self.sendj({'ok': True}, headers={'Set-Cookie': self.session_cookie('', 0)})
             if p == '/api/favorites':
                 d = self.body(); slug = str(d.get('slug', ''))[:80]
                 if not slug: return self.sendj({'error': 'slug required'}, 400)
@@ -738,7 +781,7 @@ class H(BaseHTTPRequestHandler):
                 return self.sendj({'ok': True, 'name': target, 'status': status})
             if p == '/api/upload':
                 return self._upload(c, u)
-            d = self.body() if int(self.headers.get('Content-Length', 0)) else {}
+            d = self.body() if self.content_length() else {}
             if p == '/api/posts':
                 cur = c.execute("insert into posts(title,body,cover,created,status,publish_at) values(?,?,?,datetime('now'),?,?)",
                                 (d['title'], d.get('body', ''), d.get('cover', ''), d.get('status', 'published'), d.get('publish_at')))
@@ -805,7 +848,7 @@ class H(BaseHTTPRequestHandler):
             return self.sendj({'error': '404'}, 404)
         finally: c.close()
     def _upload(self, c, u):
-        n = int(self.headers.get('Content-Length', 0))
+        n = self.content_length(MAXUP + 65536)
         if n > MAXUP: return self.sendj({'error': '文件超过5MB'}, 413)
         raw = self.rfile.read(n); ct = self.headers.get('Content-Type', '')
         m = re.search(r'boundary=(.+)', ct)
