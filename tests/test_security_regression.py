@@ -169,3 +169,65 @@ def fetch_userinfo(prov, access): return {"subject": "banned-subject-1", "login"
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestDay3Protocol20261231(unittest.TestCase):
+    # 复用上一类的服务 (同端口, 类按字母序? unittest 按定义序) — 独立起服务更稳
+    @classmethod
+    def setUpClass(cls):
+        import socket as _s
+        cls.sock_mod = _s
+        # 若上一类服务已停, 本类自起
+        cls.work = tempfile.mkdtemp(prefix="wt-day3-")
+        shutil.copytree(SRC, cls.work, dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns("__pycache__","data","uploads","backups","dist",".git","templates"))
+        for slug in ("auth-roles","blog-tech"):
+            os.makedirs(os.path.join(cls.work,"templates",slug), exist_ok=True)
+        os.makedirs(os.path.join(cls.work,"data"), exist_ok=True)
+        os.makedirs(os.path.join(cls.work,"uploads"), exist_ok=True)
+        env = dict(os.environ, SITE_DB=os.path.join(cls.work,"data/site.db"), PORT="18897", ADMIN_PASSWORD="AdminPass123")
+        cls.proc = subprocess.Popen([sys.executable,"server.py"], cwd=cls.work, env=env,
+                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _ in range(50):
+            try:
+                r=urllib.request.Request("http://127.0.0.1:18897/api/me")
+                with urllib.request.urlopen(r, timeout=5) as resp:
+                    if resp.status==200: break
+            except Exception: time.sleep(0.2)
+        # login admin
+        r=urllib.request.Request("http://127.0.0.1:18897/api/login", method="POST",
+            data=json.dumps({"name":"admin","password":"AdminPass123"}).encode(),
+            headers={"Content-Type":"application/json"})
+        with urllib.request.urlopen(r, timeout=5) as resp:
+            cls.admin = resp.headers.get("Set-Cookie","").split(";")[0]
+    @classmethod
+    def tearDownClass(cls):
+        cls.proc.terminate(); shutil.rmtree(cls.work, ignore_errors=True)
+    def raw(self, payload):
+        s=self.sock_mod.create_connection(("127.0.0.1",18897), timeout=5)
+        s.sendall(payload); s.settimeout(5); data=b""
+        try:
+            while b"\r\n\r\n" not in data or len(data)<200:
+                chunk=s.recv(4096)
+                if not chunk: break
+                data+=chunk
+                if b"\r\n\r\n" in data and len(data)>150: break
+        except Exception: pass
+        s.close(); return data.decode("utf-8","ignore")
+    def me(self, cookie):
+        r=urllib.request.Request("http://127.0.0.1:18897/api/me", headers={"Cookie":cookie})
+        with urllib.request.urlopen(r, timeout=5) as resp: return resp.read().decode()
+    def test_cookie_shadow_rejected(self):
+        tok=self.admin.split("=",1)[1]
+        self.assertIn('"admin"', self.me(self.admin))
+        self.assertNotIn('"admin"', self.me(f"xsession={tok}"))
+        self.assertNotIn('"admin"', self.me(f"foo=session={tok}"))
+        self.assertIn('"admin"', self.me(f"xsession=deadbeef; session={tok}"))
+    def test_bad_content_length(self):
+        for payload in [b"POST /api/login HTTP/1.1\r\nHost: x\r\nContent-Length: 2\r\nContent-Length: 2\r\n\r\n{}",
+                        b"POST /api/login HTTP/1.1\r\nHost: x\r\nContent-Length: -1\r\n\r\n",
+                        b"POST /api/login HTTP/1.1\r\nHost: x\r\nContent-Length: abc\r\n\r\n",
+                        b"POST /api/login HTTP/1.1\r\nHost: x\r\nContent-Length: +2\r\n\r\n{}",
+                        b"POST /api/login HTTP/1.1\r\nHost: x\r\nContent-Length: 2\r\nTransfer-Encoding: chunked\r\n\r\n{}"]:
+            self.assertIn(" 400", self.raw(payload).split("\r\n")[0], payload)
+        big=b"POST /api/login HTTP/1.1\r\nHost: x\r\nContent-Length: 99999999\r\n\r\n"
+        self.assertIn(" 413", self.raw(big).split("\r\n")[0])
