@@ -56,10 +56,26 @@ class H(BaseHTTPRequestHandler):
         if limit is not None and n > limit: raise OverflowError('payload too large')
         return n
     def body(self):
+        # 入口限深64+必须dict+拒绝NaN/Infinity (Day4): 深嵌套在解析前拦截, 防C解析器与Python递归深度差
         n = self.content_length(self.MAX_BODY)
         raw = self.rfile.read(n) if n else b'{}'
         if len(raw) != n: raise ValueError('truncated body')
-        return json.loads(raw or b'{}')
+        depth = 0; in_str = False; esc = False
+        for ch in raw.decode('utf-8', 'replace'):
+            if in_str:
+                if esc: esc = False
+                elif ch == '\\': esc = True
+                elif ch == '"': in_str = False
+            elif ch == '"': in_str = True
+            elif ch in '[{':
+                depth += 1
+                if depth > 64: raise ValueError('json too deep')
+            elif ch in ']}': depth -= 1
+        def _reject(x): raise ValueError(f'invalid constant {x}')
+        try: d = json.loads(raw or b'{}', parse_constant=_reject)
+        except RecursionError: raise ValueError('json too deep')
+        if not isinstance(d, dict): raise ValueError('body must be object')
+        return d
     def cookie(self, name):
         # 分段精确名解析 (Day3): 防 xsession/foo=session= 影子顶替
         for part in self.headers.get('Cookie', '').split(';'):
@@ -89,14 +105,20 @@ class H(BaseHTTPRequestHandler):
         return '*' in perms or perm in perms
     # 强制改密期间唯一放行的接口: 改密本身 + 登出(/api/me、/api/csrf 不经 require, 天然放行)
     MUST_CHANGE_ALLOW = ('/api/password', '/api/logout')
+    def drain_body(self):
+        # guard 失败前排空请求体, 防未读数据 RST 吞响应 (Day4 C1)
+        try:
+            n = self.content_length(self.MAX_BODY)
+            if n: self.rfile.read(n)
+        except Exception: pass
     def require(self, c, perm=None):
         u = self.user_row(c)
-        if not u: self.sendj({'error': 'unauthorized', 'login': '/login'}, 401); return None
+        if not u: self.drain_body(); self.sendj({'error': 'unauthorized', 'login': '/login'}, 401); return None
         if u['must_change_password'] and urlparse(self.path).path not in self.MUST_CHANGE_ALLOW:
-            self.sendj({'error': 'must_change_password', 'message': '首次登录必须先修改默认密码',
+            self.drain_body(); self.sendj({'error': 'must_change_password', 'message': '首次登录必须先修改默认密码',
                         'changePassword': '/change-password'}, 403); return None
         if perm and not self.can(c, perm):
-            self.sendj({'error': 'forbidden', 'need': perm, 'role': u['role']}, 403); return None
+            self.drain_body(); self.sendj({'error': 'forbidden', 'need': perm, 'role': u['role']}, 403); return None
         return u
     def csrf_ok(self):
         # Stage 10: double-submit cookie for all writes except login
@@ -105,7 +127,7 @@ class H(BaseHTTPRequestHandler):
         u = self.require(c, perm)
         if not u: return None
         if not self.csrf_ok():
-            self.sendj({'error': 'csrf token missing/invalid'}, 403); return None
+            self.drain_body(); self.sendj({'error': 'csrf token missing/invalid'}, 403); return None
         return u
 
     def perms_of(self, c, role):
@@ -147,6 +169,9 @@ class H(BaseHTTPRequestHandler):
             try: self.sendj({'error': str(e)}, 413 if isinstance(e, OverflowError) else 400)
             except Exception: pass
         except (TimeoutError, ConnectionError): pass
+        except Exception as e:  # 异常兜底400不断连 (Day4)
+            try: self.sendj({'error': 'bad request'}, 400)
+            except Exception: pass
     # ---------- GET ----------
     def do_GET(self):
         u = urlparse(self.path); p = u.path; q = parse_qs(u.query); c = db()
@@ -403,6 +428,7 @@ class H(BaseHTTPRequestHandler):
                           (json.dumps(d, ensure_ascii=False), cur['_version'] + 1))
                 record_change(c, 'A', 'config:site', u['name'], json.dumps([x['path'] for x in diff]))
                 audit(c, u['name'], 'config.update', 'site', json.dumps(diff, ensure_ascii=False))
+                resolved_config(c)  # 先算resolved再commit, 崩溃不落库 (Day4)
                 c.commit(); return self.sendj({'ok': True, 'site': get_site(c), 'changedPaths': [x['path'] for x in diff]})
             if p.startswith('/api/config/'):
                 u = self.guard_write(c, 'config.update')
@@ -411,7 +437,8 @@ class H(BaseHTTPRequestHandler):
                 c.execute("insert or replace into config_layers(scope,key,value,version) values(?,'site',?,1)",
                           (scope, json.dumps(d, ensure_ascii=False)))
                 record_change(c, 'A', f'config:{scope}', u['name']); audit(c, u['name'], 'config.layer', scope)
-                c.commit(); return self.sendj({'ok': True, 'resolved': resolved_config(c, scope[5:] if scope.startswith('page:') else None)})
+                resolved = resolved_config(c, scope[5:] if scope.startswith('page:') else None)  # 先算再commit (Day4)
+                c.commit(); return self.sendj({'ok': True, 'resolved': resolved})
             if p.startswith('/api/tokens/'):
                 u = self.guard_write(c, 'token.update')
                 if not u: return
@@ -617,7 +644,9 @@ class H(BaseHTTPRequestHandler):
                 audit(c, row['name'], 'password.reset', row['name']); c.commit()
                 return self.sendj({'ok': True, 'message': '密码已重置，请重新登录'})
             if p == '/api/deps/check':
-                d = self.body(); edges = [(e['src'], e['dst'], e.get('type', 'ref')) for e in d.get('edges', [])]
+                d = self.body(); raw_edges = d.get('edges', [])
+                if not isinstance(raw_edges, list) or len(raw_edges) > 5000: return self.sendj({'error': 'edges limit 5000'}, 400)
+                edges = [(str(e['src'])[:200], str(e['dst'])[:200], str(e.get('type', 'ref'))[:50]) for e in raw_edges if isinstance(e, dict) and 'src' in e and 'dst' in e]
                 return self.sendj({'cycle': find_cycle(edges)})
             # all remaining writes: auth + CSRF (csrf cookie issued below via /api/csrf)
             perm = {'/api/upload': 'media.upload', '/api/posts': 'content.update', '/api/publish': 'release.publish',
@@ -729,7 +758,7 @@ class H(BaseHTTPRequestHandler):
                     c.rollback(); raise
             if p == '/api/ratings':
                 d = self.body(); slug = str(d.get('slug', ''))[:80]; score = d.get('score')
-                if not slug or score not in (1, 2, 3, 4, 5): return self.sendj({'error': 'score 1-5'}, 400)
+                if not slug or type(score) is not int or score not in (1, 2, 3, 4, 5): return self.sendj({'error': 'score 1-5'}, 400)
                 if not self.valid_template_slug(slug): return self.sendj({'error': '模板不存在'}, 400)
                 # 原子首次判定: insert-or-ignore 的 rowcount 决定是否发奖, 并发同 slug 只奖一次 (Day2 H1)
                 c.execute('BEGIN IMMEDIATE')
