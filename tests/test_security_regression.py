@@ -231,3 +231,18 @@ class TestDay3Protocol20261231(unittest.TestCase):
             self.assertIn(" 400", self.raw(payload).split("\r\n")[0], payload)
         big=b"POST /api/login HTTP/1.1\r\nHost: x\r\nContent-Length: 99999999\r\n\r\n"
         self.assertIn(" 413", self.raw(big).split("\r\n")[0])
+
+    def post_raw(self, path, raw, cookie=None):
+        h={"Content-Type":"application/json"}
+        if cookie: h["Cookie"]=cookie
+        r=urllib.request.Request("http://127.0.0.1:18897"+path, method="POST", data=raw, headers=h)
+        try:
+            with urllib.request.urlopen(r, timeout=5) as resp: return resp.status
+        except urllib.error.HTTPError as e: return e.code
+    def test_day4_body_guards(self):
+        deep=('{"a":'*200+'1'+'}'*200).encode()
+        self.assertEqual(self.post_raw("/api/login", deep), 400)
+        self.assertEqual(self.post_raw("/api/login", b"[1,2]"), 400)
+        self.assertEqual(self.post_raw("/api/login", b'{"name":NaN}'), 400)
+        edges=json.dumps({"edges":[{"src":f"n{i}","dst":f"n{i+1}"} for i in range(6000)]}).encode()
+        self.assertEqual(self.post_raw("/api/deps/check", edges), 400)
