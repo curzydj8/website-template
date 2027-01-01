@@ -80,11 +80,18 @@ def token_value(c, v):
 
 # ---- Stage 5: config inheritance system < website < page ----
 def deep_merge(base, over):
-    if isinstance(base, dict) and isinstance(over, dict):
-        out = dict(base)
-        for k, v in over.items(): out[k] = deep_merge(base.get(k), v)
-        return out
-    return over
+    # 迭代版+限深64 (Day4): 防深嵌套 RecursionError 持久化崩首页
+    if not (isinstance(base, dict) and isinstance(over, dict)): return over
+    root = dict(base); stack = [(root, base, over, 0)]
+    while stack:
+        out, b, o, depth = stack.pop()
+        if depth > 64: raise ValueError('config too deep')
+        for k, v in o.items():
+            bv = b.get(k) if isinstance(b, dict) else None
+            if isinstance(bv, dict) and isinstance(v, dict):
+                child = dict(bv); out[k] = child; stack.append((child, bv, v, depth + 1))
+            else: out[k] = v
+    return root
 def resolved_config(c, page=None):
     cfg = {}
     for scope in ['system', 'website'] + ([f'page:{page}'] if page else []):
@@ -125,22 +132,23 @@ def build_graph(c):
                         add(nn, f'media:{pv}', 'media_ref')
     return edges
 def find_cycle(edges):
+    # 迭代DFS (Day4): 长链不递归
     adj = {}
     for s, d, _ in edges: adj.setdefault(s, []).append(d)
-    WHITE, GRAY, BLACK = 0, 1, 2; color = {}; stack = []
-    def dfs(n):
-        color[n] = GRAY; stack.append(n)
-        for m in adj.get(n, []):
-            if color.get(m, WHITE) == GRAY:
-                return stack[stack.index(m):] + [m]
-            if color.get(m, WHITE) == WHITE:
-                r = dfs(m)
-                if r: return r
-        stack.pop(); color[n] = BLACK; return None
-    for n in list(adj):
-        if color.get(n, WHITE) == WHITE:
-            r = dfs(n)
-            if r: return r
+    WHITE, GRAY, BLACK = 0, 1, 2; color = {}
+    for start in list(adj):
+        if color.get(start, WHITE) != WHITE: continue
+        stack = [(start, iter(adj.get(start, [])))]; path = [start]; color[start] = GRAY
+        while stack:
+            node, it = stack[-1]; advanced = False
+            for m in it:
+                if color.get(m, WHITE) == GRAY:
+                    return path[path.index(m):] + [m]
+                if color.get(m, WHITE) == WHITE:
+                    color[m] = GRAY; path.append(m)
+                    stack.append((m, iter(adj.get(m, [])))); advanced = True; break
+            if not advanced:
+                stack.pop(); path.pop(); color[node] = BLACK
     return None
 def impact(c, node):
     """Reverse BFS: who depends (transitively) on node. Accepts bare names like theme.primary."""
